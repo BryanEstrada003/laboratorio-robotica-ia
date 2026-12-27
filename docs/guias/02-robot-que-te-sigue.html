@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot que te sigue | Laboratorio de robótica + IA</title>
+<meta name="description" content="La cabeza gira hacia tu cara">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia">
+<h1>2. Robot que te sigue</h1>
+<p><a class="boton principal" href="../demos/cara.html">Probar la demo en el navegador</a></p>
+<p><strong>Meta:</strong> la cabeza del robot gira hacia tu cara.<br />
+<strong>Nuevo:</strong> la PC y el Arduino conversan; una imagen se convierte en un ángulo.</p>
+<h2>El cuerpo (sirve para los proyectos 2, 3, 5 y 6)</h2>
+<p>Reutilicen la cabeza de robot del curso (semana 4 de <em>Robótica con movimiento</em>).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo, cable amarillo o naranja</td>
+<td>Pin 7</td>
+</tr>
+<tr>
+<td>Servo, cable rojo</td>
+<td>5 V</td>
+</tr>
+<tr>
+<td>Servo, cable café</td>
+<td>GND del Arduino</td>
+</tr>
+<tr>
+<td>Buzzer (+) / (−)</td>
+<td>Pin 6 / GND</td>
+</tr>
+<tr>
+<td>RGB rojo, verde, azul (cada uno con 330 Ω)</td>
+<td>Pines 11, 10, 9</td>
+</tr>
+<tr>
+<td>RGB, pata larga</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Pasos</h2>
+<ol>
+<li>Suban <code>comun/robot_base/robot_base.ino</code>.</li>
+<li><strong>Sean ustedes el cerebro.</strong> En el Monitor Serie (115200, <em>Nueva línea</em>) escriban:<pre><code>COLOR AZUL
+SERVO 40
+NOTA 440 300
+</code></pre>
+El Arduino responde <code>OK</code> o <code>ERROR</code>. Prueben <code>SERVO 500</code>: ¿por qué lo rechaza?</li>
+<li><strong>Cierren el Monitor Serie</strong> (solo un programa puede usar el puerto) y prueben desde Python:<pre><code class="language-bash">uv run python comun/robot.py
+</code></pre>
+</li>
+<li>Primero sin robot y luego con él:<pre><code class="language-bash">uv run python 02-robot-que-te-sigue/seguir_cara.py --simulado
+uv run python 02-robot-que-te-sigue/seguir_cara.py
+</code></pre>
+Si gira al lado contrario, agreguen <code>--invertir</code>. Se sale con <strong>Q</strong>.</li>
+</ol>
+<p>La cámara queda <strong>fija</strong> junto al robot, no montada sobre la cabeza.</p>
+<h2>Cómo funciona</h2>
+<ol>
+<li>Una red neuronal dibuja una caja alrededor de la cara.</li>
+<li>El centro de la caja es un número: 0 es la izquierda y 1 la derecha.</li>
+<li><code>ángulo = 90 + (x − 0.5) × 100</code></li>
+<li>Suavizamos: el robot avanza solo una parte del camino cada vez.</li>
+</ol>
+<p><strong>Detectar no es reconocer:</strong> sabe que hay una cara, no de quién es. No guarda imágenes.</p>
+<h2>Experimento</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><code>SUAVIDAD</code></th>
+<th>¿Tiembla?</th>
+<th>¿Llega tarde?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0.25</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>¿Cómo sé que funciona?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="02-robot-que-te-sigue:935ad747"><span>Sigue una cara de lado a lado sin temblar.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="02-robot-que-te-sigue:73aaf8d9"><span>Ojos verdes al centro, azules a los lados y rojos si no hay nadie.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="02-robot-que-te-sigue:2cad9170"><span>Prueben con gorra, con lentes, de perfil y con poca luz. ¿Dónde falla? Anótenlo.</span></label></li>
+</ul>
+<h2>Si algo falla</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pasa esto</th>
+<th>Revisen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;No puedo abrir el puerto&quot;</td>
+<td>Cierren el Monitor Serie</td>
+</tr>
+<tr>
+<td>&quot;No responde LISTO&quot;</td>
+<td>Falta subir <code>robot_base.ino</code></td>
+</tr>
+<tr>
+<td>El Arduino se reinicia al mover el servo</td>
+<td>El servo pide mucha corriente: prueben otro puerto USB, o una fuente de 5 V solo para el servo con los GND unidos</td>
+</tr>
+<tr>
+<td>No abre la cámara</td>
+<td><code>--camara 1</code>, o usen la ESP32-CAM (abajo)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Sin webcam: usar la ESP32-CAM</h2>
+<ol>
+<li>En <code>comun/camara_wifi</code>, copien <code>secretos.ejemplo.h</code> como <code>secretos.h</code> y complétenlo con su WiFi de 2.4 GHz y una clave inventada.</li>
+<li>Suban <code>camara_wifi.ino</code> con la placa <em>AI Thinker ESP32-CAM</em> (instalación en la <a href="05-reciclaje.html">guía 5</a>).</li>
+<li>Copien la dirección que aparece en el Monitor Serie:<pre><code class="language-bash">uv run python 02-robot-que-te-sigue/seguir_cara.py --camara &quot;http://192.168.1.50/foto.jpg?clave=LA_TUYA&quot;
+</code></pre>
+</li>
+</ol>
+<p>Irá más lento que una webcam. Quien esté en su WiFi y sepa la clave puede ver la cámara: desconéctenla al terminar.</p>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> dale personalidad al robot: orejas, cejas, antenas.</li>
+<li><strong>Constructor:</strong> haz que salude con un sonido cuando aparece alguien, pero solo una vez.</li>
+<li><strong>Mentor:</strong> monta la cámara sobre la cabeza. Ahora el ángulo se <em>corrige</em> en lugar de calcularse: es un control en lazo cerrado. ¿Qué pasa si corriges demasiado?</li>
+</ul>
+
+<h2>Código de este proyecto</h2>
+<details><summary>02-robot-que-te-sigue/seguir_cara.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 2 - El robot gira la cabeza hacia tu cara.
+
+    uv run python 02-robot-que-te-sigue/seguir_cara.py --simulado
+
+Detecta DÓNDE hay una cara, no de QUIÉN es, y no guarda ninguna imagen.
+La cámara debe quedar fija (no montada sobre la cabeza que gira).
+&quot;&quot;&quot;
+
+import argparse
+import sys
+import time
+from pathlib import Path
+
+import cv2
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / &quot;comun&quot;))
+import camara
+import robot as modulo_robot
+
+# ---- Números para experimentar ----
+GIRO = 100          # cuántos grados gira en total, de un lado al otro
+SUAVIDAD = 0.25     # 0.05 = lento y suave, 1 = rápido y tembloroso
+ZONA_QUIETA = 3     # no se mueve por cambios menores a estos grados
+SEGUNDOS_SIN_CARA = 1.0
+
+
+class Seguidor:
+    &quot;&quot;&quot;Convierte la posición de la cara (0 = izquierda, 1 = derecha) en un ángulo.&quot;&quot;&quot;
+
+    def __init__(self, invertir=False):
+        self.signo = -1 if invertir else 1
+        self.suave = 90.0
+        self.angulo = 90
+
+    def actualizar(self, x):
+        meta = 90 + self.signo * (x - 0.5) * GIRO
+        self.suave += SUAVIDAD * (meta - self.suave)
+        if abs(self.suave - self.angulo) &gt;= ZONA_QUIETA:
+            self.angulo = round(self.suave)
+        return self.angulo
+
+
+def color_segun(x):
+    return &quot;VERDE&quot; if 0.4 &lt;= x &lt;= 0.6 else &quot;AZUL&quot;
+
+
+def main():
+    import mediapipe as mp
+    from mediapipe.tasks import python as tasks
+    from mediapipe.tasks.python import vision
+    from modelos import ruta_modelo
+
+    parser = argparse.ArgumentParser()
+    modulo_robot.agregar_opciones(parser)
+    camara.agregar_opciones(parser)
+    parser.add_argument(&quot;--invertir&quot;, action=&quot;store_true&quot;, help=&quot;si gira al lado contrario&quot;)
+    op = parser.parse_args()
+
+    opciones = vision.FaceDetectorOptions(
+        base_options=tasks.BaseOptions(model_asset_path=ruta_modelo(&quot;cara&quot;)),
+        running_mode=vision.RunningMode.VIDEO,
+        min_detection_confidence=0.6,
+    )
+    seguidor = Seguidor(op.invertir)
+    ojo = camara.Camara(op.camara)
+    inicio = time.monotonic()
+    ultima_cara = ultimo_envio = 0.0
+    marca = -1
+    try:
+        with modulo_robot.Robot(op.puerto, op.simulado) as robot, \
+                vision.FaceDetector.create_from_options(opciones) as detector:
+            print(&quot;Presiona Q en la ventana de video para salir&quot;)
+            while True:
+                imagen = ojo.leer()
+                if imagen is None:
+                    time.sleep(0.2)
+                    continue
+                imagen = cv2.flip(imagen, 1)  # como un espejo
+                ahora = time.monotonic()
+                marca = max(marca + 1, int((ahora - inicio) * 1000))
+                rgb = cv2.cvtColor(imagen, cv2.COLOR_BGR2RGB)
+                caras = detector.detect_for_video(
+                    mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), marca
+                ).detections
+
+                if caras:
+                    # Si hay varias, sigue la más grande (la más cercana).
+                    caja = max((c.bounding_box for c in caras), key=lambda b: b.width * b.height)
+                    x = (caja.origin_x + caja.width / 2) / imagen.shape[1]
+                    angulo = seguidor.actualizar(x)
+                    ultima_cara = ahora
+                    if ahora - ultimo_envio &gt; 0.1:  # máximo 10 órdenes por segundo
+                        robot.servo(angulo)
+                        robot.color(color_segun(x))
+                        ultimo_envio = ahora
+                    esquina = (caja.origin_x + caja.width, caja.origin_y + caja.height)
+                    cv2.rectangle(imagen, (caja.origin_x, caja.origin_y), esquina, (0, 255, 0), 2)
+                    cv2.putText(imagen, f&quot;{angulo} grados&quot;, (10, 30),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 0), 2)
+                elif ahora - ultima_cara &gt; SEGUNDOS_SIN_CARA:
+                    robot.color(&quot;ROJO&quot;)
+
+                cv2.imshow(&quot;Robot que te sigue&quot;, imagen)
+                if cv2.waitKey(1) &amp; 0xFF == ord(&quot;q&quot;):
+                    break
+    finally:
+        ojo.cerrar()
+        cv2.destroyAllWindows()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>comun/robot_base/robot_base.ino</summary><pre><code>// ROBOT BASE - lo usan los proyectos 2, 3, 5 y 6.
+// Recibe órdenes de texto por USB (115200 baudios, una por línea):
+//   HOLA            -&gt; responde LISTO
+//   SERVO 90        -&gt; mueve la cabeza (de 10 a 170 grados)
+//   COLOR AZUL      -&gt; ROJO VERDE AZUL AMARILLO CIAN MORADO BLANCO APAGADO
+//   NOTA 440 200    -&gt; suena a 440 Hz durante 200 ms
+//   SILENCIO        -&gt; apaga el sonido
+// Pruébalo primero a mano desde el Monitor Serie (elige &quot;Nueva línea&quot;).
+
+#include &lt;Servo.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+
+const int PIN_BUZZER = 6;
+const int PIN_SERVO = 7;
+// Si pides ROJO y sale otro color, intercambia estos números.
+const int PIN_ROJO = 11;
+const int PIN_VERDE = 10;
+const int PIN_AZUL = 9;
+
+const int ANGULO_MIN = 10;
+const int ANGULO_MAX = 170;
+const unsigned long MS_POR_PASO = 8;  // más grande = movimiento más lento
+
+Servo cabeza;
+int anguloActual = 90;
+int anguloMeta = 90;
+unsigned long ultimoPaso = 0;
+
+char linea[32];
+byte largo = 0;
+bool lineaMuyLarga = false;
+
+struct Color { const char* nombre; bool r, g, b; };
+const Color COLORES[] = {
+  {&quot;ROJO&quot;, 1, 0, 0}, {&quot;VERDE&quot;, 0, 1, 0}, {&quot;AZUL&quot;, 0, 0, 1},
+  {&quot;AMARILLO&quot;, 1, 1, 0}, {&quot;CIAN&quot;, 0, 1, 1}, {&quot;MORADO&quot;, 1, 0, 1},
+  {&quot;BLANCO&quot;, 1, 1, 1}, {&quot;APAGADO&quot;, 0, 0, 0}
+};
+const int NUM_COLORES = sizeof(COLORES) / sizeof(COLORES[0]);
+
+void ponerColor(bool r, bool g, bool b) {
+  digitalWrite(PIN_ROJO, r ? HIGH : LOW);
+  digitalWrite(PIN_VERDE, g ? HIGH : LOW);
+  digitalWrite(PIN_AZUL, b ? HIGH : LOW);
+}
+
+// Convierte texto en número. Devuelve false si no es un número entero limpio.
+bool leerNumero(const char* texto, long &amp;valor) {
+  if (texto == NULL || *texto == &#x27;\0&#x27;) return false;
+  char* fin;
+  valor = strtol(texto, &amp;fin, 10);
+  return *fin == &#x27;\0&#x27;;
+}
+
+bool ejecutar(char* orden) {
+  char* nombre = strtok(orden, &quot; &quot;);
+  char* a = strtok(NULL, &quot; &quot;);
+  char* b = strtok(NULL, &quot; &quot;);
+  if (nombre == NULL || strtok(NULL, &quot; &quot;) != NULL) return false;
+
+  if (strcmp(nombre, &quot;HOLA&quot;) == 0 &amp;&amp; a == NULL) {
+    Serial.println(F(&quot;LISTO&quot;));
+    return true;
+  }
+  if (strcmp(nombre, &quot;SILENCIO&quot;) == 0 &amp;&amp; a == NULL) {
+    noTone(PIN_BUZZER);
+    return true;
+  }
+  if (strcmp(nombre, &quot;COLOR&quot;) == 0 &amp;&amp; a != NULL &amp;&amp; b == NULL) {
+    for (int i = 0; i &lt; NUM_COLORES; i++) {
+      if (strcmp(a, COLORES[i].nombre) == 0) {
+        ponerColor(COLORES[i].r, COLORES[i].g, COLORES[i].b);
+        return true;
+      }
+    }
+    return false;
+  }
+  long n1, n2;
+  if (strcmp(nombre, &quot;SERVO&quot;) == 0 &amp;&amp; b == NULL &amp;&amp; leerNumero(a, n1)) {
+    if (n1 &lt; ANGULO_MIN || n1 &gt; ANGULO_MAX) return false;
+    anguloMeta = (int)n1;
+    return true;
+  }
+  if (strcmp(nombre, &quot;NOTA&quot;) == 0 &amp;&amp; leerNumero(a, n1) &amp;&amp; leerNumero(b, n2)) {
+    if (n1 &lt; 100 || n1 &gt; 5000 || n2 &lt; 1 || n2 &gt; 2000) return false;
+    tone(PIN_BUZZER, (unsigned int)n1, (unsigned long)n2);
+    return true;
+  }
+  return false;
+}
+
+void leerOrdenes() {
+  while (Serial.available() &gt; 0) {
+    char c = Serial.read();
+    if (c == &#x27;\r&#x27;) continue;
+    if (c == &#x27;\n&#x27;) {
+      linea[largo] = &#x27;\0&#x27;;
+      if (largo &gt; 0 || lineaMuyLarga) {
+        bool bien = !lineaMuyLarga &amp;&amp; ejecutar(linea);
+        Serial.println(bien ? F(&quot;OK&quot;) : F(&quot;ERROR&quot;));
+      }
+      largo = 0;
+      lineaMuyLarga = false;
+    } else if (largo &lt; sizeof(linea) - 1) {
+      linea[largo++] = c;
+    } else {
+      lineaMuyLarga = true;
+    }
+  }
+}
+
+// Avanza un grado cada vez: así la cabeza no da tirones.
+void moverServo() {
+  if (anguloActual == anguloMeta || millis() - ultimoPaso &lt; MS_POR_PASO) return;
+  ultimoPaso = millis();
+  anguloActual += (anguloMeta &gt; anguloActual) ? 1 : -1;
+  cabeza.write(anguloActual);
+}
+
+void setup() {
+  pinMode(PIN_ROJO, OUTPUT);
+  pinMode(PIN_VERDE, OUTPUT);
+  pinMode(PIN_AZUL, OUTPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+  ponerColor(0, 0, 0);
+  cabeza.write(anguloActual);
+  cabeza.attach(PIN_SERVO);
+  Serial.begin(115200);
+  Serial.println(F(&quot;LISTO&quot;));
+}
+
+void loop() {
+  leerOrdenes();
+  moverServo();
+}
+</code></pre></details>
+<details><summary>comun/robot.py</summary><pre><code>&quot;&quot;&quot;Conexión entre la PC y el Arduino que tiene cargado robot_base.ino.
+
+Prueba rápida:
+    uv run python comun/robot.py              (con el Arduino conectado)
+    uv run python comun/robot.py --simulado   (sin Arduino: muestra las órdenes)
+&quot;&quot;&quot;
+
+import argparse
+import time
+
+COLORES = (&quot;ROJO&quot;, &quot;VERDE&quot;, &quot;AZUL&quot;, &quot;AMARILLO&quot;, &quot;CIAN&quot;, &quot;MORADO&quot;, &quot;BLANCO&quot;, &quot;APAGADO&quot;)
+ANGULO_MIN, ANGULO_MAX = 10, 170
+
+
+def buscar_puerto():
+    from serial.tools import list_ports
+
+    # Solo puertos USB: ignora los puertos serie internos de la PC.
+    puertos = [p.device for p in list_ports.comports() if p.vid is not None]
+    if not puertos:
+        raise SystemExit(&quot;No encuentro el Arduino. Revisa el cable USB o usa --simulado.&quot;)
+    if len(puertos) &gt; 1:
+        raise SystemExit(f&quot;Hay varias placas: {&#x27;, &#x27;.join(puertos)}. Elige una con --puerto.&quot;)
+    return puertos[0]
+
+
+class Robot:
+    def __init__(self, puerto=None, simulado=False):
+        self.simulado = simulado
+        self.enviadas = []  # historial, útil para pruebas
+        self._ultima = {}
+        self._serie = None
+        if simulado:
+            print(&quot;[robot simulado]&quot;)
+            return
+        import serial
+
+        puerto = puerto or buscar_puerto()
+        try:
+            self._serie = serial.Serial(puerto, 115200, timeout=0.2, write_timeout=1)
+        except serial.SerialException as error:
+            raise SystemExit(f&quot;No puedo abrir {puerto}. ¿Está abierto el Monitor Serie?\n{error}&quot;)
+        # El UNO se reinicia al abrir el puerto: esperamos su saludo.
+        limite = time.time() + 6
+        while time.time() &lt; limite:
+            if self._serie.readline().strip() == b&quot;LISTO&quot;:
+                print(f&quot;[robot conectado en {puerto}]&quot;)
+                return
+        self._serie.close()
+        raise SystemExit(&quot;El Arduino no responde LISTO. ¿Cargaste robot_base.ino?&quot;)
+
+    def _enviar(self, orden):
+        self.enviadas.append(orden)
+        if self.simulado:
+            print(&quot;  robot &lt;-&quot;, orden)
+            return
+        self._serie.reset_input_buffer()  # descarta los OK anteriores
+        self._serie.write((orden + &quot;\n&quot;).encode(&quot;ascii&quot;))
+
+    def _enviar_si_cambia(self, tipo, orden):
+        if self._ultima.get(tipo) != orden:
+            self._ultima[tipo] = orden
+            self._enviar(orden)
+
+    def servo(self, angulo):
+        angulo = int(max(ANGULO_MIN, min(ANGULO_MAX, round(angulo))))
+        self._enviar_si_cambia(&quot;servo&quot;, f&quot;SERVO {angulo}&quot;)
+
+    def color(self, nombre):
+        nombre = nombre.upper()
+        if nombre not in COLORES:
+            raise ValueError(f&quot;No conozco el color {nombre}&quot;)
+        self._enviar_si_cambia(&quot;color&quot;, f&quot;COLOR {nombre}&quot;)
+
+    def nota(self, frecuencia, ms, esperar=True):
+        self._enviar(f&quot;NOTA {int(frecuencia)} {int(ms)}&quot;)
+        if esperar and not self.simulado:
+            time.sleep(ms / 1000 + 0.03)
+
+    def cerrar(self):
+        self._enviar(&quot;SILENCIO&quot;)
+        self.color(&quot;APAGADO&quot;)
+        self.servo(90)
+        if self._serie:
+            self._serie.flush()
+            self._serie.close()
+            self._serie = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.cerrar()
+
+
+def agregar_opciones(parser):
+    parser.add_argument(&quot;--puerto&quot;, help=&quot;por ejemplo /dev/ttyACM0 o COM3&quot;)
+    parser.add_argument(&quot;--simulado&quot;, action=&quot;store_true&quot;, help=&quot;funciona sin Arduino&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    parser = argparse.ArgumentParser(description=&quot;Prueba el servo, el RGB y el buzzer&quot;)
+    agregar_opciones(parser)
+    op = parser.parse_args()
+    with Robot(op.puerto, op.simulado) as robot:
+        for nombre in COLORES[:3]:
+            print(&quot;Color:&quot;, nombre)
+            robot.color(nombre)
+            time.sleep(1)
+        for angulo in (40, 140, 90):
+            print(&quot;Ángulo:&quot;, angulo)
+            robot.servo(angulo)
+            time.sleep(1.2)
+        for frecuencia in (523, 659, 784):
+            robot.nota(frecuencia, 200)
+    print(&quot;Prueba terminada&quot;)
+</code></pre></details>
+<details><summary>comun/camara.py</summary><pre><code>&quot;&quot;&quot;Abre la webcam (0, 1...) o la ESP32-CAM (una dirección http://...).&quot;&quot;&quot;
+
+import urllib.error
+import urllib.request
+
+import cv2
+import numpy as np
+
+
+class Camara:
+    def __init__(self, fuente=&quot;0&quot;):
+        self.url = fuente if str(fuente).startswith(&quot;http&quot;) else None
+        self._captura = None
+        if self.url is None:
+            self._captura = cv2.VideoCapture(int(fuente))
+            if not self._captura.isOpened():
+                raise SystemExit(f&quot;No puedo abrir la cámara {fuente}. Prueba con --camara 1.&quot;)
+
+    def leer(self):
+        &quot;&quot;&quot;Devuelve una imagen BGR, o None si esta vez falló.&quot;&quot;&quot;
+        if self._captura is not None:
+            bien, imagen = self._captura.read()
+            return imagen if bien else None
+        try:
+            with urllib.request.urlopen(self.url, timeout=3) as respuesta:
+                datos = np.frombuffer(respuesta.read(), np.uint8)
+        except (urllib.error.URLError, OSError) as error:
+            print(&quot;La ESP32-CAM no respondió:&quot;, error)
+            return None
+        return cv2.imdecode(datos, cv2.IMREAD_COLOR) if datos.size else None
+
+    def cerrar(self):
+        if self._captura is not None:
+            self._captura.release()
+
+
+def agregar_opciones(parser):
+    parser.add_argument(&quot;--camara&quot;, default=&quot;0&quot;, help=&quot;0, 1... o http://IP/foto.jpg?clave=...&quot;)
+
+
+def recorte_central(imagen, lado=None):
+    &quot;&quot;&quot;Cuadrado del centro de la imagen (opcionalmente redimensionado).&quot;&quot;&quot;
+    alto, ancho = imagen.shape[:2]
+    n = min(alto, ancho)
+    y, x = (alto - n) // 2, (ancho - n) // 2
+    cuadro = imagen[y : y + n, x : x + n]
+    return cv2.resize(cuadro, (lado, lado), interpolation=cv2.INTER_AREA) if lado else cuadro
+</code></pre></details>
+<details><summary>comun/camara_wifi/camara_wifi.ino</summary><pre><code>// ESP32-CAM (AI Thinker) COMO CÁMARA WIFI PARA LA PC
+// Placa en el Arduino IDE: &quot;AI Thinker ESP32-CAM&quot;.
+// Después de conectarse muestra en el Monitor Serie (115200) la dirección:
+//   http://192.168.x.x/foto.jpg?clave=LA_TUYA
+// Solo para la red de casa: no abras este puerto a internet.
+
+#include &quot;esp_camera.h&quot;
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &quot;secretos.h&quot;
+
+WebServer servidor(80);
+
+bool iniciarCamara() {
+  camera_config_t c = {};
+  // Conexiones internas de la placa AI Thinker (no se cambian).
+  c.pin_pwdn = 32;  c.pin_reset = -1; c.pin_xclk = 0;
+  c.pin_sccb_sda = 26; c.pin_sccb_scl = 27;
+  c.pin_d7 = 35; c.pin_d6 = 34; c.pin_d5 = 39; c.pin_d4 = 36;
+  c.pin_d3 = 21; c.pin_d2 = 19; c.pin_d1 = 18; c.pin_d0 = 5;
+  c.pin_vsync = 25; c.pin_href = 23; c.pin_pclk = 22;
+  c.ledc_channel = LEDC_CHANNEL_0;
+  c.ledc_timer = LEDC_TIMER_0;
+  c.xclk_freq_hz = 20000000;
+  c.pixel_format = PIXFORMAT_JPEG;
+  c.frame_size = FRAMESIZE_QVGA;       // 320x240: poca resolución, más rápido
+  c.jpeg_quality = 12;
+  c.fb_count = psramFound() ? 2 : 1;
+  c.fb_location = psramFound() ? CAMERA_FB_IN_PSRAM : CAMERA_FB_IN_DRAM;
+  c.grab_mode = psramFound() ? CAMERA_GRAB_LATEST : CAMERA_GRAB_WHEN_EMPTY;
+  return esp_camera_init(&amp;c) == ESP_OK;
+}
+
+void enviarFoto() {
+  if (servidor.arg(&quot;clave&quot;) != CLAVE_FOTO) {
+    servidor.send(403, &quot;text/plain&quot;, &quot;Clave incorrecta&quot;);
+    return;
+  }
+  camera_fb_t* foto = esp_camera_fb_get();
+  if (foto == NULL) {
+    servidor.send(503, &quot;text/plain&quot;, &quot;La camara fallo&quot;);
+    return;
+  }
+  servidor.sendHeader(&quot;Cache-Control&quot;, &quot;no-store&quot;);
+  servidor.setContentLength(foto-&gt;len);
+  servidor.send(200, &quot;image/jpeg&quot;, &quot;&quot;);
+  servidor.client().write(foto-&gt;buf, foto-&gt;len);
+  esp_camera_fb_return(foto);
+}
+
+void detener(const char* motivo) {
+  Serial.println(motivo);
+  while (true) delay(1000);
+}
+
+void setup() {
+  Serial.begin(115200);
+  if (strlen(CLAVE_FOTO) &lt; 8) detener(&quot;Escribe una CLAVE_FOTO de 8 o mas en secretos.h&quot;);
+  if (!iniciarCamara()) detener(&quot;No funciona la camara: revisa el cable plano y los 5 V&quot;);
+
+  WiFi.begin(WIFI_NOMBRE, WIFI_CLAVE);
+  Serial.print(&quot;Conectando&quot;);
+  unsigned long inicio = millis();
+  while (WiFi.status() != WL_CONNECTED) {
+    if (millis() - inicio &gt; 30000) detener(&quot;\nNo conecta: revisa secretos.h y que sea WiFi 2.4 GHz&quot;);
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+  servidor.on(&quot;/foto.jpg&quot;, enviarFoto);
+  servidor.begin();
+  Serial.print(&quot;\nListo: http://&quot;);
+  Serial.print(WiFi.localIP());
+  Serial.println(&quot;/foto.jpg?clave=LA_TUYA&quot;);
+}
+
+void loop() {
+  servidor.handleClient();
+  delay(1);
+}
+</code></pre></details>
+<details><summary>comun/camara_wifi/secretos.ejemplo.h</summary><pre><code>// Copia este archivo como &quot;secretos.h&quot; y completa los datos en la copia.
+// secretos.h no se sube a GitHub.
+#ifndef SECRETOS_H
+#define SECRETOS_H
+
+const char* WIFI_NOMBRE = &quot;nombre-de-tu-wifi&quot;;      // solo redes de 2.4 GHz
+const char* WIFI_CLAVE = &quot;clave-de-tu-wifi&quot;;
+const char* CLAVE_FOTO = &quot;&quot;;   // inventa una, solo letras y números (mínimo 8)
+
+#endif
+</code></pre></details>
+<nav class="siguiente" aria-label="Guías"><a href="01-alarma-ventana.html">Anterior: Alarma de ventana</a><a href="03-piedra-papel-tijera.html">Siguiente: Piedra, papel o tijera</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

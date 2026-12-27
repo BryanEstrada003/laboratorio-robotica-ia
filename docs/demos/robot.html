@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del robot | Laboratorio de robótica + IA</title>
+<meta name="description" content="Colores, giros y sonidos. Funciona sin cámara.">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/demo-panel.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<h1>Panel del robot</h1>
+<p>Cada botón envía una orden de texto. Son las mismas que usan los proyectos 2, 3, 5 y 6.</p>
+<div class="demo"><div>
+<h2 style="margin-top:0">Color de los ojos</h2><div class="colores" id="colores"></div>
+<h2>Giro</h2><label>Ángulo: <span id="valor-giro">90°</span>
+<input type="range" id="giro" min="10" max="170" value="90"></label>
+<h2>Gestos y sonidos</h2><div class="acciones"><button type="button" id="saludar">Saludar</button>
+<button type="button" data-sonido="feliz">Feliz</button><button type="button" data-sonido="triste">Triste</button>
+<button type="button" data-sonido="alerta">Alerta</button></div></div>
+<div><div class="robot" id="robot"></div>
+<button type="button" id="conectar">Conectar Arduino</button>
+<p class="estado" id="estado-arduino" role="status"></p><h2>Órdenes enviadas</h2><pre id="ordenes" aria-label="Últimas órdenes"></pre></div></div>
+<p><a href="../guias/06-robot-asistente.html">Que un LLM escriba estas órdenes</a></p>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

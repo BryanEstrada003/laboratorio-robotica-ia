@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigue tu cara | Laboratorio de robótica + IA</title>
+<meta name="description" content="Muévete frente a la cámara y el robot te sigue.">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/demo-cara.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<h1>Sigue tu cara</h1>
+<p>Una red neuronal encuentra tu cara. No sabe quién eres, solo dónde estás.</p>
+<div class="demo"><div><div class="escena"><p>Tu video se procesa aquí mismo: no se sube ni se guarda.</p>
+<video id="video" playsinline muted></video><canvas id="lienzo"></canvas></div>
+<p class="lectura" id="lectura"></p>
+<button type="button" class="principal" id="camara">Encender cámara</button>
+<p class="estado" id="estado-camara" role="status">Cámara apagada.</p></div>
+<div><div class="robot" id="robot"></div>
+<button type="button" id="conectar">Conectar Arduino</button>
+<p class="estado" id="estado-arduino" role="status"></p>
+<label class="campo">Suavidad: <span id="valor-suavidad">0.25</span>
+<input type="range" id="suavidad" min="0.05" max="1" step="0.05" value="0.25"></label>
+<p class="estado">Muévela a los extremos. ¿Cuándo tiembla y cuándo llega tarde?</p>
+<label class="casilla" style="margin:0"><input type="checkbox" id="invertir"> Girar al lado contrario</label></div></div>
+<p><a href="../guias/02-robot-que-te-sigue.html">Construir este robot</a></p>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

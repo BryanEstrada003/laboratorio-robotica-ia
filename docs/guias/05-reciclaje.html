@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificador de reciclaje | Laboratorio de robótica + IA</title>
+<meta name="description" content="Reconoce objetos y los separa">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia">
+<h1>5. Clasificador de reciclaje</h1>
+<p><strong>Meta:</strong> la cámara reconoce tapa, papel o vacío y una compuerta manda cada objeto a su caja.<br />
+<strong>Nuevo:</strong> redes neuronales para imágenes y pasar la IA de la PC a una placa.</p>
+<h2>Preparación</h2>
+<p>El robot del proyecto 2, con una rampa de cartón y el servo moviendo una compuerta: <strong>tapa a 40°, reposo a 90° y papel a 140°</strong>. La cámara mira desde arriba, fija, siempre al mismo lugar.</p>
+<h2>Paso 1: tomar fotos</h2>
+<pre><code class="language-bash">uv run python 05-reciclaje/capturar.py
+</code></pre>
+<p><strong>1</strong> papel, <strong>2</strong> tapa, <strong>3</strong> vacío. Unas 25 fotos de cada uno por sesión y <strong>al menos 3 sesiones</strong> (cerrar y volver a ejecutar) cambiando luz, fondo y objetos. Solo objetos: nada de caras ni manos.</p>
+<h2>Paso 2: entrenar</h2>
+<pre><code class="language-bash">uv run python 05-reciclaje/entrenar.py
+</code></pre>
+<p>Se llama <strong>transferencia de aprendizaje</strong>: MobileNet ya sabe ver formas y texturas; ustedes solo le enseñan las tres categorías. Es como enseñarle un juego nuevo a alguien que ya sabe leer.</p>
+<p>El examen se hace con sesiones completas que no vio.</p>
+<h2>Paso 3: clasificar</h2>
+<pre><code class="language-bash">uv run python 05-reciclaje/clasificar.py --simulado
+uv run python 05-reciclaje/clasificar.py
+</code></pre>
+<p>Si está poco segura, <strong>no hace nada</strong>. Una buena IA también sabe decir &quot;no sé&quot;.</p>
+<p><strong>Intenten engañarla:</strong> una tapa blanca, papel arrugado, un juguete. Anoten qué la confunde.</p>
+<h2>Paso 4 (avanzado): la IA dentro de la ESP32-CAM</h2>
+<p>Lo dirige quien tenga el rol de Mentor.</p>
+<p><strong>Preparar el Arduino IDE</strong> (libera varios GB antes):</p>
+<ol>
+<li><em>Preferencias &gt; URL adicionales:</em> <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></li>
+<li><em>Gestor de placas:</em> instala <strong>esp32 by Espressif, versión 2.0.17</strong>. Con la 3.x hay <a href="https://forum.edgeimpulse.com/t/fix-for-compilation-error-when-using-arduino-esp32-core-v3-x/12220">errores reportados</a> al compilar modelos de Edge Impulse.</li>
+<li>Placa: <em>AI Thinker ESP32-CAM</em>.</li>
+</ol>
+<p><strong>Entrenar en <a href="https://edgeimpulse.com">Edge Impulse</a>:</strong></p>
+<ol>
+<li>La cuenta <a href="https://edgeimpulse.com/legal/terms-of-service">exige 18 años</a>: debe ser de un adulto. Llamen <code>reciclaje</code> al proyecto y déjenlo privado.</li>
+<li>Suban las fotos de <code>05-reciclaje/datos</code> con <em>Infer from filename</em>: la etiqueta es la parte anterior al primer punto.</li>
+<li>Impulso: imagen de <strong>96x96</strong>, bloque <em>Image</em> y <em>Transfer Learning (Images)</em> con un MobileNet de los más pequeños.</li>
+<li>Revisen la memoria estimada y la precisión del modelo <strong>int8</strong>. Eso es <strong>cuantizar</strong>: guardar los números con menos detalle para que quepan.</li>
+<li><em>Deployment &gt; Arduino library</em>, y en el IDE: <em>Programa &gt; Incluir biblioteca &gt; Añadir .ZIP</em>.</li>
+</ol>
+<p><strong>Cargar y conectar:</strong></p>
+<ol>
+<li>Suban <code>reciclaje_esp32cam.ino</code>. Si su proyecto tiene otro nombre, cambien el primer <code>#include</code>.</li>
+<li>Prueben en el Monitor Serie (115200): debe escribir <code>SERVO 40</code>, <code>COLOR AZUL</code>...</li>
+<li>Con todo desconectado, unan las placas:</li>
+</ol>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>ESP32-CAM</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U0T (GPIO1)</td>
+<td>Pin 0 (RX) del UNO</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND del UNO</td>
+</tr>
+<tr>
+<td>5V</td>
+<td>Fuente de 5 V estable (ideal, 2 A)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>La ESP32-CAM envía las mismas órdenes que la PC, así que <code>robot_base.ino</code> no cambia.</li>
+<li><strong>Desconecten el pin 0</strong> cada vez que suban un programa al UNO.</li>
+<li><strong>Nunca</strong> conecten el pin 1 (TX, 5 V) del UNO a la ESP32-CAM: trabaja a 3.3 V y puede dañarse.</li>
+<li>No alimenten la ESP32-CAM desde el pin de 3.3 V del UNO.</li>
+</ul>
+<h2>¿Cómo sé que funciona?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="05-reciclaje:4f80572c"><span>Tenemos fotos de 3 sesiones distintas.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="05-reciclaje:e1d14216"><span>La compuerta manda bien al menos 8 de 10 tapas y 8 de 10 papeles.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="05-reciclaje:67c35d00"><span>Encontramos un objeto que la confunde y lo anotamos.</span></label></li>
+</ul>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>PC</th>
+<th>ESP32-CAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aciertos con 10 tapas</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Aciertos con 10 papeles</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>¿Funciona sin la PC?</td>
+<td>No</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Si algo falla</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pasa esto</th>
+<th>Prueben</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acierta en el examen pero no en vivo</td>
+<td>La cámara o la luz cambió: agreguen otra sesión</td>
+</tr>
+<tr>
+<td>Siempre dice &quot;vacio&quot;</td>
+<td>El objeto debe ocupar buena parte del cuadro</td>
+</tr>
+<tr>
+<td>La ESP32-CAM se reinicia sola</td>
+<td>Casi siempre es la alimentación: otro cable o fuente</td>
+</tr>
+<tr>
+<td>No entra en modo de carga</td>
+<td>GPIO0 a GND y presionar RESET (si no usan la base USB)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> mejora la rampa para que nada se atasque.</li>
+<li><strong>Constructor:</strong> cuenta cuántos objetos fueron a cada caja y muéstralo en pantalla.</li>
+<li><strong>Mentor:</strong> compara la red completa de la PC con la versión int8 de la placa en precisión, tamaño y velocidad.</li>
+</ul>
+
+<h2>Código de este proyecto</h2>
+<details><summary>05-reciclaje/reciclaje_esp32cam/reciclaje_esp32cam.ino</summary><pre><code>// PROYECTO 5, PASO 4 - LA IA DENTRO DE LA ESP32-CAM (sin computadora)
+//
+// Antes de compilar:
+//  1. Entrena el modelo en Edge Impulse e instala la biblioteca .zip que genera.
+//  2. Cambia el nombre de este #include por el de TU proyecto.
+//  3. Usa el paquete &quot;esp32 by Espressif&quot; versión 2.0.17 y la placa AI Thinker.
+//
+// La ESP32-CAM envía las mismas órdenes que la PC (SERVO 40, COLOR AZUL...),
+// así que el Arduino sigue usando robot_base.ino sin cambios.
+
+#include &lt;reciclaje_inferencing.h&gt;
+#include &quot;edge-impulse-sdk/dsp/image/image.hpp&quot;
+#include &quot;esp_camera.h&quot;
+
+const int ANCHO = 320;
+const int ALTO = 240;
+const float SEGURIDAD_MINIMA = 0.75;
+const int REPETICIONES = 3;
+const unsigned long MS_ABIERTA = 1500;
+
+uint8_t* pixeles = NULL;  // foto completa en colores, guardada en la PSRAM
+String anterior = &quot;&quot;;
+int veces = 0;
+bool lista = true;
+
+bool iniciarCamara() {
+  camera_config_t c = {};
+  c.pin_pwdn = 32;  c.pin_reset = -1; c.pin_xclk = 0;
+  c.pin_sccb_sda = 26; c.pin_sccb_scl = 27;
+  c.pin_d7 = 35; c.pin_d6 = 34; c.pin_d5 = 39; c.pin_d4 = 36;
+  c.pin_d3 = 21; c.pin_d2 = 19; c.pin_d1 = 18; c.pin_d0 = 5;
+  c.pin_vsync = 25; c.pin_href = 23; c.pin_pclk = 22;
+  c.ledc_channel = LEDC_CHANNEL_0;
+  c.ledc_timer = LEDC_TIMER_0;
+  c.xclk_freq_hz = 20000000;
+  c.pixel_format = PIXFORMAT_JPEG;
+  c.frame_size = FRAMESIZE_QVGA;
+  c.jpeg_quality = 12;
+  c.fb_count = 1;
+  c.fb_location = CAMERA_FB_IN_PSRAM;
+  c.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
+  return esp_camera_init(&amp;c) == ESP_OK;
+}
+
+// Edge Impulse pide los píxeles por partes, como números 0xRRGGBB.
+int darPixeles(size_t desde, size_t cuantos, float* salida) {
+  size_t i = desde * 3;
+  for (size_t n = 0; n &lt; cuantos; n++, i += 3) {
+    // La cámara los entrega en orden azul, verde, rojo.
+    salida[n] = (pixeles[i + 2] &lt;&lt; 16) + (pixeles[i + 1] &lt;&lt; 8) + pixeles[i];
+  }
+  return 0;
+}
+
+String clasificar() {
+  camera_fb_t* foto = esp_camera_fb_get();
+  if (foto == NULL) return &quot;&quot;;
+  bool bien = fmt2rgb888(foto-&gt;buf, foto-&gt;len, PIXFORMAT_JPEG, pixeles);
+  esp_camera_fb_return(foto);
+  if (!bien) return &quot;&quot;;
+
+  // Recorta el centro y lo reduce al tamaño del modelo (96x96).
+  ei::image::processing::crop_and_interpolate_rgb888(
+      pixeles, ANCHO, ALTO, pixeles,
+      EI_CLASSIFIER_INPUT_WIDTH, EI_CLASSIFIER_INPUT_HEIGHT);
+
+  ei::signal_t senal;
+  senal.total_length = EI_CLASSIFIER_INPUT_WIDTH * EI_CLASSIFIER_INPUT_HEIGHT;
+  senal.get_data = &amp;darPixeles;
+  ei_impulse_result_t resultado = {};
+  if (run_classifier(&amp;senal, &amp;resultado, false) != EI_IMPULSE_OK) return &quot;&quot;;
+
+  int mejor = 0;
+  for (int i = 1; i &lt; EI_CLASSIFIER_LABEL_COUNT; i++) {
+    if (resultado.classification[i].value &gt; resultado.classification[mejor].value) mejor = i;
+  }
+  if (resultado.classification[mejor].value &lt; SEGURIDAD_MINIMA) return &quot;&quot;;
+  return String(resultado.classification[mejor].label);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pixeles = (uint8_t*)ps_malloc(ANCHO * ALTO * 3);
+  if (pixeles == NULL || !iniciarCamara()) {
+    while (true) { Serial.println(&quot;FALLO CAMARA O PSRAM&quot;); delay(3000); }
+  }
+  Serial.println();
+  Serial.println(&quot;SERVO 90&quot;);
+}
+
+void loop() {
+  String clase = clasificar();
+  veces = (clase == anterior) ? veces + 1 : 1;
+  anterior = clase;
+  if (clase == &quot;&quot; || veces &lt; REPETICIONES) return;
+
+  if (clase == &quot;vacio&quot;) {
+    if (!lista) Serial.println(&quot;COLOR APAGADO&quot;);
+    lista = true;
+  } else if (lista) {
+    lista = false;
+    Serial.println(clase == &quot;tapa&quot; ? &quot;COLOR AZUL&quot; : &quot;COLOR VERDE&quot;);
+    Serial.println(clase == &quot;tapa&quot; ? &quot;SERVO 40&quot; : &quot;SERVO 140&quot;);
+    delay(MS_ABIERTA);
+    Serial.println(&quot;SERVO 90&quot;);
+  }
+}
+</code></pre></details>
+<details><summary>05-reciclaje/capturar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 5, PASO 1 - Tomar fotos de los objetos (solo objetos, no personas).
+
+    uv run python 05-reciclaje/capturar.py
+
+Teclas: 1 papel, 2 tapa, 3 vacío, Q salir.
+Hagan al menos 3 sesiones (ejecuten el programa 3 veces) cambiando luz y fondo.
+&quot;&quot;&quot;
+
+import argparse
+import time
+
+import cv2
+
+from vision import CLASES, DATOS, LADO
+import camara
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    camara.agregar_opciones(parser)
+    op = parser.parse_args()
+    sesion = time.strftime(&quot;%Y%m%d-%H%M%S&quot;)
+    cuenta = {}
+    for clase in CLASES:
+        (DATOS / clase).mkdir(parents=True, exist_ok=True)
+        cuenta[clase] = 0
+    ojo = camara.Camara(op.camara)
+    try:
+        while True:
+            imagen = ojo.leer()
+            if imagen is None:
+                time.sleep(0.2)
+                continue
+            foto = camara.recorte_central(imagen, LADO)
+            tecla = cv2.waitKey(1) &amp; 0xFF
+            if tecla == ord(&quot;q&quot;):
+                break
+            if ord(&quot;1&quot;) &lt;= tecla &lt; ord(&quot;1&quot;) + len(CLASES):
+                clase = CLASES[tecla - ord(&quot;1&quot;)]
+                cuenta[clase] += 1
+                # Edge Impulse separa la etiqueta por el punto: papel.sesion_001.jpg
+                archivo = DATOS / clase / f&quot;{clase}.{sesion}_{cuenta[clase]:03d}.jpg&quot;
+                cv2.imwrite(str(archivo), foto)
+                print(cuenta)
+            cv2.imshow(&quot;1 papel  2 tapa  3 vacio  Q salir&quot;, cv2.resize(foto, (448, 448)))
+    finally:
+        ojo.cerrar()
+        cv2.destroyAllWindows()
+    print(&quot;Fotos en&quot;, DATOS)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>05-reciclaje/clasificar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 5, PASO 3 - Clasificar y mover la compuerta.
+
+    uv run python 05-reciclaje/clasificar.py --simulado
+&quot;&quot;&quot;
+
+import argparse
+import time
+
+import cv2
+import joblib
+
+from vision import ARCHIVO_MODELO, LADO, Resumidor
+import camara
+import robot as modulo_robot
+
+ANGULOS = {&quot;tapa&quot;: 40, &quot;vacio&quot;: 90, &quot;papel&quot;: 140}
+COLORES = {&quot;tapa&quot;: &quot;AZUL&quot;, &quot;vacio&quot;: &quot;APAGADO&quot;, &quot;papel&quot;: &quot;VERDE&quot;}
+SEGURIDAD_MINIMA = 0.75
+REPETICIONES = 8         # veces seguidas que debe ver lo mismo
+SEGUNDOS_ABIERTA = 1.5
+
+
+class Estable:
+    &quot;&quot;&quot;Solo acepta una respuesta cuando se repite varias veces seguidas.&quot;&quot;&quot;
+
+    def __init__(self, repeticiones=REPETICIONES):
+        self.repeticiones, self.anterior, self.veces = repeticiones, None, 0
+
+    def agregar(self, clase):
+        self.veces = self.veces + 1 if clase == self.anterior else 1
+        self.anterior = clase
+        return clase if clase is not None and self.veces &gt;= self.repeticiones else None
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    modulo_robot.agregar_opciones(parser)
+    camara.agregar_opciones(parser)
+    op = parser.parse_args()
+    if not ARCHIVO_MODELO.exists():
+        raise SystemExit(&quot;Falta el modelo. Primero usa capturar.py y entrenar.py.&quot;)
+    # Un .joblib puede ejecutar código al abrirse: usa solo los que entrenaron ustedes.
+    modelo = joblib.load(ARCHIVO_MODELO)
+    estable, abierta_hasta, lista = Estable(), 0.0, True
+    ojo, resumir = camara.Camara(op.camara), Resumidor()
+    try:
+        with modulo_robot.Robot(op.puerto, op.simulado) as robot:
+            while True:
+                imagen = ojo.leer()
+                if imagen is None:
+                    time.sleep(0.2)
+                    continue
+                foto = camara.recorte_central(imagen, LADO)
+                p = modelo.predict_proba([resumir(foto)])[0]
+                clase = str(modelo.classes_[p.argmax()]) if p.max() &gt;= SEGURIDAD_MINIMA else None
+                segura = estable.agregar(clase)
+                ahora = time.monotonic()
+                if ahora &gt; abierta_hasta:
+                    robot.servo(ANGULOS[&quot;vacio&quot;])
+                    if segura == &quot;vacio&quot;:
+                        lista = True  # el objeto ya cayó: puede venir otro
+                        robot.color(COLORES[&quot;vacio&quot;])
+                    elif segura and lista:
+                        robot.color(COLORES[segura])
+                        robot.servo(ANGULOS[segura])
+                        abierta_hasta, lista = ahora + SEGUNDOS_ABIERTA, False
+                vista = cv2.resize(foto, (448, 448))
+                cv2.putText(vista, f&quot;{clase or &#x27;no estoy segura&#x27;} {p.max():.0%}&quot;, (10, 35),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 0), 2)
+                cv2.imshow(&quot;Reciclaje (Q para salir)&quot;, vista)
+                if cv2.waitKey(1) &amp; 0xFF == ord(&quot;q&quot;):
+                    break
+    finally:
+        ojo.cerrar()
+        resumir.cerrar()
+        cv2.destroyAllWindows()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>05-reciclaje/entrenar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 5, PASO 2 - Transferencia de aprendizaje.
+
+    uv run python 05-reciclaje/entrenar.py
+
+MobileNet ya aprendió a &quot;ver&quot; con miles de imágenes. Solo entrenamos la última
+parte, por eso bastan pocas fotos.
+&quot;&quot;&quot;
+
+from pathlib import Path
+
+import cv2
+import joblib
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
+from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict
+
+from vision import ARCHIVO_MODELO, CLASES, DATOS, Resumidor
+
+
+def sesion_de(archivo):
+    &quot;&quot;&quot;papel.20270105-160000_001.jpg -&gt; 20270105-160000&quot;&quot;&quot;
+    return Path(archivo).name.split(&quot;.&quot;)[1].split(&quot;_&quot;)[0]
+
+
+def nuevo_modelo():
+    return LogisticRegression(C=10, max_iter=2000)
+
+
+def main():
+    archivos = [(a, c) for c in CLASES for a in sorted((DATOS / c).glob(&quot;*.jpg&quot;))]
+    if len({c for _, c in archivos}) &lt; len(CLASES):
+        raise SystemExit(&quot;Faltan fotos de alguna clase. Usa capturar.py.&quot;)
+    resumir = Resumidor()
+    X = np.array([resumir(cv2.imread(str(a))) for a, _ in archivos])
+    resumir.cerrar()
+    y = np.array([c for _, c in archivos])
+    sesiones = np.array([sesion_de(a) for a, _ in archivos])
+
+    completas = all(set(y[sesiones != s]) == set(CLASES) for s in set(sesiones))
+    if len(set(sesiones)) &gt;= 2 and completas:
+        # Cada sesión se examina con una IA que nunca vio esa luz ni ese fondo.
+        dicho = cross_val_predict(nuevo_modelo(), X, y, groups=sesiones, cv=LeaveOneGroupOut())
+        print(f&quot;Fotos: {len(y)} en {len(set(sesiones))} sesiones&quot;)
+        print(f&quot;Aciertos en sesiones nuevas: {(dicho == y).mean():.0%}\n&quot;)
+        print(&quot;Filas = objeto real, columnas = lo que dijo la IA&quot;)
+        print(&quot; &quot; * 8 + &quot;&quot;.join(f&quot;{c:&gt;8}&quot; for c in CLASES))
+        for c, fila in zip(CLASES, confusion_matrix(y, dicho, labels=list(CLASES))):
+            print(f&quot;{c:&gt;8}&quot; + &quot;&quot;.join(f&quot;{n:&gt;8}&quot; for n in fila))
+    else:
+        print(&quot;Sin examen: hagan 2 o más sesiones, cada una con las tres clases.&quot;)
+
+    joblib.dump(nuevo_modelo().fit(X, y), ARCHIVO_MODELO)
+    print(&quot;\nModelo guardado en&quot;, ARCHIVO_MODELO)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>05-reciclaje/vision.py</summary><pre><code>&quot;&quot;&quot;Convierte una foto en una lista de números con una red ya entrenada (MobileNet).&quot;&quot;&quot;
+
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parent / &quot;comun&quot;))
+
+CLASES = (&quot;papel&quot;, &quot;tapa&quot;, &quot;vacio&quot;)
+DATOS = AQUI / &quot;datos&quot;
+ARCHIVO_MODELO = AQUI / &quot;modelo_reciclaje.joblib&quot;
+LADO = 224
+
+
+class Resumidor:
+    def __init__(self):
+        import mediapipe as mp
+        from mediapipe.tasks import python as tasks
+        from mediapipe.tasks.python import vision
+        from modelos import ruta_modelo
+
+        self._mp = mp
+        self._red = vision.ImageEmbedder.create_from_options(vision.ImageEmbedderOptions(
+            base_options=tasks.BaseOptions(model_asset_path=ruta_modelo(&quot;imagen&quot;)),
+            l2_normalize=True))
+
+    def __call__(self, imagen_bgr):
+        rgb = cv2.cvtColor(imagen_bgr, cv2.COLOR_BGR2RGB)
+        r = self._red.embed(self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=rgb))
+        return np.asarray(r.embeddings[0].embedding, dtype=np.float32)
+
+    def cerrar(self):
+        self._red.close()
+</code></pre></details>
+<nav class="siguiente" aria-label="Guías"><a href="04-varita-magica.html">Anterior: Varita mágica</a><a href="06-robot-asistente.html">Siguiente: Robot asistente</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

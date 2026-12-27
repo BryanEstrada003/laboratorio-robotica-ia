@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot asistente | Laboratorio de robótica + IA</title>
+<meta name="description" content="Entiende órdenes escritas">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia">
+<h1>6. Robot asistente y mini LLM</h1>
+<p><a class="boton principal" href="../demos/robot.html">Probar la demo en el navegador</a></p>
+<p><strong>Meta:</strong> escribirle al robot &quot;ponte azul y saluda&quot; y que lo haga.<br />
+<strong>Nuevo:</strong> qué es un LLM, por qué se equivoca y cómo ponerle límites.</p>
+<p>Usa el robot del proyecto 2, sin cambios.</p>
+<h2>Parte A: primero sin IA</h2>
+<pre><code class="language-bash">uv run python 06-robot-asistente/asistente.py --reglas --simulado
+uv run python 06-robot-asistente/asistente.py --reglas
+</code></pre>
+<p>Prueben &quot;ponte azul y saluda&quot;. Funciona, porque busca palabras. Ahora prueben &quot;ponte del color del cielo&quot; o &quot;<strong>no</strong> te pongas rojo&quot;. ¿Qué pasa?</p>
+<h2>Parte B: con un LLM en su PC</h2>
+<p>Corre en la computadora, sin enviar nada a internet. Usamos llama.cpp porque ocupa mucho menos que otras opciones: unos <strong>1.1 GB en total</strong>, contando el modelo.</p>
+<ol>
+<li>En las <a href="https://github.com/ggml-org/llama.cpp/releases">versiones de llama.cpp</a> descarga el archivo que termina en <code>bin-ubuntu-x64.tar.gz</code> (unos 23 MB) y descomprímelo.</li>
+<li>Descarga <code>qwen2.5-1.5b-instruct-q4_k_m.gguf</code> (1 GB) desde <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF">Qwen en Hugging Face</a>.</li>
+<li>En una terminal, dentro de la carpeta descomprimida:<pre><code class="language-bash">./llama-server -m /ruta/a/qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080 -c 2048
+</code></pre>
+</li>
+<li>En otra terminal, desde esta carpeta:<pre><code class="language-bash">uv run python 06-robot-asistente/asistente.py --simulado
+uv run python 06-robot-asistente/asistente.py
+</code></pre>
+</li>
+</ol>
+<p>Es un modelo pequeño: a veces entenderá mal. Eso también es parte del experimento.</p>
+<h3>La idea más importante</h3>
+<p><strong>El LLM propone, nuestro código decide.</strong> El LLM puede responder cualquier cosa, pero <code>validar()</code> solo deja pasar acciones de una lista fija. Si inventa <code>{&quot;tipo&quot;: &quot;motor&quot;}</code>, verán <code>[rechazada]</code>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Frase</th>
+<th>Reglas</th>
+<th>LLM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ponte azul y saluda</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ponte del color del cielo</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>No te pongas rojo</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Estoy triste, anímame</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Lava los platos</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Gira 500 grados</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Parte C: un LLM dentro de la ESP32-CAM</h2>
+<p>Un modelo de <strong>260 mil parámetros</strong> que inventa cuentos cortos <strong>en inglés</strong>. No conversa ni entiende órdenes. Un artículo midió <a href="https://circuitdigest.com/articles/running-260K-tiny-llm-on-esp32">unos 11 tokens por segundo</a> en una ESP32-CAM.</p>
+<ol>
+<li>Descarga el <a href="https://github.com/Circuit-Digest/ESP32-Tiny-LLM">proyecto de Circuit Digest</a> (licencia MIT).</li>
+<li>Crea una carpeta <code>Tiny_Llamas</code> con <code>Tiny_Llamas.ino</code> y el <code>run.c</code> principal (el otro <code>run.c</code> es para placas sin PSRAM).</li>
+<li>Dentro, crea <code>data</code> y pon ahí <code>stories260K.bin</code> y <code>tok512.bin</code>.</li>
+<li>En el Arduino IDE: placa <em>AI Thinker ESP32-CAM</em> y <em>Partition Scheme &gt; <strong>No OTA (2MB APP/2MB SPIFFS)</strong></em>. La opción por defecto no sirve: deja menos de 1 MB y el modelo pesa 1.05 MB.</li>
+<li>Sube los datos con el complemento <a href="https://github.com/earlephilhower/arduino-littlefs-upload/releases">arduino-littlefs-upload</a>, con el Monitor Serie cerrado, y después el programa.</li>
+<li>En el Monitor Serie (115200) escribe un comienzo: <code>One day, a robot</code></li>
+</ol>
+<p><strong>Experimento:</strong> en <code>Tiny_Llamas.ino</code>, el <code>0.8f</code> de <code>run_llama(...)</code> es la <strong>temperatura</strong>. Prueben 0.1 y 1.3 con el mismo comienzo. ¿Cuál es más repetitivo y cuál más loco?</p>
+<p><strong>Juego sin computadora:</strong> uno dice &quot;Había una vez&quot; y cada quien agrega <strong>una sola palabra</strong>. Así escribe un LLM: elige la siguiente palabra (o pedacito, llamado <em>token</em>) una y otra vez. ¿Sabe lo que dice o solo suena bien?</p>
+<h2>Demo familiar</h2>
+<ol>
+<li>Cada quien presenta 2 proyectos en 3 minutos: qué hace, cómo aprendió y <strong>dónde falla</strong>.</li>
+<li>La familia prueba la varita y el torneo.</li>
+<li>Muestren su mejor error de la bitácora.</li>
+</ol>
+<p>Hagan un ensayo el día anterior y graben un video de respaldo.</p>
+<h2>¿Cómo sé que funciona?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="06-robot-asistente:6e7aa350"><span>Cumple 10 órdenes válidas.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="06-robot-asistente:0b767104"><span>Rechaza 5 órdenes imposibles.</span></label></li>
+</ul>
+<h2>Si algo falla</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pasa esto</th>
+<th>Revisen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;El LLM no respondió&quot;</td>
+<td>La otra terminal debe seguir abierta con <code>llama-server</code></td>
+</tr>
+<tr>
+<td>Muy lento</td>
+<td>Cierren programas, o usen un modelo más pequeño</td>
+</tr>
+<tr>
+<td>&quot;LittleFS Mount Failed&quot;</td>
+<td>Partición equivocada o faltó subir la carpeta <code>data</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> inventa 10 frases para confundir al robot.</li>
+<li><strong>Constructor:</strong> agrega un gesto nuevo en <code>GESTOS</code> y en <code>hacer()</code>.</li>
+<li><strong>Mentor:</strong> añade voz a texto local, o mide qué porcentaje de 30 frases entiende el LLM frente a las reglas.</li>
+</ul>
+
+<h2>Código de este proyecto</h2>
+<details><summary>06-robot-asistente/asistente.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 6 - Háblale al robot por escrito.
+
+    uv run python 06-robot-asistente/asistente.py --reglas --simulado   (sin IA)
+    uv run python 06-robot-asistente/asistente.py --simulado            (con un LLM local)
+
+El LLM solo PROPONE acciones. validar() decide cuáles están permitidas.
+&quot;&quot;&quot;
+
+import argparse
+import json
+import re
+import sys
+import unicodedata
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / &quot;comun&quot;))
+import robot as modulo_robot
+from robot import ANGULO_MAX, ANGULO_MIN, COLORES
+
+MAX_ACCIONES = 6
+GESTOS = (&quot;saludar&quot;, &quot;decir_si&quot;, &quot;bailar&quot;)
+SONIDOS = (&quot;feliz&quot;, &quot;triste&quot;, &quot;alerta&quot;)
+
+ESQUEMA = {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+        &quot;respuesta&quot;: {&quot;type&quot;: &quot;string&quot;},
+        &quot;acciones&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;maxItems&quot;: MAX_ACCIONES,
+            &quot;items&quot;: {&quot;anyOf&quot;: [
+                {&quot;type&quot;: &quot;object&quot;, &quot;additionalProperties&quot;: False, &quot;required&quot;: [&quot;tipo&quot;, &quot;valor&quot;],
+                 &quot;properties&quot;: {&quot;tipo&quot;: {&quot;const&quot;: tipo}, &quot;valor&quot;: valor}}
+                for tipo, valor in (
+                    (&quot;color&quot;, {&quot;enum&quot;: list(COLORES)}),
+                    (&quot;girar&quot;, {&quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: ANGULO_MIN, &quot;maximum&quot;: ANGULO_MAX}),
+                    (&quot;gesto&quot;, {&quot;enum&quot;: list(GESTOS)}),
+                    (&quot;sonido&quot;, {&quot;enum&quot;: list(SONIDOS)}),
+                )
+            ]},
+        },
+    },
+    &quot;required&quot;: [&quot;respuesta&quot;, &quot;acciones&quot;],
+    &quot;additionalProperties&quot;: False,
+}
+
+INSTRUCCIONES = f&quot;&quot;&quot;Eres un robot de cartón amable que conversa con niños en español.
+Responde solo con JSON: {{&quot;respuesta&quot;: &quot;frase corta&quot;, &quot;acciones&quot;: [{{&quot;tipo&quot;: ..., &quot;valor&quot;: ...}}]}}
+Acciones posibles:
+- color: {&quot;, &quot;.join(COLORES)}
+- girar: número de {ANGULO_MIN} a {ANGULO_MAX} (90 es al frente)
+- gesto: {&quot;, &quot;.join(GESTOS)}
+- sonido: {&quot;, &quot;.join(SONIDOS)}
+Si te piden algo que no está en la lista, usa &quot;acciones&quot;: [] y di que no puedes hacerlo.
+Ejemplo: &quot;ponte azul y saluda&quot; -&gt;
+{{&quot;respuesta&quot;: &quot;¡Hola!&quot;, &quot;acciones&quot;: [{{&quot;tipo&quot;: &quot;color&quot;, &quot;valor&quot;: &quot;AZUL&quot;}}, {{&quot;tipo&quot;: &quot;gesto&quot;, &quot;valor&quot;: &quot;saludar&quot;}}]}}&quot;&quot;&quot;
+
+
+def validar(accion):
+    &quot;&quot;&quot;True solo si la acción está exactamente en la lista permitida.&quot;&quot;&quot;
+    if not isinstance(accion, dict) or set(accion) != {&quot;tipo&quot;, &quot;valor&quot;}:
+        return False
+    tipo, valor = accion[&quot;tipo&quot;], accion[&quot;valor&quot;]
+    if tipo == &quot;girar&quot;:
+        # type() y no isinstance(): en Python, True también cuenta como entero.
+        return type(valor) is int and ANGULO_MIN &lt;= valor &lt;= ANGULO_MAX
+    listas = {&quot;color&quot;: COLORES, &quot;gesto&quot;: GESTOS, &quot;sonido&quot;: SONIDOS}
+    return isinstance(tipo, str) and tipo in listas and isinstance(valor, str) and valor in listas[tipo]
+
+
+def interpretar(texto):
+    &quot;&quot;&quot;Texto del LLM -&gt; (respuesta, acciones permitidas, acciones rechazadas).&quot;&quot;&quot;
+    try:
+        datos = json.loads(texto)
+    except (json.JSONDecodeError, TypeError):
+        return &quot;No entendí. ¿Me lo dices de otra forma?&quot;, [], []
+    if not isinstance(datos, dict) or not isinstance(datos.get(&quot;acciones&quot;), list):
+        return &quot;No entendí. ¿Me lo dices de otra forma?&quot;, [], []
+    buenas = [a for a in datos[&quot;acciones&quot;] if validar(a)][:MAX_ACCIONES]
+    malas = [a for a in datos[&quot;acciones&quot;] if a not in buenas]
+    return str(datos.get(&quot;respuesta&quot;, &quot;&quot;))[:300], buenas, malas
+
+
+def sin_tildes(texto):
+    normal = unicodedata.normalize(&quot;NFD&quot;, texto.lower())
+    return &quot;&quot;.join(c for c in normal if unicodedata.category(c) != &quot;Mn&quot;)
+
+
+def con_reglas(frase):
+    &quot;&quot;&quot;La versión sin IA: busca palabras conocidas. Compárenla con el LLM.&quot;&quot;&quot;
+    palabras = re.findall(r&quot;[a-z]+|\d+&quot;, sin_tildes(frase))
+    acciones = []
+    significados = {
+        &quot;saluda&quot;: (&quot;gesto&quot;, &quot;saludar&quot;), &quot;hola&quot;: (&quot;gesto&quot;, &quot;saludar&quot;),
+        &quot;baila&quot;: (&quot;gesto&quot;, &quot;bailar&quot;), &quot;asiente&quot;: (&quot;gesto&quot;, &quot;decir_si&quot;),
+        &quot;izquierda&quot;: (&quot;girar&quot;, 40), &quot;derecha&quot;: (&quot;girar&quot;, 140), &quot;frente&quot;: (&quot;girar&quot;, 90),
+        &quot;feliz&quot;: (&quot;sonido&quot;, &quot;feliz&quot;), &quot;triste&quot;: (&quot;sonido&quot;, &quot;triste&quot;),
+        &quot;alerta&quot;: (&quot;sonido&quot;, &quot;alerta&quot;), &quot;apagate&quot;: (&quot;color&quot;, &quot;APAGADO&quot;),
+    }
+    significados.update({c.lower(): (&quot;color&quot;, c) for c in COLORES})
+    for palabra in palabras:
+        if palabra in significados:
+            tipo, valor = significados[palabra]
+            acciones.append({&quot;tipo&quot;: tipo, &quot;valor&quot;: valor})
+        elif palabra.isdigit():
+            acciones.append({&quot;tipo&quot;: &quot;girar&quot;, &quot;valor&quot;: int(palabra)})
+    respuesta = &quot;¡Listo!&quot; if acciones else &quot;No conozco esas palabras.&quot;
+    return json.dumps({&quot;respuesta&quot;: respuesta, &quot;acciones&quot;: acciones})
+
+
+def con_llm(frase, url, modelo):
+    pedido = {
+        &quot;model&quot;: modelo,
+        &quot;temperature&quot;: 0.2,
+        &quot;max_tokens&quot;: 300,
+        &quot;messages&quot;: [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: INSTRUCCIONES},
+                     {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: frase}],
+        &quot;response_format&quot;: {&quot;type&quot;: &quot;json_schema&quot;, &quot;json_schema&quot;: {
+            &quot;name&quot;: &quot;robot&quot;, &quot;strict&quot;: True, &quot;schema&quot;: ESQUEMA}},
+    }
+    peticion = urllib.request.Request(
+        url.rstrip(&quot;/&quot;) + &quot;/chat/completions&quot;, json.dumps(pedido).encode(),
+        {&quot;Content-Type&quot;: &quot;application/json&quot;})
+    with urllib.request.urlopen(peticion, timeout=120) as r:
+        return json.load(r)[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]
+
+
+def hacer(robot, accion, pausa):
+    tipo, valor = accion[&quot;tipo&quot;], accion[&quot;valor&quot;]
+    if tipo == &quot;color&quot;:
+        robot.color(valor)
+    elif tipo == &quot;girar&quot;:
+        robot.servo(valor)
+        pausa(0.8)
+    elif tipo == &quot;gesto&quot;:
+        for angulo in {&quot;saludar&quot;: (60, 120, 60, 120, 90), &quot;decir_si&quot;: (75, 105, 90),
+                       &quot;bailar&quot;: (40, 140, 60, 120, 40, 140, 90)}[valor]:
+            robot.servo(angulo)
+            pausa(0.5)
+    elif tipo == &quot;sonido&quot;:
+        for frecuencia, ms in {&quot;feliz&quot;: ((523, 120), (659, 120), (784, 200)),
+                               &quot;triste&quot;: ((392, 250), (330, 250), (262, 400)),
+                               &quot;alerta&quot;: ((1200, 150), (800, 150), (1200, 150))}[valor]:
+            robot.nota(frecuencia, ms)
+
+
+def main():
+    import time
+
+    parser = argparse.ArgumentParser()
+    modulo_robot.agregar_opciones(parser)
+    parser.add_argument(&quot;--reglas&quot;, action=&quot;store_true&quot;, help=&quot;sin LLM&quot;)
+    parser.add_argument(&quot;--url&quot;, default=&quot;http://127.0.0.1:8080/v1&quot;, help=&quot;servidor del LLM&quot;)
+    parser.add_argument(&quot;--modelo&quot;, default=&quot;local&quot;)
+    op = parser.parse_args()
+    pausa = (lambda s: None) if op.simulado else time.sleep
+
+    with modulo_robot.Robot(op.puerto, op.simulado) as robot:
+        print(&quot;Escribe una orden (o &#x27;salir&#x27;)&quot;)
+        while True:
+            try:
+                frase = input(&quot;\nTú: &quot;).strip()
+            except (EOFError, KeyboardInterrupt):
+                break
+            if frase.lower() == &quot;salir&quot;:
+                break
+            if not frase:
+                continue
+            try:
+                texto = con_reglas(frase) if op.reglas else con_llm(frase, op.url, op.modelo)
+            except (urllib.error.URLError, OSError, KeyError, ValueError) as error:
+                print(f&quot;El LLM no respondió ({error}). ¿Está encendido? También puedes usar --reglas.&quot;)
+                continue
+            respuesta, buenas, malas = interpretar(texto)
+            print(&quot;Robot:&quot;, respuesta)
+            for accion in malas:
+                print(&quot;  [rechazada]&quot;, accion)
+            for accion in buenas:
+                hacer(robot, accion, pausa)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<nav class="siguiente" aria-label="Guías"><a href="05-reciclaje.html">Anterior: Clasificador de reciclaje</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

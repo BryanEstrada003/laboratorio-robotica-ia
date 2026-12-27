@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descripcion}}">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="{{raiz}}estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{raiz}}estatico/estilos.css">
+<script type="module" src="{{raiz}}estatico/sitio.js"></script>
+{{scripts}}
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="{{raiz}}index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="{{raiz}}index.html#ruta">Ruta</a>
+<a href="{{raiz}}index.html#demos">Demos</a>
+<a href="{{raiz}}guias/banco-de-ideas.html">Más ideas</a>
+<a href="{{repo}}">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+{{contenido}}
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

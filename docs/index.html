@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de robótica + IA</title>
+<meta name="description" content="Seis proyectos con Arduino, ESP32-CAM e inteligencia artificial">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estatico/estilos.css">
+<script type="module" src="estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="index.html#ruta">Ruta</a>
+<a href="index.html#demos">Demos</a>
+<a href="guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+
+<section class="portada">
+<div><h1>Construye un robot y enséñale a pensar</h1>
+<p>Seis proyectos con Arduino, una ESP32&#8209;CAM y tu propia inteligencia artificial.</p>
+<div class="acciones"><a class="boton principal" href="guias/00-inventario.html">Empezar por el inventario</a>
+<a class="boton" href="demos/cara.html">Probar una demo</a></div></div>
+<div class="robot" id="robot-portada"></div>
+</section>
+<section id="ruta"><h2>La ruta de 6 semanas</h2>
+<ol class="ruta">
+<li><a href="guias/00-inventario.html"><span class="semana">Antes de empezar</span><span class="nombre"><strong>Inventario</strong>Descubrir qué trae el kit</span><span class="donde"></span><span class="avance" data-casillas="00-inventario:ccef2e32 00-inventario:dbbb4c3d 00-inventario:ac8a0c53"></span></a></li>
+<li><a href="guias/01-alarma-ventana.html"><span class="semana">Semana 1</span><span class="nombre"><strong>Alarma de ventana</strong>Suena si alguien abre la ventana</span><span class="donde">Sin IA</span><span class="avance" data-casillas="01-alarma-ventana:aa4db9c3 01-alarma-ventana:6eec1377 01-alarma-ventana:6e340e2f 01-alarma-ventana:2968e722"></span></a></li>
+<li><a href="guias/02-robot-que-te-sigue.html"><span class="semana">Semana 2</span><span class="nombre"><strong>Robot que te sigue</strong>La cabeza gira hacia tu cara</span><span class="donde">IA en la PC</span><span class="avance" data-casillas="02-robot-que-te-sigue:935ad747 02-robot-que-te-sigue:73aaf8d9 02-robot-que-te-sigue:2cad9170"></span></a></li>
+<li><a href="guias/03-piedra-papel-tijera.html"><span class="semana">Semana 3</span><span class="nombre"><strong>Piedra, papel o tijera</strong>Entrena una IA y juega contra ella</span><span class="donde">IA en la PC</span><span class="avance" data-casillas="03-piedra-papel-tijera:3f8fbff9 03-piedra-papel-tijera:227fcd3b 03-piedra-papel-tijera:a9b02ecd"></span></a></li>
+<li><a href="guias/04-varita-magica.html"><span class="semana">Semana 4</span><span class="nombre"><strong>Varita mágica</strong>Cada gesto lanza un hechizo</span><span class="donde">IA en el Arduino</span><span class="avance" data-casillas="04-varita-magica:b098e48c 04-varita-magica:613e86a7"></span></a></li>
+<li><a href="guias/05-reciclaje.html"><span class="semana">Semana 5</span><span class="nombre"><strong>Clasificador de reciclaje</strong>Reconoce objetos y los separa</span><span class="donde">IA en la ESP32-CAM</span><span class="avance" data-casillas="05-reciclaje:4f80572c 05-reciclaje:e1d14216 05-reciclaje:67c35d00"></span></a></li>
+<li><a href="guias/06-robot-asistente.html"><span class="semana">Semana 6</span><span class="nombre"><strong>Robot asistente</strong>Entiende órdenes escritas</span><span class="donde">LLM en la PC</span><span class="avance" data-casillas="06-robot-asistente:6e7aa350 06-robot-asistente:0b767104"></span></a></li>
+</ol>
+<p class="estado">El avance se guarda solo en este navegador, según las pruebas que marques en cada guía.</p></section>
+<section id="demos"><h2>Demos para probar ahora</h2>
+<ul class="demos">
+<li><a href="demos/cara.html">Sigue tu cara</a><p>Muévete frente a la cámara y el robot te sigue.</p></li>
+<li><a href="demos/manos.html">Piedra, papel o tijera</a><p>Enséñale tus gestos y juega contra él.</p></li>
+<li><a href="demos/robot.html">Panel del robot</a><p>Colores, giros y sonidos. Funciona sin cámara.</p></li>
+</ul></section>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

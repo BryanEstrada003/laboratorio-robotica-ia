@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarma de ventana | Laboratorio de robótica + IA</title>
+<meta name="description" content="Suena si alguien abre la ventana">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia">
+<h1>1. Alarma de ventana</h1>
+<p><strong>Meta:</strong> si alguien abre la ventana con la alarma armada, suena.<br />
+<strong>Nuevo:</strong> C++, <code>INPUT_PULLUP</code> y estados. <strong>Sin IA:</strong> un sensor simple es más confiable para esto.</p>
+<h2>La idea</h2>
+<p>Ya saben qué es un circuito cerrado. Peguen un pedazo de papel aluminio en el marco y otro en la hoja, de modo que <strong>se toquen cuando la ventana está cerrada</strong>.</p>
+<ul>
+<li>Cerrada: se tocan, el pin 2 está unido a GND y lee <code>LOW</code>.</li>
+<li>Abierta: se separan y el pin 2 lee <code>HIGH</code>.</li>
+<li><strong>Cable cortado: también lee <code>HIGH</code>.</strong> Cortar el cable no apaga la alarma, la dispara.</li>
+</ul>
+<p>Si el kit trae un sensor magnético (reed), reemplaza al aluminio sin cambiar el código.</p>
+<h2>Conexiones (con el USB desconectado)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Va a</th>
+<th>Y también a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aluminio del marco</td>
+<td>Pin 2</td>
+<td></td>
+</tr>
+<tr>
+<td>Aluminio de la hoja</td>
+<td>GND</td>
+<td></td>
+</tr>
+<tr>
+<td>Botón, una pata</td>
+<td>Pin 4</td>
+<td></td>
+</tr>
+<tr>
+<td>Botón, pata del otro lado</td>
+<td>GND</td>
+<td></td>
+</tr>
+<tr>
+<td>Buzzer (+)</td>
+<td>Pin 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Buzzer (−)</td>
+<td>GND</td>
+<td></td>
+</tr>
+<tr>
+<td>RGB, pata roja</td>
+<td>Resistencia de 330 Ω</td>
+<td>Pin 11</td>
+</tr>
+<tr>
+<td>RGB, pata verde</td>
+<td>Resistencia de 330 Ω</td>
+<td>Pin 10</td>
+</tr>
+<tr>
+<td>RGB, pata azul</td>
+<td>Resistencia de 330 Ω</td>
+<td>Pin 9</td>
+</tr>
+<tr>
+<td>RGB, pata más larga</td>
+<td>GND</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>El botón no lleva la resistencia de 10k: <code>INPUT_PULLUP</code> activa una que ya está dentro del Arduino. Por eso ahora <strong>presionado = <code>LOW</code></strong>, al revés que en el curso.</p>
+<h2>Pasos</h2>
+<ol>
+<li>Prueben primero sobre la mesa, tocando y separando dos cables.</li>
+<li>Abran <code>alarma_ventana/alarma_ventana.ino</code> en el Arduino IDE. Elijan la placa <em>Arduino UNO</em>, el puerto, y suban.</li>
+<li>Abran el Monitor Serie a <strong>115200</strong> para ver los estados.</li>
+<li>Háganlo en una caja de cartón con una ventanita y después en la ventana real, sin estorbar que se abra.</li>
+</ol>
+<h2>Cómo piensa: una máquina de estados</h2>
+<pre><code>DESARMADA --toque corto--&gt; SALIENDO --10 s--&gt; ARMADA --se abre--&gt; AVISO --5 s--&gt; SONANDO
+  verde                  azul parpadea         azul              amarillo         rojo
+     ^------------------- mantener el botón 2 segundos --------------------------------|
+</code></pre>
+<p>Cerrar la ventana durante el AVISO <strong>no</strong> detiene la alarma. ¿Por qué conviene así?</p>
+<h2>De mBlock a C++</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>C++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cuando Arduino Uno se inicia</td>
+<td><code>void setup() { ... }</code></td>
+</tr>
+<tr>
+<td>para siempre</td>
+<td><code>void loop() { ... }</code></td>
+</tr>
+<tr>
+<td>pon el pin digital 7 a alto</td>
+<td><code>digitalWrite(7, HIGH);</code></td>
+</tr>
+<tr>
+<td>lee pin digital 4</td>
+<td><code>digitalRead(4)</code></td>
+</tr>
+<tr>
+<td>lee pin analógico 0</td>
+<td><code>analogRead(A0)</code></td>
+</tr>
+<tr>
+<td>fija Sensor a 5</td>
+<td><code>int sensor = 5;</code></td>
+</tr>
+<tr>
+<td>si ... entonces / si no</td>
+<td><code>if (...) { ... } else { ... }</code></td>
+</tr>
+<tr>
+<td>igual (=)</td>
+<td><code>==</code> (¡dos signos!)</td>
+</tr>
+<tr>
+<td>toca nota</td>
+<td><code>tone(6, 523);</code></td>
+</tr>
+<tr>
+<td>espera 1 segundos</td>
+<td><code>delay(1000);</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>delay</code> congela el programa: el Arduino no vería la ventana mientras espera. Por eso usamos <code>millis()</code>, que funciona como mirar un reloj.</p>
+<h2>¿Cómo sé que funciona?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="01-alarma-ventana:aa4db9c3"><span>10 aperturas con la alarma armada: 10 alarmas.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="01-alarma-ventana:6eec1377"><span>10 minutos cerrada: ninguna falsa alarma.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="01-alarma-ventana:6e340e2f"><span>Desconectar el cable de la ventana: se dispara.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="01-alarma-ventana:2968e722"><span>Con la ventana abierta, no deja armarla.</span></label></li>
+</ul>
+<h2>Si algo falla</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pasa esto</th>
+<th>Revisen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Siempre dice &quot;Cierra la ventana primero&quot;</td>
+<td>El aluminio no se toca; prueben uniendo los cables</td>
+</tr>
+<tr>
+<td>El botón parece siempre presionado</td>
+<td>Está girado: usen patas de lados opuestos</td>
+</tr>
+<tr>
+<td>Los colores salen cambiados</td>
+<td>Intercambien los números de <code>PIN_ROJO</code>, <code>PIN_VERDE</code> y <code>PIN_AZUL</code></td>
+</tr>
+<tr>
+<td>Suena siempre el mismo tono</td>
+<td>El buzzer es &quot;activo&quot;; funciona igual como alarma</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> diseña un soporte para que el aluminio haga contacto siempre. Prueba 20 veces.</li>
+<li><strong>Constructor:</strong> agrega la fotorresistencia en A0 para que se arme sola cuando oscurezca.</li>
+<li><strong>Mentor:</strong> cambia el botón por una clave secreta de joystick (por ejemplo, izquierda-derecha-arriba).</li>
+<li><strong>Detectives:</strong> en el <em>Manual de Introducción</em>, página 7, el paso 8 dice que la resistencia de 10k va al <strong>positivo</strong>, pero el dibujo la muestra en el <strong>negativo</strong>. ¿Cuál funciona? Pista: ¿qué leería el pin 4 sin presionar el botón?</li>
+</ul>
+<blockquote>
+<p>Es un proyecto para aprender. No reemplaza un seguro en la ventana ni una alarma comercial. Si suena de verdad, avisen a un adulto; no vayan a investigar.</p>
+</blockquote>
+
+<h2>Código de este proyecto</h2>
+<details><summary>01-alarma-ventana/alarma_ventana/alarma_ventana.ino</summary><pre><code>// PROYECTO 1 - ALARMA DE VENTANA
+// Ventana cerrada: los dos contactos de aluminio se tocan y el pin 2 lee LOW.
+// Ventana abierta (o cable cortado): el pin 2 lee HIGH.
+//
+// Botón: toque corto = armar. Mantener 2 segundos = desarmar.
+
+const int PIN_VENTANA = 2;
+const int PIN_BOTON = 4;
+const int PIN_BUZZER = 6;
+const int PIN_ROJO = 11;
+const int PIN_VERDE = 10;
+const int PIN_AZUL = 9;
+
+// ---- Números para experimentar (en milisegundos) ----
+const unsigned long TIEMPO_SALIDA = 10000;    // para alejarte después de armar
+const unsigned long TIEMPO_AVISO = 5000;      // para desarmar antes de la sirena
+const unsigned long TIEMPO_SIRENA = 180000;   // después solo queda la luz
+const unsigned long TIEMPO_DESARMAR = 2000;   // cuánto mantener el botón
+const unsigned long TIEMPO_REBOTE = 50;       // ignora temblores del contacto
+
+enum Estado { DESARMADA, SALIENDO, ARMADA, AVISO, SONANDO };
+Estado estado = DESARMADA;
+unsigned long inicioEstado = 0;
+
+// Una entrada que ignora los rebotes.
+struct Entrada {
+  int pin;
+  int estable;
+  int ultima;
+  unsigned long cambio;
+};
+Entrada ventana = {PIN_VENTANA, HIGH, HIGH, 0};
+Entrada boton = {PIN_BOTON, HIGH, HIGH, 0};
+
+unsigned long inicioPulsacion = 0;
+bool pulsacionUsada = false;
+bool toqueCorto = false;
+bool toqueLargo = false;
+
+void actualizar(struct Entrada &amp;e) {
+  int lectura = digitalRead(e.pin);
+  if (lectura != e.ultima) {
+    e.ultima = lectura;
+    e.cambio = millis();
+  }
+  if (millis() - e.cambio &gt;= TIEMPO_REBOTE) e.estable = lectura;
+}
+
+void leerBoton() {
+  int antes = boton.estable;
+  actualizar(boton);
+  toqueCorto = false;
+  toqueLargo = false;
+  if (antes == HIGH &amp;&amp; boton.estable == LOW) {
+    inicioPulsacion = millis();
+    pulsacionUsada = false;
+  }
+  if (boton.estable == LOW &amp;&amp; !pulsacionUsada &amp;&amp;
+      millis() - inicioPulsacion &gt;= TIEMPO_DESARMAR) {
+    toqueLargo = true;
+    pulsacionUsada = true;
+  }
+  if (antes == LOW &amp;&amp; boton.estable == HIGH &amp;&amp; !pulsacionUsada) toqueCorto = true;
+}
+
+void color(int r, int g, int b) {
+  digitalWrite(PIN_ROJO, r);
+  digitalWrite(PIN_VERDE, g);
+  digitalWrite(PIN_AZUL, b);
+}
+
+// Cambia el sonido solo cuando hace falta (0 = silencio), para que suene limpio.
+int frecuenciaActual = 0;
+void sonar(int frecuencia) {
+  if (frecuencia == frecuenciaActual) return;
+  frecuenciaActual = frecuencia;
+  if (frecuencia == 0) noTone(PIN_BUZZER);
+  else tone(PIN_BUZZER, frecuencia);
+}
+
+void cambiarA(int nuevo) {
+  estado = (Estado)nuevo;
+  inicioEstado = millis();
+  sonar(0);
+  const char* nombres[] = {&quot;DESARMADA&quot;, &quot;SALIENDO&quot;, &quot;ARMADA&quot;, &quot;AVISO&quot;, &quot;SONANDO&quot;};
+  Serial.println(nombres[nuevo]);
+}
+
+void setup() {
+  // INPUT_PULLUP: una resistencia interna mantiene el pin en HIGH.
+  // Por eso no hace falta poner la de 10k.
+  pinMode(PIN_VENTANA, INPUT_PULLUP);
+  pinMode(PIN_BOTON, INPUT_PULLUP);
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_ROJO, OUTPUT);
+  pinMode(PIN_VERDE, OUTPUT);
+  pinMode(PIN_AZUL, OUTPUT);
+  Serial.begin(115200);
+  cambiarA(DESARMADA);
+}
+
+void loop() {
+  actualizar(ventana);
+  leerBoton();
+  bool abierta = (ventana.estable == HIGH);
+  unsigned long tiempo = millis() - inicioEstado;
+  bool parpadeo = (millis() / 250) % 2 == 0;
+
+  if (toqueLargo &amp;&amp; estado != DESARMADA) {
+    cambiarA(DESARMADA);
+    return;
+  }
+
+  switch (estado) {
+    case DESARMADA:
+      color(0, 1, 0);  // verde
+      if (toqueCorto) {
+        if (abierta) {
+          tone(PIN_BUZZER, 200, 400);  // no se puede armar con la ventana abierta
+          Serial.println(F(&quot;Cierra la ventana primero&quot;));
+        } else {
+          cambiarA(SALIENDO);
+        }
+      }
+      break;
+
+    case SALIENDO:
+      color(0, 0, parpadeo);  // azul parpadeando
+      if (tiempo &gt;= TIEMPO_SALIDA) cambiarA(abierta ? AVISO : ARMADA);
+      break;
+
+    case ARMADA:
+      color(0, 0, 1);  // azul fijo
+      if (abierta) cambiarA(AVISO);
+      break;
+
+    case AVISO:
+      color(1, 1, 0);  // amarillo
+      sonar(parpadeo ? 1000 : 0);
+      // Aunque vuelvan a cerrar la ventana, la alarma sigue adelante.
+      if (tiempo &gt;= TIEMPO_AVISO) cambiarA(SONANDO);
+      break;
+
+    case SONANDO:
+      color(parpadeo, 0, 0);  // rojo parpadeando
+      if (tiempo &lt; TIEMPO_SIRENA) sonar(parpadeo ? 2200 : 1500);
+      else sonar(0);
+      break;
+  }
+}
+</code></pre></details>
+<nav class="siguiente" aria-label="Guías"><a href="00-inventario.html">Anterior: Inventario</a><a href="02-robot-que-te-sigue.html">Siguiente: Robot que te sigue</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

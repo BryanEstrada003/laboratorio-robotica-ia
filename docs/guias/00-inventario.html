@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario | Laboratorio de robótica + IA</title>
+<meta name="description" content="Descubrir qué trae el kit">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia">
+<h1>0. Inventario: ¿qué tenemos?</h1>
+<p>La factura dice &quot;kit starter Arduino R3&quot;, pero no qué trae. Hoy lo averiguan.</p>
+<h2>Pasos</h2>
+<ol>
+<li>Saquen todo sobre una mesa clara y agrupen lo que se parece.</li>
+<li>Tomen <strong>una foto general</strong> y otra de cada módulo por los dos lados: casi siempre tienen el nombre impreso.</li>
+<li>Marquen la tabla.</li>
+<li>Separen lo que no reconozcan en un frasco &quot;misterio&quot;.</li>
+</ol>
+<h2>Lo que necesitan los proyectos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Cantidad</th>
+<th>Proyectos</th>
+<th>¿Tenemos?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino UNO y cable USB</td>
+<td>1</td>
+<td>1 al 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Protoboard y jumpers</td>
+<td>1</td>
+<td>1 al 6</td>
+<td></td>
+</tr>
+<tr>
+<td>LED RGB de cátodo común</td>
+<td>1</td>
+<td>1 al 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Resistencias de 330 Ω (naranja-naranja-café)</td>
+<td>3</td>
+<td>1 al 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>1</td>
+<td>1 al 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Botón</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Servomotor pequeño (SG90)</td>
+<td>1</td>
+<td>2 al 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Joystick</td>
+<td>1</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>ESP32-CAM y su base USB</td>
+<td>1</td>
+<td>5 y 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Cartón, cinta, papel aluminio, sorbetes</td>
+<td></td>
+<td>todos</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Módulos que tal vez trae el kit</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cómo se ve</th>
+<th>Qué es</th>
+<th>Para qué serviría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dos &quot;ojos&quot; metálicos redondos</td>
+<td>Ultrasonido HC-SR04</td>
+<td>Medir distancia</td>
+</tr>
+<tr>
+<td>Cúpula blanca de plástico</td>
+<td>PIR HC-SR501</td>
+<td>Detectar personas que se mueven</td>
+</tr>
+<tr>
+<td>Cajita azul o blanca con rejilla</td>
+<td>DHT11</td>
+<td>Temperatura y humedad</td>
+</tr>
+<tr>
+<td>Tubito de vidrio con dos láminas</td>
+<td>Sensor magnético (reed)</td>
+<td>Reemplaza el aluminio en la alarma</td>
+</tr>
+<tr>
+<td>Placa con un chip pequeño, dice MPU6050</td>
+<td>Acelerómetro</td>
+<td>Una varita mágica de verdad</td>
+</tr>
+<tr>
+<td>Placa azul grande con tarjeta y llavero</td>
+<td>RFID RC522</td>
+<td>Abrir una caja fuerte con tarjeta</td>
+</tr>
+<tr>
+<td>Pantalla verde o azul de 2 líneas</td>
+<td>LCD 16x2</td>
+<td>Mostrar mensajes y marcadores</td>
+</tr>
+<tr>
+<td>Teclado de 4x4</td>
+<td>Teclado</td>
+<td>Clave para la alarma</td>
+</tr>
+<tr>
+<td>Caja azul con tornillos</td>
+<td>Relé</td>
+<td><strong>Guardar.</strong> No conectar a la pared</td>
+</tr>
+</tbody>
+</table></div>
+<h2>¿La ESP32-CAM tiene USB?</h2>
+<ul>
+<li><strong>Con base que tiene conector USB (ESP32-CAM-MB):</strong> se conecta directo.</li>
+<li><strong>Sin base:</strong> hace falta un adaptador USB-serie, y unir GPIO0 con GND solo al cargar el programa. Conseguir la base es mucho más cómodo.</li>
+</ul>
+<h2>¿Terminamos?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="00-inventario:ccef2e32"><span>Cada pieza de la primera tabla está marcada.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="00-inventario:dbbb4c3d"><span>Hay fotos de todos los módulos. Con ellas se pueden elegir más proyectos.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="00-inventario:ac8a0c53"><span>El LED &quot;L&quot; del Arduino parpadea al cargar <em>Archivo &gt; Ejemplos &gt; 01.Basics &gt; Blink</em>.</span></label></li>
+</ul>
+
+
+<nav class="siguiente" aria-label="Guías"><a href="01-alarma-ventana.html">Siguiente: Alarma de ventana</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

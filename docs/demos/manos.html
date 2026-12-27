@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piedra, papel o tijera | Laboratorio de robótica + IA</title>
+<meta name="description" content="Enséñale tus gestos y juega contra él.">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/demo-manos.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<h1>Piedra, papel o tijera</h1>
+<p>Esta IA empieza sin saber nada. Tú le enseñas los tres gestos.</p>
+<div class="demo"><div><div class="escena"><p>Tu video se procesa aquí mismo: no se sube ni se guarda.</p>
+<video id="video" playsinline muted></video><canvas id="lienzo"></canvas></div>
+<p class="lectura" id="lectura"></p>
+<button type="button" class="principal" id="camara">Encender cámara</button>
+<p class="estado" id="estado-camara" role="status">Cámara apagada.</p></div><div><div class="robot" id="robot"></div>
+<button type="button" id="conectar">Conectar Arduino</button>
+<p class="estado" id="estado-arduino" role="status"></p></div></div>
+<ol class="pasos">
+<li><h2>1. Enséñale</h2><p>Mantén presionado un botón mientras mueves un poco la mano. Suelta, cambia de posición y repite: mínimo 2 tomas de cada gesto.</p>
+<div class="gestos"><div><button type="button" id="grabar-piedra" disabled>✊ Piedra</button><small id="cuenta-piedra"></small></div>
+<div><button type="button" id="grabar-papel" disabled>✋ Papel</button><small id="cuenta-papel"></small></div>
+<div><button type="button" id="grabar-tijera" disabled>✌️ Tijera</button><small id="cuenta-tijera"></small></div></div>
+<p><button type="button" id="borrar" disabled>Borrar todo y empezar de nuevo</button></p></li>
+<li><h2>2. Tómale un examen</h2><p>Aparta la última toma de cada gesto y comprueba si la reconoce.</p>
+<button type="button" id="examinar" disabled>Tomar examen</button><div id="resultado-examen" aria-live="polite"></div></li>
+<li><h2>3. Juega</h2><p>El robot elige antes de ver tu mano.</p>
+<button type="button" class="principal" id="jugar" disabled>Jugar una ronda</button>
+<p class="mensaje" id="mensaje" role="status"></p><p class="lectura" id="marcador"></p></li>
+</ol>
+<p>Prueba esto: enséñale solo con tu mano y pide a otra persona que juegue. ¿La reconoce igual?
+<a href="../guias/03-piedra-papel-tijera.html">Ver la guía completa</a></p>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

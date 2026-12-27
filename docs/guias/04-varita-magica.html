@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varita mágica | Laboratorio de robótica + IA</title>
+<meta name="description" content="Cada gesto lanza un hechizo">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia">
+<h1>4. Varita mágica (TinyML)</h1>
+<p><strong>Meta:</strong> hacer gestos con el joystick y que el Arduino, <strong>sin computadora</strong>, reconozca el hechizo.<br />
+<strong>Nuevo:</strong> una IA que cabe en 2 KB de memoria.</p>
+<h2>Conexiones</h2>
+<p>Las del robot del proyecto 2, más:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Joystick</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>+5V</td>
+<td>5 V</td>
+</tr>
+<tr>
+<td>VRx</td>
+<td>A0</td>
+</tr>
+<tr>
+<td>VRy</td>
+<td>A1</td>
+</tr>
+<tr>
+<td>SW (botón)</td>
+<td>Pin 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para que parezca varita, peguen un sorbete largo a la palanca.</p>
+<h2>Paso 1: grabar gestos</h2>
+<p>Suban <code>captura/captura.ino</code>, cierren el Monitor Serie y ejecuten:</p>
+<pre><code class="language-bash">uv run python 04-varita-magica/capturar.py --persona ana --gesto circulo --cantidad 20
+</code></pre>
+<p>Repitan con <code>zigzag</code>, <code>golpe</code> y <code>quieto</code>, y con cada persona. Presionen la palanca y hagan el gesto <strong>durante 1 segundo</strong>, mientras la luz está verde.</p>
+<ul>
+<li><strong>circulo:</strong> una vuelta por los bordes.</li>
+<li><strong>zigzag:</strong> izquierda-derecha muy rápido, varias veces.</li>
+<li><strong>golpe:</strong> un solo movimiento hacia abajo, y soltar.</li>
+<li><strong>quieto:</strong> no mover nada. Sirve para que la IA sepa decir &quot;aquí no hubo gesto&quot;.</li>
+</ul>
+<h2>Paso 2: entrenar</h2>
+<pre><code class="language-bash">uv run python 04-varita-magica/entrenar.py
+uv run python 04-varita-magica/entrenar.py --probar-con ana
+</code></pre>
+<p>Esto escribe <code>varita/modelo.h</code>. <strong>Ábranlo:</strong> es un montón de <code>if / else</code>, como los que hacían en mBlock. La diferencia es que <strong>los números los eligió la IA</strong> mirando sus datos.</p>
+<p>La IA no ve los 80 números del gesto, sino un resumen de 6 (los <strong>rasgos</strong>):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Rasgo</th>
+<th>Pregunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rango_x</code>, <code>rango_y</code></td>
+<td>¿Qué tan lejos llegó la palanca?</td>
+</tr>
+<tr>
+<td><code>cruces_x</code>, <code>cruces_y</code></td>
+<td>¿Cuántas veces cruzó de un lado al otro?</td>
+</tr>
+<tr>
+<td><code>recorrido_x</code>, <code>recorrido_y</code></td>
+<td>¿Cuánto camino hizo en total?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Paso 3: magia</h2>
+<ol>
+<li>Suban <code>varita/varita.ino</code>.</li>
+<li>En el Monitor Serie (115200) verán el gesto y cuántos microsegundos tardó la IA.</li>
+<li>Conecten el Arduino a un cargador USB o una batería portátil: <strong>funciona sin la PC</strong>.</li>
+</ol>
+<h2>Antes de entrenar: ganarle a la máquina</h2>
+<p>Dibujen en papel su propio árbol: &quot;si cruza más de __ veces, es zigzag...&quot;. Compárenlo con el de la IA. ¿Se parecen?</p>
+<h2>¿Cómo sé que funciona?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="04-varita-magica:b098e48c"><span>10 intentos de cada gesto, anotados en la bitácora.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="04-varita-magica:613e86a7"><span>Probado por alguien que <strong>no</strong> grabó datos.</span></label></li>
+</ul>
+<h2>Si algo falla</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pasa esto</th>
+<th>Revisen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No graba nada</td>
+<td>SW va al pin 2; el Monitor Serie debe estar cerrado</td>
+</tr>
+<tr>
+<td>Todo sale &quot;quieto&quot;</td>
+<td>VRx en A0, VRy en A1, joystick a 5 V</td>
+</tr>
+<tr>
+<td>Funciona con uno y no con otro</td>
+<td>Graben más ejemplos de esa persona</td>
+</tr>
+<tr>
+<td>Funciona raro desde el inicio</td>
+<td><code>modelo.h</code> todavía es el de demostración: entrenen el suyo</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> inventa los hechizos y cambia sus luces y sonidos.</li>
+<li><strong>Constructor:</strong> agrega un gesto nuevo. Hay que tocar <code>GESTOS</code> en <code>capturar.py</code> y <code>lanzarHechizo</code> en <code>varita.ino</code>.</li>
+<li><strong>Mentor:</strong> compara el árbol con una red neuronal pequeña: ¿cuánta memoria usaría y cuánto mejora? Si el kit trae un MPU6050, hagan una varita de verdad.</li>
+</ul>
+
+<h2>Código de este proyecto</h2>
+<details><summary>04-varita-magica/captura/captura.ino</summary><pre><code>// PROYECTO 4, PASO 1 - GRABAR GESTOS
+// Presiona el botón del joystick y haz el gesto durante 1 segundo.
+// El Arduino envía las 40 posiciones por USB; capturar.py las guarda.
+
+const int PIN_X = A0;
+const int PIN_Y = A1;
+const int PIN_BOTON = 2;
+const int PIN_LUZ = 10;      // RGB verde: encendida mientras graba
+
+const int MUESTRAS = 40;
+const unsigned long MS_ENTRE_MUESTRAS = 25;  // 40 x 25 ms = 1 segundo
+
+int x[MUESTRAS];
+int y[MUESTRAS];
+
+void setup() {
+  pinMode(PIN_BOTON, INPUT_PULLUP);
+  pinMode(PIN_LUZ, OUTPUT);
+  Serial.begin(115200);
+  Serial.println(F(&quot;LISTO&quot;));
+}
+
+void loop() {
+  if (digitalRead(PIN_BOTON) == HIGH) return;
+
+  digitalWrite(PIN_LUZ, HIGH);
+  for (int i = 0; i &lt; MUESTRAS; i++) {
+    x[i] = analogRead(PIN_X);
+    y[i] = analogRead(PIN_Y);
+    delay(MS_ENTRE_MUESTRAS);
+  }
+  digitalWrite(PIN_LUZ, LOW);
+
+  Serial.print(F(&quot;GESTO&quot;));
+  for (int i = 0; i &lt; MUESTRAS; i++) { Serial.print(&#x27;,&#x27;); Serial.print(x[i]); }
+  for (int i = 0; i &lt; MUESTRAS; i++) { Serial.print(&#x27;,&#x27;); Serial.print(y[i]); }
+  Serial.println();
+
+  while (digitalRead(PIN_BOTON) == LOW) delay(10);  // espera a que lo sueltes
+  delay(200);
+}
+</code></pre></details>
+<details><summary>04-varita-magica/varita/varita.ino</summary><pre><code>// PROYECTO 4, PASO 3 - LA VARITA MÁGICA
+// La IA corre DENTRO del Arduino: no necesita la computadora, solo energía.
+// modelo.h lo escribe entrenar.py con los gestos que ustedes grabaron.
+
+#include &lt;Servo.h&gt;
+#include &quot;rasgos.h&quot;
+#include &quot;modelo.h&quot;
+
+const int PIN_X = A0;
+const int PIN_Y = A1;
+const int PIN_BOTON = 2;
+const int PIN_BUZZER = 6;
+const int PIN_SERVO = 7;
+const int PIN_ROJO = 11;
+const int PIN_VERDE = 10;
+const int PIN_AZUL = 9;
+const unsigned long MS_ENTRE_MUESTRAS = 25;
+
+Servo servo;
+int x[MUESTRAS];
+int y[MUESTRAS];
+
+void color(int r, int g, int b) {
+  digitalWrite(PIN_ROJO, r);
+  digitalWrite(PIN_VERDE, g);
+  digitalWrite(PIN_AZUL, b);
+}
+
+void nota(int frecuencia, int ms) {
+  tone(PIN_BUZZER, frecuencia);
+  delay(ms);
+  noTone(PIN_BUZZER);
+}
+
+// ---- Los hechizos: cámbienlos a su gusto ----
+void lanzarHechizo(const char* gesto) {
+  if (strcmp(gesto, &quot;circulo&quot;) == 0) {          // escudo
+    color(0, 0, 1);
+    for (int f = 400; f &lt;= 1200; f += 100) nota(f, 40);
+  } else if (strcmp(gesto, &quot;zigzag&quot;) == 0) {    // rayo
+    for (int i = 0; i &lt; 6; i++) {
+      color(1, 1, 0);
+      nota(1800, 40);
+      color(0, 0, 0);
+      nota(900, 40);
+    }
+  } else if (strcmp(gesto, &quot;golpe&quot;) == 0) {     // martillo
+    color(1, 0, 0);
+    servo.write(150);
+    nota(150, 300);
+    servo.write(90);
+    delay(300);
+  } else {                                      // quieto: no pasa nada
+    delay(200);
+  }
+  delay(300);
+  color(0, 0, 0);
+}
+
+void setup() {
+  pinMode(PIN_BOTON, INPUT_PULLUP);
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_ROJO, OUTPUT);
+  pinMode(PIN_VERDE, OUTPUT);
+  pinMode(PIN_AZUL, OUTPUT);
+  servo.write(90);
+  servo.attach(PIN_SERVO);
+  Serial.begin(115200);
+}
+
+void loop() {
+  if (digitalRead(PIN_BOTON) == HIGH) return;
+
+  color(0, 1, 0);  // verde: haz el gesto ahora
+  for (int i = 0; i &lt; MUESTRAS; i++) {
+    x[i] = analogRead(PIN_X);
+    y[i] = analogRead(PIN_Y);
+    delay(MS_ENTRE_MUESTRAS);
+  }
+  color(0, 0, 0);
+
+  long rasgos[NUM_RASGOS];
+  calcularRasgos(x, y, rasgos);
+  unsigned long antes = micros();
+  int clase = predecir(rasgos);
+  unsigned long tardo = micros() - antes;
+
+  Serial.print(NOMBRES[clase]);
+  Serial.print(F(&quot;  (la IA tardo &quot;));
+  Serial.print(tardo);
+  Serial.println(F(&quot; microsegundos)&quot;));
+
+  lanzarHechizo(NOMBRES[clase]);
+  while (digitalRead(PIN_BOTON) == LOW) delay(10);
+}
+</code></pre></details>
+<details><summary>04-varita-magica/varita/modelo.h</summary><pre><code>// MODELO DE DEMOSTRACIÓN hecho con gestos inventados por computadora.
+// Reemplácenlo con el suyo: capturar.py y luego entrenar.py lo escriben de nuevo.
+#ifndef MODELO_H
+#define MODELO_H
+
+const char* const NOMBRES[] = {&quot;circulo&quot;, &quot;golpe&quot;, &quot;quieto&quot;, &quot;zigzag&quot;};
+
+int predecir(const long* rasgos) {
+  if (rasgos[1] &lt;= 0L) {  // cruces_x
+    if (rasgos[5] &lt;= 739L) {  // recorrido_y
+      return 2;  // quieto
+    } else {
+      return 1;  // golpe
+    }
+  } else {
+    if (rasgos[1] &lt;= 3L) {  // cruces_x
+      return 0;  // circulo
+    } else {
+      return 3;  // zigzag
+    }
+  }
+}
+
+#endif
+</code></pre></details>
+<details><summary>04-varita-magica/varita/rasgos.h</summary><pre><code>// Resume un gesto (40 posiciones del joystick) en 6 números llamados &quot;rasgos&quot;.
+// OJO: rasgos.py hace exactamente las mismas cuentas. Si cambias uno, cambia el otro.
+#ifndef RASGOS_H
+#define RASGOS_H
+
+const int MUESTRAS = 40;
+const int NUM_RASGOS = 6;
+const int CENTRO = 512;
+const int ZONA_MUERTA = 150;
+
+// Para un eje: rango, veces que cruza el centro y recorrido total.
+void rasgosDeEje(const int* datos, long* salida) {
+  int minimo = datos[0], maximo = datos[0];
+  int lado = 0;  // -1 izquierda, 1 derecha, 0 todavía en el centro
+  long cruces = 0, recorrido = 0;
+  for (int i = 0; i &lt; MUESTRAS; i++) {
+    int v = datos[i];
+    if (v &lt; minimo) minimo = v;
+    if (v &gt; maximo) maximo = v;
+    if (i &gt; 0) recorrido += (v &gt; datos[i - 1]) ? v - datos[i - 1] : datos[i - 1] - v;
+    int nuevo = (v &gt; CENTRO + ZONA_MUERTA) ? 1 : (v &lt; CENTRO - ZONA_MUERTA) ? -1 : 0;
+    if (nuevo != 0) {
+      if (lado != 0 &amp;&amp; nuevo != lado) cruces++;
+      lado = nuevo;
+    }
+  }
+  salida[0] = maximo - minimo;
+  salida[1] = cruces;
+  salida[2] = recorrido;
+}
+
+void calcularRasgos(const int* x, const int* y, long* rasgos) {
+  rasgosDeEje(x, rasgos);
+  rasgosDeEje(y, rasgos + 3);
+}
+
+#endif
+</code></pre></details>
+<details><summary>04-varita-magica/capturar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 4, PASO 1 - Guarda los gestos que envía captura.ino.
+
+    uv run python 04-varita-magica/capturar.py --persona ana --gesto circulo --cantidad 20
+&quot;&quot;&quot;
+
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parent / &quot;comun&quot;))
+from rasgos import MUESTRAS
+
+GESTOS = (&quot;circulo&quot;, &quot;zigzag&quot;, &quot;golpe&quot;, &quot;quieto&quot;)
+
+
+def leer_linea(texto):
+    &quot;&quot;&quot;&#x27;GESTO,512,...&#x27; -&gt; lista de 80 números, o None si llegó incompleta.&quot;&quot;&quot;
+    partes = texto.strip().split(&quot;,&quot;)
+    if partes[0] != &quot;GESTO&quot; or len(partes) != 1 + 2 * MUESTRAS:
+        return None
+    try:
+        numeros = [int(p) for p in partes[1:]]
+    except ValueError:
+        return None
+    return numeros if all(0 &lt;= n &lt;= 1023 for n in numeros) else None
+
+
+def main():
+    import serial
+    from robot import buscar_puerto
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--persona&quot;, required=True, help=&quot;un apodo&quot;)
+    parser.add_argument(&quot;--gesto&quot;, required=True, choices=GESTOS)
+    parser.add_argument(&quot;--cantidad&quot;, type=int, default=20)
+    parser.add_argument(&quot;--puerto&quot;)
+    parser.add_argument(&quot;--archivo&quot;, type=Path, default=AQUI / &quot;gestos.csv&quot;)
+    op = parser.parse_args()
+
+    nuevo = not op.archivo.exists()
+    with serial.Serial(op.puerto or buscar_puerto(), 115200, timeout=0.5) as puerto, \
+            op.archivo.open(&quot;a&quot;, newline=&quot;&quot;) as archivo:
+        escritor = csv.writer(archivo)
+        if nuevo:
+            escritor.writerow([&quot;persona&quot;, &quot;gesto&quot;] + [f&quot;x{i}&quot; for i in range(MUESTRAS)]
+                              + [f&quot;y{i}&quot; for i in range(MUESTRAS)])
+        print(f&quot;Presiona el joystick y haz &#x27;{op.gesto}&#x27;. Ctrl+C para terminar antes.&quot;)
+        hechos = 0
+        try:
+            while hechos &lt; op.cantidad:
+                texto = puerto.readline().decode(&quot;ascii&quot;, &quot;ignore&quot;)
+                if not texto.startswith(&quot;GESTO&quot;):
+                    continue
+                numeros = leer_linea(texto)
+                if numeros is None:
+                    print(&quot;  Llegó incompleto, repítelo&quot;)
+                    continue
+                escritor.writerow([op.persona, op.gesto] + numeros)
+                archivo.flush()
+                hechos += 1
+                print(f&quot;  {hechos}/{op.cantidad}&quot;)
+        except KeyboardInterrupt:
+            print(&quot;\nTerminado antes de tiempo&quot;)
+    print(&quot;Guardado en&quot;, op.archivo)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>04-varita-magica/entrenar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 4, PASO 2 - Entrena un árbol de decisión y lo convierte en modelo.h.
+
+    uv run python 04-varita-magica/entrenar.py
+    uv run python 04-varita-magica/entrenar.py --probar-con ana
+
+Con --probar-con, la IA aprende de los demás y se examina con esa persona.
+&quot;&quot;&quot;
+
+import argparse
+import csv
+import math
+from pathlib import Path
+
+from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+from rasgos import MUESTRAS, NOMBRES_RASGOS, calcular_rasgos
+
+AQUI = Path(__file__).resolve().parent
+
+
+def cargar(archivo):
+    rasgos, gestos, personas = [], [], []
+    with open(archivo, newline=&quot;&quot;) as f:
+        for fila in csv.DictReader(f):
+            x = [int(fila[f&quot;x{i}&quot;]) for i in range(MUESTRAS)]
+            y = [int(fila[f&quot;y{i}&quot;]) for i in range(MUESTRAS)]
+            rasgos.append(calcular_rasgos(x, y))
+            gestos.append(fila[&quot;gesto&quot;])
+            personas.append(fila[&quot;persona&quot;])
+    return rasgos, gestos, personas
+
+
+def nuevo_arbol():
+    return DecisionTreeClassifier(max_depth=4, min_samples_leaf=3, random_state=0)
+
+
+def a_codigo(modelo, nota=&quot;&quot;):
+    &quot;&quot;&quot;Escribe el árbol como if/else de C++ que se puede leer.&quot;&quot;&quot;
+    arbol = modelo.tree_
+
+    def rama(nodo, margen):
+        if arbol.children_left[nodo] == -1:
+            clase = int(arbol.value[nodo][0].argmax())
+            return f&quot;{margen}return {clase};  // {modelo.classes_[clase]}\n&quot;
+        i = arbol.feature[nodo]
+        # Los rasgos son enteros: comparar con el entero de abajo da lo mismo.
+        corte = math.floor(arbol.threshold[nodo])
+        return (f&quot;{margen}if (rasgos[{i}] &lt;= {corte}L) {{  // {NOMBRES_RASGOS[i]}\n&quot;
+                + rama(arbol.children_left[nodo], margen + &quot;  &quot;)
+                + f&quot;{margen}}} else {{\n&quot;
+                + rama(arbol.children_right[nodo], margen + &quot;  &quot;)
+                + f&quot;{margen}}}\n&quot;)
+
+    nombres = &quot;, &quot;.join(f&#x27;&quot;{c}&quot;&#x27; for c in modelo.classes_)
+    return (f&quot;// Escrito por entrenar.py. {nota}\n&quot;
+            &quot;#ifndef MODELO_H\n#define MODELO_H\n\n&quot;
+            f&quot;const char* const NOMBRES[] = {{{nombres}}};\n\n&quot;
+            &quot;int predecir(const long* rasgos) {\n&quot; + rama(0, &quot;  &quot;) + &quot;}\n\n#endif\n&quot;)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--archivo&quot;, type=Path, default=AQUI / &quot;gestos.csv&quot;)
+    parser.add_argument(&quot;--probar-con&quot;, metavar=&quot;PERSONA&quot;)
+    parser.add_argument(&quot;--salida&quot;, type=Path, default=AQUI / &quot;varita&quot; / &quot;modelo.h&quot;)
+    op = parser.parse_args()
+    if not op.archivo.exists():
+        raise SystemExit(&quot;Todavía no hay gestos. Primero usa capturar.py.&quot;)
+
+    X, y, personas = cargar(op.archivo)
+    if len(set(y)) &lt; 2 or min(y.count(g) for g in set(y)) &lt; 8:
+        raise SystemExit(&quot;Graba al menos 8 ejemplos de 2 o más gestos.&quot;)
+
+    if op.probar_con:
+        if op.probar_con not in personas or len(set(personas)) &lt; 2:
+            raise SystemExit(f&quot;Necesito gestos de {op.probar_con} y de alguien más.&quot;)
+        prueba = [p == op.probar_con for p in personas]
+        X_e = [r for r, t in zip(X, prueba) if not t]
+        y_e = [g for g, t in zip(y, prueba) if not t]
+        X_p = [r for r, t in zip(X, prueba) if t]
+        y_p = [g for g, t in zip(y, prueba) if t]
+    else:
+        X_e, X_p, y_e, y_p = train_test_split(X, y, test_size=0.25, stratify=y, random_state=0)
+
+    examen = nuevo_arbol().fit(X_e, y_e)
+    prediccion = examen.predict(X_p)
+    aciertos = accuracy_score(y_p, prediccion)
+    clases = sorted(set(y))
+    print(f&quot;Aprendió de {len(y_e)} gestos y se examinó con {len(y_p)} que no había visto&quot;)
+    print(f&quot;Aciertos: {aciertos:.0%}\n&quot;)
+    print(&quot;Filas = gesto real, columnas = lo que dijo la IA&quot;)
+    print(&quot; &quot; * 10 + &quot;&quot;.join(f&quot;{c:&gt;10}&quot; for c in clases))
+    for nombre, fila in zip(clases, confusion_matrix(y_p, prediccion, labels=clases)):
+        print(f&quot;{nombre:&gt;10}&quot; + &quot;&quot;.join(f&quot;{n:&gt;10}&quot; for n in fila))
+
+    # Para el Arduino se entrena de nuevo con todos los datos.
+    final = nuevo_arbol().fit(X, y)
+    print(&quot;\nEsto es lo que aprendió la IA:\n&quot;)
+    print(export_text(final, feature_names=NOMBRES_RASGOS, decimals=0))
+    op.salida.write_text(a_codigo(final, f&quot;Aciertos en el examen: {aciertos:.0%}&quot;), encoding=&quot;utf-8&quot;)
+    print(&quot;Modelo guardado en&quot;, op.salida)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>04-varita-magica/rasgos.py</summary><pre><code>&quot;&quot;&quot;Las mismas cuentas que varita/rasgos.h, en Python. Si cambias uno, cambia el otro.&quot;&quot;&quot;
+
+MUESTRAS = 40
+CENTRO = 512
+ZONA_MUERTA = 150
+NOMBRES_RASGOS = [&quot;rango_x&quot;, &quot;cruces_x&quot;, &quot;recorrido_x&quot;, &quot;rango_y&quot;, &quot;cruces_y&quot;, &quot;recorrido_y&quot;]
+
+
+def _de_eje(datos):
+    lado = cruces = 0
+    for v in datos:
+        nuevo = 1 if v &gt; CENTRO + ZONA_MUERTA else -1 if v &lt; CENTRO - ZONA_MUERTA else 0
+        if nuevo:
+            if lado and nuevo != lado:
+                cruces += 1
+            lado = nuevo
+    recorrido = sum(abs(b - a) for a, b in zip(datos, datos[1:]))
+    return [max(datos) - min(datos), cruces, recorrido]
+
+
+def calcular_rasgos(x, y):
+    assert len(x) == len(y) == MUESTRAS
+    return _de_eje(x) + _de_eje(y)
+</code></pre></details>
+<nav class="siguiente" aria-label="Guías"><a href="03-piedra-papel-tijera.html">Anterior: Piedra, papel o tijera</a><a href="05-reciclaje.html">Siguiente: Clasificador de reciclaje</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piedra, papel o tijera | Laboratorio de robótica + IA</title>
+<meta name="description" content="Entrena una IA y juega contra ella">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia">
+<h1>3. Piedra, papel o tijera contra el robot</h1>
+<p><a class="boton principal" href="../demos/manos.html">Probar la demo en el navegador</a></p>
+<p><strong>Meta:</strong> entrenar su propia IA y jugar contra ella.<br />
+<strong>Nuevo:</strong> crear datos, entrenar y tomarle un examen justo.</p>
+<h2>Preparación</h2>
+<p>El mismo robot del proyecto 2. En un cartón, dibujen un tablero en semicírculo y peguen una flecha al servo: <strong>piedra a 30°, papel a 90° y tijera a 150°</strong>.</p>
+<h2>Paso 1: crear los datos</h2>
+<pre><code class="language-bash">uv run python 03-piedra-papel-tijera/capturar.py --persona ana
+</code></pre>
+<p>Mantengan <strong>1</strong> (piedra), <strong>2</strong> (papel) o <strong>3</strong> (tijera) mientras mueven un poco la mano. Suelten, cambien de posición y repitan: <strong>mínimo 6 tomas de cada gesto por persona</strong>. Usen apodos.</p>
+<p>No se guardan fotos, solo 21 puntos de la mano. El programa les resta la posición y el tamaño: así da igual si la mano está cerca o lejos.</p>
+<h2>Paso 2: entrenar y examinar</h2>
+<pre><code class="language-bash">uv run python 03-piedra-papel-tijera/entrenar.py
+uv run python 03-piedra-papel-tijera/entrenar.py --probar-con ana
+</code></pre>
+<p>El segundo comando entrena <strong>sin</strong> Ana y la usa como examen.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Examen</th>
+<th>Aciertos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td></td>
+</tr>
+<tr>
+<td>Probando con ____</td>
+<td></td>
+</tr>
+<tr>
+<td>Probando con ____</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conversen:</strong> si baja con alguien, ¿la mano está &quot;mal&quot; o faltaban datos? Eso es el <strong>sesgo</strong>: la IA solo conoce lo que le mostramos.</p>
+<p>¿Por qué el examen usa tomas enteras que la IA no vio? Porque dos imágenes seguidas son casi iguales: sería copiar en la prueba.</p>
+<h2>Paso 3: jugar</h2>
+<pre><code class="language-bash">uv run python 03-piedra-papel-tijera/jugar.py --simulado
+uv run python 03-piedra-papel-tijera/jugar.py
+</code></pre>
+<p><strong>ESPACIO</strong> empieza y <strong>Q</strong> sale. El robot elige <strong>antes</strong> de ver tu mano. Búsquenlo en el código para comprobarlo.</p>
+<h2>¿Cómo sé que funciona?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="03-piedra-papel-tijera:3f8fbff9"><span>La IA pasó el examen con una persona que no vio al entrenar.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="03-piedra-papel-tijera:227fcd3b"><span>Acierta al menos 8 de 10 intentos de cada gesto.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="03-piedra-papel-tijera:a9b02ecd"><span>Jugamos un torneo completo contra el robot.</span></label></li>
+</ul>
+<p>Hagan 10 intentos de cada gesto y anoten:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Hice</th>
+<th>Dijo piedra</th>
+<th>Dijo papel</th>
+<th>Dijo tijera</th>
+<th>No supo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Piedra</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Papel</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tijera</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Es una <strong>matriz de confusión</strong>, igual a la que imprime <code>entrenar.py</code>.</p>
+<h2>Si algo falla</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pasa esto</th>
+<th>Prueben</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Graba más tomas&quot;</td>
+<td>Suelten la tecla más de 1 segundo entre tomas</td>
+</tr>
+<tr>
+<td>Confunde dos gestos</td>
+<td>Más datos de esos dos, con la mano girada</td>
+</tr>
+<tr>
+<td>&quot;No vi bien tu mano&quot;</td>
+<td>Más luz y la mano completa en la imagen</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> organiza un torneo familiar y lleva la tabla.</li>
+<li><strong>Constructor:</strong> haz que el robot festeje distinto si gana o pierde.</li>
+<li><strong>Mentor:</strong> crea un modo tramposo que gane siempre. Después, uno que <em>prediga</em> la próxima jugada según el historial: ¿supera al azar en 50 rondas?</li>
+</ul>
+
+<h2>Código de este proyecto</h2>
+<details><summary>03-piedra-papel-tijera/capturar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 3, PASO 1 - Crear los datos.
+
+    uv run python 03-piedra-papel-tijera/capturar.py --persona ana
+
+Mantén presionada la tecla 1 (piedra), 2 (papel) o 3 (tijera) mientras mueves
+un poco la mano. Suelta y cambia de posición: cada vez cuenta como otra &quot;toma&quot;.
+Guarda solo coordenadas, ninguna foto.
+&quot;&quot;&quot;
+
+import argparse
+import csv
+import time
+import uuid
+
+import cv2
+
+from manos import ARCHIVO_DATOS, GESTOS, DetectorManos, dibujar, escribir
+import camara
+
+PAUSA_NUEVA_TOMA = 1.0  # segundos sin grabar para que empiece otra toma
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--persona&quot;, required=True, help=&quot;un apodo&quot;)
+    camara.agregar_opciones(parser)
+    op = parser.parse_args()
+
+    cuenta = {g: 0 for g in GESTOS}
+    ojo, detector = camara.Camara(op.camara), DetectorManos()
+    nuevo = not ARCHIVO_DATOS.exists()
+    toma, ultimo, gesto_anterior = &quot;&quot;, 0.0, None
+    try:
+        with ARCHIVO_DATOS.open(&quot;a&quot;, newline=&quot;&quot;) as f:
+            escritor = csv.writer(f)
+            if nuevo:
+                escritor.writerow([&quot;persona&quot;, &quot;gesto&quot;, &quot;toma&quot;] + [f&quot;p{i}&quot; for i in range(42)])
+            while True:
+                imagen = ojo.leer()
+                if imagen is None:
+                    time.sleep(0.2)
+                    continue
+                imagen = cv2.flip(imagen, 1)
+                numeros, puntos = detector.buscar(imagen)
+                tecla = cv2.waitKey(1) &amp; 0xFF
+                if tecla == ord(&quot;q&quot;):
+                    break
+                if tecla in (ord(&quot;1&quot;), ord(&quot;2&quot;), ord(&quot;3&quot;)) and numeros is not None:
+                    gesto, ahora = GESTOS[tecla - ord(&quot;1&quot;)], time.monotonic()
+                    if gesto != gesto_anterior or ahora - ultimo &gt; PAUSA_NUEVA_TOMA:
+                        toma = uuid.uuid4().hex[:8]
+                    gesto_anterior, ultimo = gesto, ahora
+                    escritor.writerow([op.persona, gesto, toma] + [f&quot;{n:.4f}&quot; for n in numeros])
+                    cuenta[gesto] += 1
+                dibujar(imagen, puntos)
+                escribir(imagen, &quot;1 piedra  2 papel  3 tijera  Q salir&quot;)
+                escribir(imagen, &quot;  &quot;.join(f&quot;{g}:{n}&quot; for g, n in cuenta.items()), 70)
+                cv2.imshow(&quot;Crear datos&quot;, imagen)
+    finally:
+        ojo.cerrar()
+        detector.cerrar()
+        cv2.destroyAllWindows()
+    print(&quot;Guardado en&quot;, ARCHIVO_DATOS, cuenta)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>03-piedra-papel-tijera/entrenar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 3, PASO 2 - Entrenar y tomar examen a la IA.
+
+    uv run python 03-piedra-papel-tijera/entrenar.py
+    uv run python 03-piedra-papel-tijera/entrenar.py --probar-con ana
+&quot;&quot;&quot;
+
+import argparse
+import csv
+
+import joblib
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from manos import ARCHIVO_DATOS, ARCHIVO_MODELO, GESTOS
+
+
+def nuevo_modelo():
+    return make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
+
+
+def cargar(archivo):
+    with open(archivo, newline=&quot;&quot;) as f:
+        filas = list(csv.DictReader(f))
+    X = np.array([[float(r[f&quot;p{i}&quot;]) for i in range(42)] for r in filas])
+    return (X, np.array([r[&quot;gesto&quot;] for r in filas]),
+            np.array([r[&quot;persona&quot;] for r in filas]), np.array([r[&quot;toma&quot;] for r in filas]))
+
+
+def separar(y, personas, tomas, probar_con=None):
+    &quot;&quot;&quot;Índices de entrenamiento y examen.
+
+    Las fotos seguidas de una misma toma son casi iguales. Si unas fueran al
+    entrenamiento y otras al examen, sería como ver las respuestas antes.
+    &quot;&quot;&quot;
+    if probar_con:
+        prueba = personas == probar_con
+        if not prueba.any() or prueba.all():
+            raise SystemExit(f&quot;Necesito datos de {probar_con} y de alguien más.&quot;)
+        return np.where(~prueba)[0], np.where(prueba)[0]
+    for semilla in range(50):
+        e, p = next(GroupShuffleSplit(1, test_size=0.3, random_state=semilla).split(y, y, tomas))
+        if set(y[e]) == set(y[p]) == set(y):
+            return e, p
+    raise SystemExit(&quot;Graba más tomas de cada gesto (mínimo 4, en posiciones distintas).&quot;)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--probar-con&quot;, metavar=&quot;PERSONA&quot;)
+    op = parser.parse_args()
+    if not ARCHIVO_DATOS.exists():
+        raise SystemExit(&quot;Todavía no hay datos. Primero usa capturar.py.&quot;)
+    X, y, personas, tomas = cargar(ARCHIVO_DATOS)
+    if set(y) != set(GESTOS) or any(len(set(tomas[y == g])) &lt; 2 for g in GESTOS):
+        raise SystemExit(&quot;Faltan datos: graba varias tomas de piedra, papel y tijera.&quot;)
+
+    e, p = separar(y, personas, tomas, op.probar_con)
+    if set(y[e]) != set(GESTOS):
+        raise SystemExit(&quot;Las demás personas también deben grabar los tres gestos.&quot;)
+    dicho = nuevo_modelo().fit(X[e], y[e]).predict(X[p])
+    print(f&quot;Aprendió de {len(e)} ejemplos y se examinó con {len(p)}&quot;)
+    print(f&quot;Aciertos: {accuracy_score(y[p], dicho):.0%}\n&quot;)
+    print(&quot;Filas = gesto real, columnas = lo que dijo la IA&quot;)
+    print(&quot; &quot; * 8 + &quot;&quot;.join(f&quot;{g:&gt;8}&quot; for g in GESTOS))
+    for g, fila in zip(GESTOS, confusion_matrix(y[p], dicho, labels=list(GESTOS))):
+        print(f&quot;{g:&gt;8}&quot; + &quot;&quot;.join(f&quot;{n:&gt;8}&quot; for n in fila))
+
+    joblib.dump(nuevo_modelo().fit(X, y), ARCHIVO_MODELO)
+    print(&quot;\nModelo guardado en&quot;, ARCHIVO_MODELO)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>03-piedra-papel-tijera/jugar.py</summary><pre><code>&quot;&quot;&quot;PROYECTO 3, PASO 3 - Jugar contra el robot.
+
+    uv run python 03-piedra-papel-tijera/jugar.py --simulado
+
+El robot señala su jugada con el servo sobre un cartón con tres dibujos.
+&quot;&quot;&quot;
+
+import argparse
+import random
+import time
+from collections import Counter
+
+import cv2
+import joblib
+
+from manos import ARCHIVO_MODELO, GESTOS, DetectorManos, dibujar, escribir
+import camara
+import robot as modulo_robot
+
+ANGULOS = {&quot;piedra&quot;: 30, &quot;papel&quot;: 90, &quot;tijera&quot;: 150}
+GANA_A = {&quot;piedra&quot;: &quot;tijera&quot;, &quot;papel&quot;: &quot;piedra&quot;, &quot;tijera&quot;: &quot;papel&quot;}
+SEGURIDAD_MINIMA = 0.7
+
+
+def quien_gana(persona, robot):
+    if persona == robot:
+        return &quot;empate&quot;
+    return &quot;persona&quot; if GANA_A[persona] == robot else &quot;robot&quot;
+
+
+def votar(lecturas, minimo=5):
+    &quot;&quot;&quot;La jugada es la que más se repitió; None si no hay una clara.&quot;&quot;&quot;
+    if len(lecturas) &lt; minimo:
+        return None
+    gesto, veces = Counter(lecturas).most_common(1)[0]
+    return gesto if veces &gt; len(lecturas) / 2 else None
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    modulo_robot.agregar_opciones(parser)
+    camara.agregar_opciones(parser)
+    op = parser.parse_args()
+    if not ARCHIVO_MODELO.exists():
+        raise SystemExit(&quot;Falta el modelo. Primero usa capturar.py y entrenar.py.&quot;)
+    # Un .joblib puede ejecutar código al abrirse: usa solo los que entrenaron ustedes.
+    modelo = joblib.load(ARCHIVO_MODELO)
+
+    marcador = Counter()
+    fase, inicio_fase = &quot;esperar&quot;, time.monotonic()
+    lecturas, jugada_robot, mensaje, ultimo_pitido = [], None, &quot;ESPACIO para jugar&quot;, 0
+    ojo, detector = camara.Camara(op.camara), DetectorManos()
+    try:
+        with modulo_robot.Robot(op.puerto, op.simulado) as robot:
+            while True:
+                imagen = ojo.leer()
+                if imagen is None:
+                    time.sleep(0.2)
+                    continue
+                imagen = cv2.flip(imagen, 1)
+                numeros, puntos = detector.buscar(imagen)
+                dibujar(imagen, puntos)
+                gesto = None
+                if numeros is not None:
+                    probabilidades = modelo.predict_proba([numeros])[0]
+                    if probabilidades.max() &gt;= SEGURIDAD_MINIMA:
+                        gesto = str(modelo.classes_[probabilidades.argmax()])
+                tiempo = time.monotonic() - inicio_fase
+                tecla = cv2.waitKey(1) &amp; 0xFF
+                if tecla == ord(&quot;q&quot;):
+                    break
+
+                if fase == &quot;esperar&quot; and tecla == ord(&quot; &quot;):
+                    # Elige ANTES de mirar tu mano: así no hace trampa.
+                    jugada_robot = random.choice(GESTOS)
+                    fase, inicio_fase, lecturas, ultimo_pitido = &quot;contar&quot;, time.monotonic(), [], 0
+                    robot.color(&quot;BLANCO&quot;)
+                    robot.servo(90)
+                elif fase == &quot;contar&quot;:
+                    segundo = int(tiempo) + 1
+                    if segundo &gt; 3:
+                        fase, inicio_fase = &quot;mirar&quot;, time.monotonic()
+                    else:
+                        mensaje = str(4 - segundo)
+                        if segundo != ultimo_pitido:
+                            robot.nota(600, 80, esperar=False)
+                            ultimo_pitido = segundo
+                elif fase == &quot;mirar&quot;:
+                    mensaje = &quot;YA!&quot;
+                    if gesto:
+                        lecturas.append(gesto)
+                    if tiempo &gt; 1.0:
+                        jugada = votar(lecturas)
+                        if jugada is None:
+                            mensaje = &quot;No vi bien tu mano. ESPACIO para repetir&quot;
+                            robot.color(&quot;AMARILLO&quot;)
+                        else:
+                            robot.servo(ANGULOS[jugada_robot])
+                            resultado = quien_gana(jugada, jugada_robot)
+                            marcador[resultado] += 1
+                            mensaje = f&quot;Tu: {jugada}  Robot: {jugada_robot}  -&gt; {resultado}&quot;
+                            color = {&quot;persona&quot;: &quot;VERDE&quot;, &quot;robot&quot;: &quot;ROJO&quot;, &quot;empate&quot;: &quot;AZUL&quot;}
+                            robot.color(color[resultado])
+                        fase = &quot;esperar&quot;
+
+                escribir(imagen, mensaje)
+                escribir(imagen, f&quot;Personas {marcador[&#x27;persona&#x27;]}  Robot {marcador[&#x27;robot&#x27;]}&quot;, 70)
+                if gesto:
+                    escribir(imagen, f&quot;Veo: {gesto}&quot;, 105, (0, 255, 0))
+                cv2.imshow(&quot;Piedra, papel o tijera&quot;, imagen)
+    finally:
+        ojo.cerrar()
+        detector.cerrar()
+        cv2.destroyAllWindows()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<details><summary>03-piedra-papel-tijera/manos.py</summary><pre><code>&quot;&quot;&quot;Encuentra la mano y la convierte en 42 números que no dependen de dónde está.&quot;&quot;&quot;
+
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parent / &quot;comun&quot;))
+
+GESTOS = (&quot;piedra&quot;, &quot;papel&quot;, &quot;tijera&quot;)
+ARCHIVO_DATOS = AQUI / &quot;manos.csv&quot;
+ARCHIVO_MODELO = AQUI / &quot;modelo_manos.joblib&quot;
+
+
+def normalizar(puntos, izquierda=False):
+    &quot;&quot;&quot;21 puntos (x, y) en píxeles -&gt; 42 números.
+
+    Resta la muñeca (posición), divide para el tamaño (distancia) y refleja la
+    mano izquierda para que se parezca a la derecha.
+    &quot;&quot;&quot;
+    p = np.asarray(puntos, dtype=float)
+    p = p - p[0]
+    if izquierda:
+        p[:, 0] *= -1
+    tamano = np.linalg.norm(p, axis=1).max()
+    return (p / tamano).ravel() if tamano &gt; 0 else p.ravel()
+
+
+class DetectorManos:
+    def __init__(self):
+        import mediapipe as mp
+        from mediapipe.tasks import python as tasks
+        from mediapipe.tasks.python import vision
+        from modelos import ruta_modelo
+
+        self._mp = mp
+        self._marca = -1
+        self._detector = vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
+            base_options=tasks.BaseOptions(model_asset_path=ruta_modelo(&quot;mano&quot;)),
+            running_mode=vision.RunningMode.VIDEO, num_hands=1))
+
+    def buscar(self, imagen):
+        &quot;&quot;&quot;Devuelve (42 números, puntos en píxeles) o (None, None).&quot;&quot;&quot;
+        self._marca += 33
+        rgb = cv2.cvtColor(imagen, cv2.COLOR_BGR2RGB)
+        r = self._detector.detect_for_video(
+            self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=rgb), self._marca)
+        if not r.hand_landmarks:
+            return None, None
+        alto, ancho = imagen.shape[:2]
+        puntos = [(q.x * ancho, q.y * alto) for q in r.hand_landmarks[0]]
+        izquierda = r.handedness[0][0].category_name == &quot;Left&quot;
+        return normalizar(puntos, izquierda), puntos
+
+    def cerrar(self):
+        self._detector.close()
+
+
+def dibujar(imagen, puntos):
+    for x, y in puntos or []:
+        cv2.circle(imagen, (int(x), int(y)), 4, (0, 255, 0), -1)
+
+
+def escribir(imagen, texto, y=35, color=(255, 255, 255)):
+    # OpenCV no dibuja tildes ni eñes: usa texto sin ellas.
+    cv2.putText(imagen, texto, (10, y), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 0), 5)
+    cv2.putText(imagen, texto, (10, y), cv2.FONT_HERSHEY_SIMPLEX, 0.8, color, 2)
+</code></pre></details>
+<nav class="siguiente" aria-label="Guías"><a href="02-robot-que-te-sigue.html">Anterior: Robot que te sigue</a><a href="04-varita-magica.html">Siguiente: Varita mágica</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

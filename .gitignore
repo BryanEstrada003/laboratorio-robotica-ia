@@ -1,0 +1,29 @@
+# Al revés de lo normal: se ignora TODO y se permite solo lo que está en la lista.
+# Así un PDF, una foto o una clave nunca se publican por accidente.
+*
+!*/
+
+!/.gitignore
+!/README.md
+!/banco-de-ideas.md
+!/bitacora.plantilla.md
+!/pyproject.toml
+!/uv.lock
+
+!/0[0-6]-*/**/*.md
+!/0[0-6]-*/**/*.py
+!/0[0-6]-*/**/*.ino
+!/0[0-6]-*/**/*.h
+!/comun/**/*.py
+!/comun/**/*.ino
+!/comun/**/*.h
+
+!/web/*.py
+!/web/*.html
+!/web/estatico/*
+!/docs/**
+
+# Nunca, aunque coincidan con algo de arriba
+secretos.h
+.venv/
+__pycache__/
