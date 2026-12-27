@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 WEB = RAIZ / "web"
 DOCS = RAIZ / "docs"
 REPO = "https://github.com/BryanEstrada003/laboratorio-robotica-ia"
+SITIO = "https://bryanestrada003.github.io/laboratorio-robotica-ia/"
 NOMBRE = "Laboratorio de robótica + IA"
 
 # carpeta, semana, título corto, qué hace, dónde corre la IA, demo
@@ -45,6 +46,7 @@ def escribir(destino, titulo, descripcion, contenido, scripts=""):
     pagina = plantilla
     for clave, valor in {
         "titulo": html.escape(titulo), "descripcion": html.escape(descripcion), "repo": REPO,
+        "sitio": SITIO, "url": SITIO + ("" if destino == "index.html" else destino),
         "scripts": scripts.replace("{{raiz}}", raiz), "contenido": contenido, "raiz": raiz,
     }.items():
         pagina = pagina.replace("{{" + clave + "}}", valor)

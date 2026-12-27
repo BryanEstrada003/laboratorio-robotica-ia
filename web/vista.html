@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- La tarjeta que aparece al compartir el enlace. Para regenerar web/estatico/vista.png:
+     google-chrome --headless=new --hide-scrollbars --window-size=1200,800 --screenshot=web/estatico/vista.png web/vista.html
+     y recorta la imagen a 1200x630. -->
+<html lang="es"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #f3f5f4; color: #14242e; position: relative;
+         font-family: "Avenir Next", "Segoe UI", Ubuntu, Cantarell, Roboto, sans-serif; }
+  .riel { position: absolute; left: 0; width: 100%; height: 18px; }
+  h1 { position: absolute; left: 80px; top: 130px; width: 720px; font-size: 68px; line-height: 1.12; letter-spacing: -.02em; }
+  p { position: absolute; left: 80px; top: 370px; width: 660px; font-size: 34px; line-height: 1.4; color: #52646f; }
+  span { position: absolute; left: 80px; top: 72px; font-size: 28px; font-weight: 700; }
+  svg { position: absolute; right: 70px; top: 135px; width: 360px; }
+</style></head><body>
+<div class="riel" style="top:0;background:#c9352b"></div>
+<div class="riel" style="top:612px;background:#1f5fae"></div>
+<span>Laboratorio de robótica + IA</span>
+<h1>Construye un robot<br>y enséñale a pensar</h1>
+<p>Arduino, ESP32-CAM e inteligencia artificial en 6 proyectos</p>
+<svg viewBox="0 0 240 230">
+  <line x1="120" y1="14" x2="120" y2="40" stroke="#14242e" stroke-width="5"/><circle cx="120" cy="12" r="9" fill="#c9352b"/>
+  <rect x="98" y="172" width="44" height="26" fill="#d3dbdd" stroke="#14242e" stroke-width="4"/>
+  <path d="M60 214 a60 60 0 0 1 120 0 z" fill="#d3dbdd" stroke="#14242e" stroke-width="4"/>
+  <rect x="30" y="38" width="180" height="136" rx="20" fill="#fff" stroke="#14242e" stroke-width="5"/>
+  <circle cx="84" cy="96" r="23" fill="#14242e"/><circle cx="156" cy="96" r="23" fill="#14242e"/>
+  <circle cx="84" cy="96" r="15" fill="#ffd23f"/><circle cx="156" cy="96" r="15" fill="#ffd23f"/>
+  <path d="M94 142 h52" stroke="#14242e" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</body></html>
