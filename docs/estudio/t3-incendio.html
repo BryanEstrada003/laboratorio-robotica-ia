@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarma de incendio en una maqueta | Laboratorio de robótica + IA</title>
+<meta name="description" content="Taller 3: Alarma de incendio en una maqueta">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Alarma de incendio en una maqueta | Laboratorio de robótica + IA">
+<meta property="og:description" content="Taller 3: Alarma de incendio en una maqueta">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estudio/t3-incendio.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/pasos.js"></script>
+<script type="module" src="../estatico/simuladores.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../estudio/compras.html">Compras</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia leccion">
+<nav class="camino" aria-label="Pasos de la semana"><a href="../index.html#semana-3">Semana 3: Piedra, papel o tijera</a><ol><li class="futura"><span class="n">1</span> Aprende (pronto)</li><li class="practica" aria-current="step"><span class="n">2</span> Practica</li><li class="construye"><a href="../guias/03-piedra-papel-tijera.html"><span class="n">3</span> Construye</a></li></ol></nav>
+<h1>Taller 3. Alarma de incendio en una maqueta</h1>
+<p><strong>Escalón 3</strong> de <a href="../estudio/escalera.html">la escalera</a>.</p>
+<h2>El problema</h2>
+<p>Tienen una casita de cartón. Si adentro hace <strong>demasiado</strong> calor, debe encenderse una luz roja. &quot;Demasiado&quot; lo deciden ustedes con una perilla.</p>
+<blockquote>
+<p><strong>Sin fuego.</strong> Prueben con el calor de los dedos o con aire tibio de un secador, a un palmo de distancia y con una persona adulta. Esto es una maqueta para aprender: <strong>no reemplaza a un detector de humo</strong>.</p>
+</blockquote>
+<h2>¿Necesito un Arduino para esto?</h2>
+<p>Piensen en el taller 2: la luz de noche encendía poco a poco. ¿Sirve eso para una alarma?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p><strong>No hace falta un Arduino</strong>, pero tampoco alcanza con el transistor solo. Una alarma a medias no ayuda: tiene que decidir en un punto claro. Para eso existe el <strong>comparador</strong>.</p>
+</details>
+<h2>La idea nueva: comparar con un límite</h2>
+<p>Un comparador mira dos voltajes y responde una sola cosa: ¿cuál es mayor?</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Entrada del LM358</th>
+<th>Qué recibe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+</strong> (pata 3)</td>
+<td>El voltaje del sensor. Sube cuando hace más calor</td>
+</tr>
+<tr>
+<td><strong>−</strong> (pata 2)</td>
+<td>El límite, que ustedes eligen con el potenciómetro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si el sensor supera al límite, la salida (pata 1) sube y enciende el LED. Si no, baja.</p>
+<p>El sensor es una <strong>NTC</strong>: una resistencia que <strong>disminuye</strong> cuando se calienta.</p>
+<h3>El problema del parpadeo</h3>
+<p>Una temperatura real siempre tiembla un poquito. Justo en el límite, el comparador diría sí, no, sí, no… La solución es usar <strong>dos</strong> límites: se enciende en uno y se apaga un poco más abajo. Esa separación se llama <strong>histéresis</strong>.</p>
+<p>Pongan la separación en 0 y miren la franja amarilla. Después súbanla de a poco.</p>
+<div class="simulador" id="sim-umbral">
+<noscript><p>El simulador necesita JavaScript. Con el límite en 35 °C y sin separación, una temperatura que tiembla hace parpadear el LED; con 2 °C de separación, enciende y apaga una sola vez.</p></noscript>
+<div class="sim-controles" hidden>
+<div class="alarma-panel"><span class="luz" id="um-luz" aria-hidden="true"></span>
+<div aria-live="polite"><p class="mensaje" id="um-estado"></p><p id="um-porque"></p></div></div>
+<label class="campo">Temperatura de la NTC: <strong id="um-t-texto"></strong><input type="range" id="um-t" min="20" max="50" step="0.1" value="28"></label><label class="campo">Límite (la perilla): <strong id="um-limite-texto"></strong><input type="range" id="um-limite" min="25" max="45" step="0.1" value="35"></label><label class="campo">Separación entre encender y apagar: <strong id="um-h-texto"></strong><input type="range" id="um-h" min="0" max="3" step="0.1" value="0"></label>
+<h3>Una medición real, que tiembla</h3>
+<svg class="grafico" id="um-grafico" viewBox="0 0 600 240" role="img"></svg>
+<p class="lectura" id="um-cambios"></p></div></div><h2>Piezas</h2>
+<ul class="piezas"><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="4" fill="#2b3a44" stroke="var(--tinta)" stroke-width="2"/><rect x="2" y="18" width="18" height="20" fill="#c4ccd0" stroke="var(--tinta)"/><text x="25" y="34" font-size="13" fill="#fff" font-family="monospace">5V</text><path d="M52 17h16" stroke="#ff7468" stroke-width="4"/><path d="M52 43h16" stroke="#76b0ff" stroke-width="4"/></svg><strong>Fuente MB102 en 5 V</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="6" y="6" width="68" height="48" rx="4" fill="var(--hoja)" stroke="var(--tinta)" stroke-width="2"/><path d="M10 12h60" stroke="var(--mas)" stroke-width="2"/><path d="M10 48h60" stroke="var(--menos)" stroke-width="2"/><circle cx="14.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="39.2" r="1.6" fill="var(--suave)"/></svg><strong>Protoboard</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M18 20H8M18 30H8M18 40H8M62 20h10M62 30h10M62 40h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="18" y="10" width="44" height="40" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M34 10a6 6 0 0 0 12 0" fill="#8a979e"/><circle cx="25" cy="18" r="2.5" fill="#fff"/></svg><strong>Chip LM358</strong><small class="falta">no viene en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M34 36v20M46 36v20" stroke="#8a979e" stroke-width="3" fill="none"/><ellipse cx="40" cy="26" rx="13" ry="14" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/></svg><strong>NTC de 10 kΩ (sensor de calor)</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 30h10M58 30h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="22" y="23" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="23" width="4" height="14" fill="#f2cf1d"/><rect x="35" y="23" width="4" height="14" fill="#8a45b5"/><rect x="42" y="23" width="4" height="14" fill="#d3342a"/><rect x="51" y="23" width="3" height="14" fill="#c9a227"/></svg><strong>Resistencia de 4.7 kΩ</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><circle cx="40" cy="26" r="20" fill="#4a555c" stroke="var(--tinta)" stroke-width="2"/><circle cx="40" cy="26" r="9" fill="#c4ccd0"/><path d="M40 26l5-7" stroke="var(--tinta)" stroke-width="2"/><path d="M28 44v12M40 46v10M52 44v12" stroke="#8a979e" stroke-width="3" fill="none"/></svg><strong>Potenciómetro de 10 kΩ</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 30h10M58 30h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="22" y="23" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="23" width="4" height="14" fill="#ef7d1a"/><rect x="35" y="23" width="4" height="14" fill="#ef7d1a"/><rect x="42" y="23" width="4" height="14" fill="#7a4a21"/><rect x="51" y="23" width="3" height="14" fill="#c9a227"/></svg><strong>Resistencia de 330 Ω</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M34 36v18M46 36v12" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M28 36V20a12 12 0 0 1 24 0v16z" fill="#ff5a4d" stroke="var(--tinta)" stroke-width="2"/><path d="M25 36h30" stroke="var(--tinta)" stroke-width="2"/></svg><strong>LED rojo</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 30h10M58 30h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="22" y="23" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="23" width="4" height="14" fill="#7a4a21"/><rect x="35" y="23" width="4" height="14" fill="#1a1a1a"/><rect x="42" y="23" width="4" height="14" fill="#f2cf1d"/><rect x="51" y="23" width="3" height="14" fill="#c9a227"/></svg><strong>Resistencia de 100 kΩ</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M10 44C20 0 45 60 70 16" fill="none" stroke="var(--mas)" stroke-width="4"/><path d="M10 16C35 0 45 70 70 44" fill="none" stroke="var(--menos)" stroke-width="4"/><path d="M10 44v10M70 16V6M10 16V6M70 44v10" stroke="#8a979e" stroke-width="3" fill="none"/></svg><strong>Cables jumper</strong><small class="en-kit">en el kit</small></li></ul><h2>Armado</h2>
+<p>El chip tiene una <strong>muesca</strong> o un puntito que marca el lado de la pata 1. Las patas se cuentan dando la vuelta: del 1 al 4 bajando por la izquierda y del 5 al 8 subiendo por la derecha. <strong>Si lo conectan al revés, se calienta y se daña:</strong> revisen dos veces las patas 8 y 4.</p>
+<blockquote><p><strong>Circuito aún sin probar en la mesa.</strong> Pasó nuestras revisiones, pero todavía no lo armamos con piezas reales. Si algo no coincide, desconecten la fuente y revisen.</p></blockquote><div class="armado" data-armado><figure class="lienzo" tabindex="0" aria-label="Dibujo del armado"><svg class="circuito-dibujo" viewBox="0 0 800 440" role="img"><title>Alarma de calor con NTC y comparador LM358. Los números de los cables son los pasos.</title><path d="M210 40H740" stroke="#e0392e" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="740" y="28" class="c-nota" text-anchor="end">riel +</text><path d="M210 400H740" stroke="#2f7ae0" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="740" y="424" class="c-nota" text-anchor="end">riel −</text><g class="cable" data-paso="6"><path d="M485 190L465 190L465 90L425 90L425 110" class="c-halo"/><path d="M485 190L465 190L465 90L425 90L425 110" fill="none" stroke="#8a45b5" stroke-width="4" stroke-linejoin="round"/><circle cx="485" cy="190" r="4" fill="#8a45b5"/><circle cx="425" cy="110" r="4" fill="#8a45b5"/><circle cx="444" cy="90" r="9" class="c-marca" stroke="#8a45b5"/><text x="444" y="94" class="c-num" text-anchor="middle">6</text></g><g class="cable" data-paso="6"><path d="M425 166L425 250L485 250" class="c-halo"/><path d="M425 166L425 250L485 250" fill="none" stroke="#8a45b5" stroke-width="4" stroke-linejoin="round"/><circle cx="425" cy="166" r="4" fill="#8a45b5"/><circle cx="485" cy="250" r="4" fill="#8a45b5"/><circle cx="425" cy="190" r="9" class="c-marca" stroke="#8a45b5"/><text x="425" y="194" class="c-num" text-anchor="middle">6</text></g><g class="cable" data-paso="5"><path d="M485 190L465 190L465 90L690 90L690 150" class="c-halo"/><path d="M485 190L465 190L465 90L690 90L690 150" fill="none" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="485" cy="190" r="4" fill="#d99a00"/><circle cx="690" cy="150" r="4" fill="#d99a00"/><circle cx="560" cy="90" r="9" class="c-marca" stroke="#d99a00"/><text x="560" y="94" class="c-num" text-anchor="middle">5</text></g><g class="cable" data-paso="5"><path d="M690 206L690 245" class="c-halo"/><path d="M690 206L690 245" fill="none" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="690" cy="206" r="4" fill="#d99a00"/><circle cx="690" cy="245" r="4" fill="#d99a00"/><circle cx="690.0" cy="225.5" r="9" class="c-marca" stroke="#d99a00"/><text x="690.0" y="229.5" class="c-num" text-anchor="middle">5</text></g><g class="cable" data-paso="5"><path d="M690 309L690 400" class="c-halo"/><path d="M690 309L690 400" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="690" cy="309" r="4" fill="var(--tinta)"/><circle cx="690" cy="400" r="4" fill="var(--tinta)"/><circle cx="690.0" cy="354.5" r="9" class="c-marca" stroke="var(--tinta)"/><text x="690.0" y="358.5" class="c-num" text-anchor="middle">5</text></g><g class="cable" data-paso="4"><path d="M245 40L245 180" class="c-halo"/><path d="M245 40L245 180" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="245" cy="40" r="4" fill="#e0392e"/><circle cx="245" cy="180" r="4" fill="#e0392e"/><circle cx="245.0" cy="110.0" r="9" class="c-marca" stroke="#e0392e"/><text x="245.0" y="114.0" class="c-num" text-anchor="middle">4</text></g><g class="cable" data-paso="4"><path d="M245 260L245 400" class="c-halo"/><path d="M245 260L245 400" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="245" cy="260" r="4" fill="var(--tinta)"/><circle cx="245" cy="400" r="4" fill="var(--tinta)"/><circle cx="245.0" cy="330.0" r="9" class="c-marca" stroke="var(--tinta)"/><text x="245.0" y="334.0" class="c-num" text-anchor="middle">4</text></g><g class="cable" data-paso="4"><path d="M285 220L485 220" class="c-halo"/><path d="M285 220L485 220" fill="none" stroke="#2f7ae0" stroke-width="4" stroke-linejoin="round"/><circle cx="285" cy="220" r="4" fill="#2f7ae0"/><circle cx="485" cy="220" r="4" fill="#2f7ae0"/><circle cx="318" cy="220" r="9" class="c-marca" stroke="#2f7ae0"/><text x="318" y="224" class="c-num" text-anchor="middle">4</text></g><g class="cable" data-paso="3"><path d="M350 40L350 110" class="c-halo"/><path d="M350 40L350 110" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="350" cy="40" r="4" fill="#e0392e"/><circle cx="350" cy="110" r="4" fill="#e0392e"/><circle cx="350.0" cy="75.0" r="9" class="c-marca" stroke="#e0392e"/><text x="350.0" y="79.0" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="3"><path d="M350 174L350 250" class="c-halo"/><path d="M350 174L350 250" fill="none" stroke="#1f9e52" stroke-width="4" stroke-linejoin="round"/><circle cx="350" cy="174" r="4" fill="#1f9e52"/><circle cx="350" cy="250" r="4" fill="#1f9e52"/><circle cx="350" cy="192" r="9" class="c-marca" stroke="#1f9e52"/><text x="350" y="196" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="3"><path d="M350 306L350 400" class="c-halo"/><path d="M350 306L350 400" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="350" cy="306" r="4" fill="var(--tinta)"/><circle cx="350" cy="400" r="4" fill="var(--tinta)"/><circle cx="350.0" cy="353.0" r="9" class="c-marca" stroke="var(--tinta)"/><text x="350.0" y="357.0" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="3"><path d="M350 250L485 250" class="c-halo"/><path d="M350 250L485 250" fill="none" stroke="#1f9e52" stroke-width="4" stroke-linejoin="round"/><circle cx="350" cy="250" r="4" fill="#1f9e52"/><circle cx="485" cy="250" r="4" fill="#1f9e52"/><circle cx="395" cy="250" r="9" class="c-marca" stroke="#1f9e52"/><text x="395" y="254" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="2"><path d="M595 190L625 190L625 40L625 40" class="c-halo"/><path d="M595 190L625 190L625 40L625 40" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="595" cy="190" r="4" fill="#e0392e"/><circle cx="625" cy="40" r="4" fill="#e0392e"/><circle cx="625" cy="75" r="9" class="c-marca" stroke="#e0392e"/><text x="625" y="79" class="c-num" text-anchor="middle">2</text></g><g class="cable" data-paso="2"><path d="M485 280L465 280L465 400L465 400" class="c-halo"/><path d="M485 280L465 280L465 400L465 400" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="485" cy="280" r="4" fill="var(--tinta)"/><circle cx="465" cy="400" r="4" fill="var(--tinta)"/><circle cx="465.0" cy="340.0" r="9" class="c-marca" stroke="var(--tinta)"/><text x="465.0" y="344.0" class="c-num" text-anchor="middle">2</text></g><g class="cable" data-paso="1"><path d="M150 190L180 190L180 40L210 40" class="c-halo"/><path d="M150 190L180 190L180 40L210 40" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="190" r="4" fill="#e0392e"/><circle cx="210" cy="40" r="4" fill="#e0392e"/><circle cx="180.0" cy="115.0" r="9" class="c-marca" stroke="#e0392e"/><text x="180.0" y="119.0" class="c-num" text-anchor="middle">1</text></g><g class="cable" data-paso="1"><path d="M150 240L180 240L180 400L210 400" class="c-halo"/><path d="M150 240L180 240L180 400L210 400" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="240" r="4" fill="var(--tinta)"/><circle cx="210" cy="400" r="4" fill="var(--tinta)"/><circle cx="180.0" cy="320.0" r="9" class="c-marca" stroke="var(--tinta)"/><text x="180.0" y="324.0" class="c-num" text-anchor="middle">1</text></g><rect x="20" y="155" width="130" height="120" rx="8" fill="#2b3a44" stroke="var(--tinta)" stroke-width="2"/><rect x="20" y="200" width="34" height="34" fill="#c4ccd0" stroke="var(--tinta)" stroke-width="2"/><text x="90" y="177" class="c-placa" text-anchor="middle">MB102</text><text x="139" y="194" class="c-pin" text-anchor="end">5V</text><text x="139" y="244" class="c-pin" text-anchor="end">GND</text><text x="85" y="295" class="c-nota" text-anchor="middle">fuente de 5 V</text><rect x="502" y="175" width="76" height="120" rx="4" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M531 175a9 9 0 0 0 18 0" fill="#8a979e"/><text x="540" y="240.0" class="c-pin" text-anchor="middle">LM358</text><path d="M502 190H485" stroke="#8a979e" stroke-width="5"/><text x="510" y="194" class="c-pin" text-anchor="middle">1</text><path d="M502 220H485" stroke="#8a979e" stroke-width="5"/><text x="510" y="224" class="c-pin" text-anchor="middle">2</text><path d="M502 250H485" stroke="#8a979e" stroke-width="5"/><text x="510" y="254" class="c-pin" text-anchor="middle">3</text><path d="M502 280H485" stroke="#8a979e" stroke-width="5"/><text x="510" y="284" class="c-pin" text-anchor="middle">4</text><path d="M578 190H595" stroke="#8a979e" stroke-width="5"/><text x="570" y="194" class="c-pin" text-anchor="middle">8</text><path d="M578 220H595" stroke="#8a979e" stroke-width="5"/><text x="570" y="224" class="c-pin" text-anchor="middle">7</text><path d="M578 250H595" stroke="#8a979e" stroke-width="5"/><text x="570" y="254" class="c-pin" text-anchor="middle">6</text><path d="M578 280H595" stroke="#8a979e" stroke-width="5"/><text x="570" y="284" class="c-pin" text-anchor="middle">5</text><path d="M350 110v64" stroke="#8a979e" stroke-width="3"/><ellipse cx="350" cy="142" rx="14" ry="16" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><text x="324" y="147" class="c-nota" text-anchor="end">NTC</text><g transform="rotate(90 350 250)"><path d="M350 250h10M396 250h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="360" y="243" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="366" y="243" width="4" height="14" fill="#f2cf1d"/><rect x="373" y="243" width="4" height="14" fill="#8a45b5"/><rect x="380" y="243" width="4" height="14" fill="#d3342a"/><rect x="389" y="243" width="3" height="14" fill="#c9a227"/></g><text x="364" y="283" class="c-nota" text-anchor="start">4.7 kΩ</text><path d="M245 180v80M245 220h40" stroke="#8a979e" stroke-width="3"/><circle cx="245" cy="220" r="25" fill="#4a555c" stroke="var(--tinta)" stroke-width="2"/><circle cx="245" cy="220" r="11" fill="#c4ccd0"/><path d="M245 220l6-9" stroke="var(--tinta)" stroke-width="2"/><text x="275" y="206" class="c-nota" text-anchor="start">centro</text><text x="215" y="225" class="c-nota" text-anchor="end">10 kΩ</text><g transform="rotate(90 690 150)"><path d="M690 150h10M736 150h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="700" y="143" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="706" y="143" width="4" height="14" fill="#ef7d1a"/><rect x="713" y="143" width="4" height="14" fill="#ef7d1a"/><rect x="720" y="143" width="4" height="14" fill="#7a4a21"/><rect x="729" y="143" width="3" height="14" fill="#c9a227"/></g><text x="704" y="183" class="c-nota" text-anchor="start">330 Ω</text><path d="M690 245V309" stroke="#8a979e" stroke-width="3"/><path d="M673 291V275a17 17 0 0 1 34 0v16z" fill="#ff5a4d" stroke="var(--tinta)" stroke-width="2"/><path d="M669 291h42" stroke="var(--tinta)" stroke-width="2"/><text x="714" y="259" class="c-nota" text-anchor="start">+ larga</text><text x="714" y="307" class="c-nota" text-anchor="start">− corta</text><g transform="rotate(90 425 110)"><path d="M425 110h10M471 110h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="435" y="103" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="441" y="103" width="4" height="14" fill="#7a4a21"/><rect x="448" y="103" width="4" height="14" fill="#1a1a1a"/><rect x="455" y="103" width="4" height="14" fill="#f2cf1d"/><rect x="464" y="103" width="3" height="14" fill="#c9a227"/></g><text x="411" y="143" class="c-nota" text-anchor="end">100 kΩ</text></svg></figure><ol class="armado-pasos"><li data-paso="1">Con la fuente apagada: su <strong>5V</strong> al riel + y su <strong>GND</strong> al riel −.</li><li data-paso="2">Pongan el LM358 a caballo sobre la zanja, con la <strong>muesca</strong> hacia arriba. Pata <strong>8</strong> al riel + y pata <strong>4</strong> al riel −.</li><li data-paso="3">Sensor: riel +, <strong>NTC</strong>, resistencia de <strong>4.7 kΩ</strong> y riel −. La unión entre las dos va a la pata <strong>3</strong>.</li><li data-paso="4">Límite: las patas de las <strong>orillas</strong> del potenciómetro a los rieles + y −. La del <strong>centro</strong>, a la pata <strong>2</strong>.</li><li data-paso="5">Salida: de la pata <strong>1</strong> a la resistencia de <strong>330 Ω</strong>, luego a la pata larga del LED, y la corta al riel −. Revisen y enciendan.</li><li data-paso="6"><strong>Después de probarla:</strong> apaguen y pongan la de <strong>100 kΩ</strong> entre la pata <strong>1</strong> y la pata <strong>3</strong>. Es la que quita el parpadeo.</li></ol></div><p>Donde dos cables se cruzan en el dibujo no se tocan: están unidos solo donde hay un punto.</p>
+<h2>Prueben y anoten</h2>
+<ol>
+<li><strong>Ajusten el límite.</strong> Giren el potenciómetro hasta que el LED se encienda y vuelvan <strong>apenas</strong> hasta que se apague. Ese punto queda un poco por encima de la temperatura del cuarto.</li>
+<li><strong>Calienten la NTC</strong> apretándola entre los dedos.</li>
+<li><strong>Suelten</strong> y cuenten cuánto tarda en apagarse.</li>
+<li>Recién entonces hagan el paso 6 y repitan.</li>
+</ol>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Sin la de 100 kΩ</th>
+<th>Con la de 100 kΩ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Parpadea cerca del límite?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Segundos hasta que se apaga</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Si con la de 100 kΩ ya no se apaga nunca:</strong> suban un poco el límite.</p>
+<h3>Llévenlo a la maqueta</h3>
+<ul>
+<li>Pongan la NTC <strong>cerca del techo</strong>: el aire caliente sube.</li>
+<li>Usen cables largos, para que la protoboard quede fuera de la casita.</li>
+<li>Dejen el LED en la fachada, donde se vea.</li>
+</ul>
+<h2>¿Y si además…?</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ahora quieren…</th>
+<th>¿Alcanza este circuito?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que también suene</td>
+<td>Sí, con un transistor como en el taller 2 (vean el reto Constructor)</td>
+</tr>
+<tr>
+<td>Que avise solo si está activada, o que tenga botón de prueba</td>
+<td>No: hay que juntar condiciones, con <strong>compuertas</strong></td>
+</tr>
+<tr>
+<td>Que muestre los grados en una pantalla</td>
+<td>No: ya hay números, conviene un Arduino</td>
+</tr>
+<tr>
+<td>Que avise al celular si no hay nadie en casa</td>
+<td>No: hace falta red, un ESP32</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> decoren la casita y busquen el mejor lugar para el sensor. ¿En qué lugar reacciona más rápido?</li>
+<li><strong>Constructor:</strong> agreguen un buzzer. La pata 1 no tiene fuerza para moverlo: usen un 2N2222, con 1 kΩ entre la pata 1 y la base.</li>
+<li><strong>Mentor:</strong> conviértanla en alarma de <strong>frío</strong>. Predigan qué dos piezas hay que intercambiar.</li>
+<li><strong>Detectives:</strong> alguien armó todo, pero su LED está encendido con el cuarto fresco y se apaga al calentar la NTC. ¿Qué cables cambió?</li>
+</ul>
+<details class="respuesta"><summary>Ver respuesta</summary><p><strong>Constructor:</strong> del riel + a una resistencia de 100 Ω, de ahí al buzzer (+), del buzzer (−) al colector, y el emisor al riel −. Si solo hace &quot;clic&quot;, es de tipo <strong>pasivo</strong>: desconéctenlo, porque puede calentarse. Necesita una señal que suba y baje, y este circuito no la da. Usen otro LED, con su resistencia de 330 Ω.</p>
+<p><strong>Mentor:</strong> basta con intercambiar la NTC y la resistencia de 4.7 kΩ. Así el voltaje de la pata 3 sube cuando hace <strong>frío</strong>. No crucen las patas 2 y 3: la de 100 kΩ dejaría de dar histéresis.</p>
+<p><strong>Detectives:</strong> justamente las patas <strong>2 y 3</strong>: el límite y el sensor están cruzados.</p>
+</details>
+<details class="profundizar"><summary>Para profundizar</summary><h3>El sensor en números</h3>
+<p>La NTC (10 kΩ a 25 °C, con una constante B supuesta de 3950) y la de 4.7 kΩ forman un divisor. Sin la de 100 kΩ, <code>V = 5 × 4.7 / (NTC + 4.7)</code>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Temperatura</th>
+<th>NTC</th>
+<th>Voltaje en la pata 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25 °C</td>
+<td>10 kΩ</td>
+<td>1.60 V</td>
+</tr>
+<tr>
+<td>35 °C</td>
+<td>6.5 kΩ</td>
+<td>2.10 V</td>
+</tr>
+<tr>
+<td>45 °C</td>
+<td>4.4 kΩ</td>
+<td>2.60 V</td>
+</tr>
+</tbody>
+</table></div>
+<p>Su NTC puede ser distinta: por eso el límite se ajusta con la perilla y no con esta tabla.</p>
+<h3>¿De dónde salen los 2 °C?</h3>
+<p>La salida del LM358 no llega a 5 V: con esta fuente sube hasta cerca de 3.5 V. La de 100 kΩ devuelve una parte pequeña de ese voltaje a la pata 3:</p>
+<ol>
+<li>Cerca de 35 °C, la NTC y la de 4.7 kΩ equivalen a <code>Rth = 6.5 ∥ 4.7 ≈ 2.7 kΩ</code>.</li>
+<li>La salida empuja la pata 3 en <code>3.5 × 2.7 / (2.7 + 100) ≈ 0.09 V</code>.</li>
+<li>En esa zona, el divisor cambia unos 0.05 V por grado, así que <code>0.09 / 0.05 ≈ 2 °C</code>.</li>
+</ol>
+<p>Con 470 kΩ la separación sería de unos 0.4 °C. ¿Qué valor daría unos 4 °C? (Respuesta: cerca de 47 kΩ.)</p>
+<h3>Para usar bien el LM358</h3>
+<ul>
+<li>Funciona con una sola fuente de 5 V. Muchos libros, como el nuestro en la página 341, explican los operacionales con fuente <strong>doble</strong> (+ y −), que otros modelos sí necesitan.</li>
+<li>Sus entradas trabajan bien hasta unos 3.5 V con esta fuente. No pongan el límite pegado al riel +.</li>
+<li>El chip trae <strong>dos</strong> amplificadores. En un montaje definitivo, el que no se usa no se deja al aire: se une la pata 6 con la 7 y la 5 se lleva al riel −.</li>
+<li>Un comparador &quot;de verdad&quot;, como el LM393, hace lo mismo más rápido, pero su salida solo sabe bajar: necesita una resistencia hacia el riel +. El módulo sensor de sonido del kit trae uno, con su propio potenciómetro.</li>
+</ul>
+</details>
+<h2>Lean en el libro</h2>
+<p>Hermosa Donate, A. (2013). <em>Electrónica aplicada</em>. Alfaomega / Marcombo.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>203 y 204</td>
+<td>Termistores: NTC y PTC</td>
+<td>¿Qué pasaría en esta alarma si usan una PTC en lugar de la NTC?</td>
+</tr>
+<tr>
+<td>340</td>
+<td>Lazo abierto, lazo cerrado y realimentación</td>
+<td>La de 100 kΩ va a la entrada +. ¿Es realimentación positiva o negativa?</td>
+</tr>
+<tr>
+<td>354</td>
+<td>Sensor de temperatura con NTC</td>
+<td>¿Para qué usa el autor el potenciómetro?</td>
+</tr>
+</tbody>
+</table></div>
+<p>El libro no explica la histéresis. Para eso: Texas Instruments, <a href="https://www.ti.com/lit/pdf/tidu020">Comparator with Hysteresis Reference Design</a> (en inglés).</p>
+<p><strong>Otras fuentes:</strong> <a href="https://www.ti.com/lit/gpn/LM358-N">hoja de datos del LM358</a> y <a href="https://www.elektormagazine.com/articles/build-ntc-based-analog-thermostat">termostato analógico con NTC, de Elektor</a>, que usa la misma idea para mover un relé. La maqueta es un diseño propio de este laboratorio.</p>
+<h2>¿Cómo sé que lo aprendí?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="taller-t3-incendio:fb32ab9f"><span>Puedo decir qué recibe la pata 2 y qué recibe la pata 3.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="taller-t3-incendio:0d44eb27"><span>Vi (o intenté ver) el parpadeo y sé cómo se quita.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="taller-t3-incendio:aea575ad"><span>Mi maqueta avisa con aire tibio y vuelve sola a la calma.</span></label></li>
+</ul>
+
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="../guias/03-piedra-papel-tijera.html">Siguiente: Proyecto: Piedra, papel o tijera</a><span><a href="../guias/02-robot-que-te-sigue.html">Anterior: Proyecto: Robot que te sigue</a><a href="../index.html#semana-3">Ver la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

@@ -2,6 +2,9 @@
 
 Cada pieza: tipo, nombre, x, y y si está en el kit. Cada terminal se nombra "pieza.pata".
 Cada paso: un texto y los cables que se ponen, como (desde, hasta, color) o (desde, hasta, color, x del giro).
+
+Los circuitos sin Arduino llevan "fuente": "5v". Usan rieles horizontales, sus terminales salen de PATAS y cada
+cable puede llevar una lista de esquinas [(x, y), ...] y el lugar de su número: (desde, hasta, color, esquinas, (x, y)).
 """
 
 import html
@@ -16,9 +19,33 @@ IZQUIERDAS = {"5V": 150, "GND2": 176, "A0": 240, "A1": 262}
 COLORES = {"negro": "var(--tinta)", "rojo": "#e0392e", "verde": "#1f9e52", "azul": "#2f7ae0",
            "amarillo": "#d99a00", "morado": "#8a45b5", "celeste": "#0f9aa8"}
 
+# Dónde queda cada pata respecto al punto (x, y) de la pieza, en los circuitos sin Arduino.
+PATAS = {
+    "fuente": {"mas": (65, -25), "menos": (65, 25)},
+    "resistencia": {"a": (0, 0), "b": (0, 56)},
+    "led": {"mas": (0, 0), "menos": (0, 64)},
+    "aluminio": {"marco": (0, 0), "hoja": (0, 70)},
+    "ldr": {"a": (0, 0), "b": (0, 64)},
+    "ntc": {"a": (0, 0), "b": (0, 64)},
+    "potenciometro": {"1": (0, -40), "2": (40, 0), "3": (0, 40)},
+    "transistor": {"b": (-40, 0), "c": (12, -38), "e": (12, 38)},
+}
+
+
+def patas_chip(cuantas):
+    """Vista desde arriba con la muesca hacia arriba: 1 arriba a la izquierda y se cuenta dando la vuelta."""
+    lado = cuantas // 2
+    izquierda = {str(i + 1): (-55, 30 * i) for i in range(lado)}
+    derecha = {str(cuantas - i): (55, 30 * i) for i in range(lado)}
+    return izquierda | derecha
+
 
 def _r(nombre, ohmios, x, y):
     return {"tipo": "resistencia", "nombre": nombre, "ohmios": ohmios, "x": x, "y": y, "kit": True}
+
+
+def _fuente():
+    return {"tipo": "fuente", "nombre": "Fuente MB102 en 5 V", "x": 85, "y": 215, "kit": True}
 
 
 CIRCUITOS = {
@@ -120,6 +147,94 @@ CIRCUITOS = {
              [("ard.A0", "r3.a", "celeste", 30)]),
         ],
     },
+    "t1-ventana": {
+        "titulo": "La ventana enciende un LED, sin Arduino", "probado": False,
+        "fuente": "5v", "ancho": 620, "alto": 440,
+        "rieles_h": [("vcc", 40, 210, 560, "rojo", "riel +"), ("gnd", 400, 210, 560, "negro", "riel −")],
+        "piezas": {
+            "fuente": _fuente(),
+            "protoboard": {"tipo": "protoboard", "nombre": "Protoboard", "kit": True},
+            "aluminio": {"tipo": "aluminio", "nombre": "Papel aluminio (dos tiras)", "x": 380, "y": 85, "kit": False},
+            "r1": _r("Resistencia de 330 Ω", 330, 380, 190),
+            "led": {"tipo": "led", "nombre": "LED rojo", "x": 380, "y": 290, "kit": True},
+        },
+        "pines": {},
+        "pasos": [
+            ("Con la fuente apagada: su **5V** al **riel +** (línea roja) y su **GND** al **riel −** (línea azul).",
+             [("fuente.mas", "vcc", "rojo", [(180, 190), (180, 40)]), ("fuente.menos", "gnd", "negro", [(180, 240), (180, 400)])]),
+            ("Del riel + a la tira de aluminio del **marco**.", [("vcc", "aluminio.marco", "rojo")]),
+            ("De la tira de la **hoja** a una pata de la resistencia de **330 Ω** (naranja, naranja, café).",
+             [("aluminio.hoja", "r1.a", "amarillo")]),
+            ("De la otra pata de la resistencia a la **pata larga** del LED.", [("r1.b", "led.mas", "verde")]),
+            ("De la **pata corta** del LED al riel −.", [("led.menos", "gnd", "negro")]),
+            ("Otra persona sigue el camino con el dedo, del + al −. Recién entonces enciendan la fuente.", []),
+        ],
+    },
+    "t2-luz-noche": {
+        "titulo": "Luz de noche con LDR y transistor", "probado": False,
+        "fuente": "5v", "ancho": 780, "alto": 440,
+        "rieles_h": [("vcc", 40, 210, 720, "rojo", "riel +"), ("gnd", 400, 210, 720, "negro", "riel −")],
+        "piezas": {
+            "fuente": _fuente(),
+            "protoboard": {"tipo": "protoboard", "nombre": "Protoboard", "kit": True},
+            "r1": _r("Resistencia de 22 kΩ", 22000, 270, 75),
+            "pot": {"tipo": "potenciometro", "nombre": "Potenciómetro de 10 kΩ", "x": 270, "y": 200, "kit": True},
+            "ldr": {"tipo": "ldr", "nombre": "LDR (sensor de luz)", "x": 420, "y": 270, "kit": True},
+            "r2": _r("Resistencia de 330 Ω", 330, 612, 65),
+            "led": {"tipo": "led", "nombre": "LED rojo", "x": 612, "y": 140, "kit": True},
+            "q": {"tipo": "transistor", "nombre": "Transistor 2N2222", "x": 600, "y": 285, "kit": False},
+        },
+        "pines": {},
+        "pasos": [
+            ("Con la fuente apagada: su **5V** al riel + y su **GND** al riel −.",
+             [("fuente.mas", "vcc", "rojo", [(180, 190), (180, 40)]), ("fuente.menos", "gnd", "negro", [(180, 240), (180, 400)])]),
+            ("Pongan el transistor y ubiquen **C**, **B** y **E** en la hoja de datos de *su* modelo. El **emisor (E)** va al riel −.",
+             [("q.e", "gnd", "negro")]),
+            ("Del riel + a la resistencia de **330 Ω**, de ahí a la pata larga del LED, y la pata corta al **colector (C)**.",
+             [("vcc", "r2.a", "rojo"), ("r2.b", "led.mas", "amarillo"), ("led.menos", "q.c", "amarillo")]),
+            ("Del riel + a la resistencia de **22 kΩ** (rojo, rojo, naranja) y de ahí a una pata de la **orilla** del potenciómetro.",
+             [("vcc", "r1.a", "rojo"), ("r1.b", "pot.1", "verde")]),
+            ("De la pata del **centro** del potenciómetro a la LDR. La otra pata de la LDR, al riel −. La tercera pata del potenciómetro queda libre.",
+             [("pot.2", "ldr.a", "verde", [(420, 200)]), ("ldr.b", "gnd", "negro")]),
+            ("De la unión entre potenciómetro y LDR a la **base (B)**. Revisen y enciendan la fuente.",
+             [("ldr.a", "q.b", "morado", [(500, 270), (500, 285)])]),
+        ],
+    },
+    "t3-incendio": {
+        "titulo": "Alarma de calor con NTC y comparador LM358", "probado": False,
+        "fuente": "5v", "ancho": 800, "alto": 440,
+        "rieles_h": [("vcc", 40, 210, 740, "rojo", "riel +"), ("gnd", 400, 210, 740, "negro", "riel −")],
+        "piezas": {
+            "fuente": _fuente(),
+            "protoboard": {"tipo": "protoboard", "nombre": "Protoboard", "kit": True},
+            "u1": {"tipo": "chip", "nombre": "Chip LM358", "rotulo": "LM358", "cuantas": 8, "vcc": "8", "gnd": "4",
+                   "x": 540, "y": 190, "kit": False},
+            "ntc": {"tipo": "ntc", "nombre": "NTC de 10 kΩ (sensor de calor)", "x": 350, "y": 110, "kit": True},
+            "r1": _r("Resistencia de 4.7 kΩ", 4700, 350, 250),
+            "pot": {"tipo": "potenciometro", "nombre": "Potenciómetro de 10 kΩ", "x": 245, "y": 220, "kit": True},
+            "r2": _r("Resistencia de 330 Ω", 330, 690, 150),
+            "led": {"tipo": "led", "nombre": "LED rojo", "x": 690, "y": 245, "kit": True},
+            "rf": {**_r("Resistencia de 100 kΩ", 100000, 425, 110), "lado": "izquierda"},
+        },
+        "pines": {},
+        "pasos": [
+            ("Con la fuente apagada: su **5V** al riel + y su **GND** al riel −.",
+             [("fuente.mas", "vcc", "rojo", [(180, 190), (180, 40)]), ("fuente.menos", "gnd", "negro", [(180, 240), (180, 400)])]),
+            ("Pongan el LM358 a caballo sobre la zanja, con la **muesca** hacia arriba. Pata **8** al riel + y pata **4** al riel −.",
+             [("u1.8", "vcc", "rojo", [(625, 190), (625, 40)], (625, 75)), ("u1.4", "gnd", "negro", [(465, 280), (465, 400)])]),
+            ("Sensor: riel +, **NTC**, resistencia de **4.7 kΩ** y riel −. La unión entre las dos va a la pata **3**.",
+             [("vcc", "ntc.a", "rojo"), ("ntc.b", "r1.a", "verde", [], (350, 192)), ("r1.b", "gnd", "negro"),
+              ("r1.a", "u1.3", "verde", [], (395, 250))]),
+            ("Límite: las patas de las **orillas** del potenciómetro a los rieles + y −. La del **centro**, a la pata **2**.",
+             [("vcc", "pot.1", "rojo"), ("pot.3", "gnd", "negro"), ("pot.2", "u1.2", "azul", [], (318, 220))]),
+            ("Salida: de la pata **1** a la resistencia de **330 Ω**, luego a la pata larga del LED, y la corta al riel −. Revisen y enciendan.",
+             [("u1.1", "r2.a", "amarillo", [(465, 190), (465, 90), (690, 90)], (560, 90)), ("r2.b", "led.mas", "amarillo"),
+              ("led.menos", "gnd", "negro")]),
+            ("**Después de probarla:** apaguen y pongan la de **100 kΩ** entre la pata **1** y la pata **3**. Es la que quita el parpadeo.",
+             [("u1.1", "rf.a", "morado", [(465, 190), (465, 90), (425, 90)], (444, 90)),
+              ("rf.b", "u1.3", "morado", [(425, 250)], (425, 190))]),
+        ],
+    },
 }
 
 
@@ -127,7 +242,14 @@ def punto(circuito, nombre):
     if nombre.startswith("ard."):
         pin = nombre[4:]
         return (240, DIGITALES[pin]) if pin in DIGITALES else (60, IZQUIERDAS[pin])
-    return circuito["terminales"].get(nombre)
+    if "fuente" not in circuito:
+        return circuito["terminales"].get(nombre)
+    pieza, _, pata = nombre.partition(".")
+    p = circuito["piezas"].get(pieza)
+    if not p:
+        return None
+    patas = patas_chip(p["cuantas"]) if p["tipo"] == "chip" else PATAS[p["tipo"]]
+    return (p["x"] + patas[pata][0], p["y"] + patas[pata][1]) if pata in patas else None
 
 
 def _arduino(circuito, usadas):
@@ -209,8 +331,98 @@ def _cable(circuito, rieles, cable, paso):
             f'<text x="{nx}" y="{ny + 4}" class="c-num" text-anchor="middle">{paso}</text></g>')
 
 
+def _pieza_5v(p):
+    """Piezas de los circuitos sin Arduino. Van en vertical, de arriba (+) hacia abajo (−)."""
+    tipo = p["tipo"]
+    if "x" not in p:
+        return ""
+    x, y = p["x"], p["y"]
+
+    def nota(dx, dy, texto, ancla="start"):
+        return f'<text x="{x + dx}" y="{y + dy}" class="c-nota" text-anchor="{ancla}">{texto}</text>'
+
+    if tipo == "fuente":
+        return (f'<rect x="{x - 65}" y="{y - 60}" width="130" height="120" rx="8" fill="#2b3a44" {T}/>'
+                f'<rect x="{x - 65}" y="{y - 15}" width="34" height="34" fill="#c4ccd0" {T}/>'
+                f'<text x="{x + 5}" y="{y - 38}" class="c-placa" text-anchor="middle">MB102</text>'
+                f'<text x="{x + 54}" y="{y - 21}" class="c-pin" text-anchor="end">5V</text>'
+                f'<text x="{x + 54}" y="{y + 29}" class="c-pin" text-anchor="end">GND</text>' + nota(0, 80, "fuente de 5 V", "middle"))
+    if tipo == "resistencia":
+        texto = nota(-14, 33, valor(p["ohmios"]), "end") if p.get("lado") == "izquierda" else nota(14, 33, valor(p["ohmios"]))
+        return f'<g transform="rotate(90 {x} {y})">{resistencia_en(x, y, p["ohmios"])}</g>{texto}'
+    if tipo == "led":
+        return (f'<path d="M{x} {y}V{y + 64}" stroke="#8a979e" stroke-width="3"/>'
+                f'<path d="M{x - 17} {y + 46}V{y + 30}a17 17 0 0 1 34 0v16z" fill="#ff5a4d" {T}/><path d="M{x - 21} {y + 46}h42" {T}/>'
+                + nota(24, 14, "+ larga") + nota(24, 62, "− corta"))
+    if tipo == "aluminio":
+        return (f'<path d="M{x} {y}v70" stroke="#8a979e" stroke-width="3" stroke-dasharray="20 30 20"/>'
+                f'<rect x="{x - 30}" y="{y + 10}" width="60" height="20" fill="#c4ccd0" {T}/>'
+                f'<rect x="{x - 30}" y="{y + 40}" width="60" height="20" fill="#dde3e6" {T}/>'
+                + nota(38, 25, "marco") + nota(38, 55, "hoja"))
+    if tipo in ("ldr", "ntc"):
+        cuerpo = (f'<circle cx="{x}" cy="{y + 32}" r="19" fill="#f3e2c2" {T}/>'
+                  f'<path d="M{x - 10} {y + 23}h20q4 4 0 4h-18q-4 5 0 5h18q4 5 0 5h-20" fill="none" stroke="#d3342a" stroke-width="2"/>'
+                  if tipo == "ldr" else f'<ellipse cx="{x}" cy="{y + 32}" rx="14" ry="16" fill="#232a30" {T}/>')
+        return f'<path d="M{x} {y}v64" stroke="#8a979e" stroke-width="3"/>{cuerpo}' + nota(-26, 37, tipo.upper(), "end")
+    if tipo == "potenciometro":
+        return (f'<path d="M{x} {y - 40}v80M{x} {y}h40" stroke="#8a979e" stroke-width="3"/>'
+                f'<circle cx="{x}" cy="{y}" r="25" fill="#4a555c" {T}/><circle cx="{x}" cy="{y}" r="11" fill="#c4ccd0"/>'
+                f'<path d="M{x} {y}l6-9" {T}/>' + nota(30, -14, "centro") + nota(-30, 5, "10 kΩ", "end"))
+    if tipo == "transistor":
+        return (f'<path d="M{x - 40} {y}h28M{x + 12} {y - 38}v24M{x + 12} {y + 14}v24" stroke="#8a979e" stroke-width="3"/>'
+                f'<path d="M{x - 14} {y - 22}h22a22 22 0 0 1 0 44h-22z" fill="#232a30" {T}/>'
+                + nota(-26, -8, "B", "middle") + nota(22, -26, "C") + nota(22, 36, "E") + nota(38, 5, "2N2222"))
+    if tipo == "chip":
+        alto = 30 * (p["cuantas"] // 2)
+        partes = [f'<rect x="{x - 38}" y="{y - 15}" width="76" height="{alto}" rx="4" fill="#232a30" {T}/>',
+                  f'<path d="M{x - 9} {y - 15}a9 9 0 0 0 18 0" fill="#8a979e"/>',
+                  f'<text x="{x}" y="{y + alto / 2 - 10}" class="c-pin" text-anchor="middle">{html.escape(p["rotulo"])}</text>']
+        for pata, (dx, dy) in patas_chip(p["cuantas"]).items():
+            lado = -1 if dx < 0 else 1
+            partes.append(f'<path d="M{x + 38 * lado} {y + dy}H{x + dx}" stroke="#8a979e" stroke-width="5"/>'
+                          f'<text x="{x + 30 * lado}" y="{y + dy + 4}" class="c-pin" text-anchor="middle">{pata}</text>')
+        return "".join(partes)
+    return ""
+
+
+def _cable_5v(circuito, rieles, cable, paso):
+    desde, hasta, color = cable[:3]
+    esquinas = list(cable[3]) if len(cable) > 3 else []
+    a, b = punto(circuito, desde), punto(circuito, hasta)
+    # Un riel recibe el cable justo encima o debajo de lo que tenga al lado.
+    a = a or ((esquinas + [b])[0][0], rieles[desde])
+    b = b or (max((esquinas or [a])[-1][0], 210), rieles[hasta])
+    puntos = [a, *esquinas, b]
+    if len(cable) > 4:
+        nx, ny = cable[4]
+    else:  # en el centro del tramo más largo
+        (x0, y0), (x1, y1) = max(zip(puntos, puntos[1:]), key=lambda t: abs(t[0][0] - t[1][0]) + abs(t[0][1] - t[1][1]))
+        nx, ny = (x0 + x1) / 2, (y0 + y1) / 2
+    d = "M" + "L".join(f"{x} {y}" for x, y in puntos)
+    return (f'<g class="cable" data-paso="{paso}"><path d="{d}" class="c-halo"/>'
+            f'<path d="{d}" fill="none" stroke="{COLORES[color]}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<circle cx="{a[0]}" cy="{a[1]}" r="4" fill="{COLORES[color]}"/><circle cx="{b[0]}" cy="{b[1]}" r="4" fill="{COLORES[color]}"/>'
+            f'<circle cx="{nx}" cy="{ny}" r="9" class="c-marca" stroke="{COLORES[color]}"/>'
+            f'<text x="{nx}" y="{ny + 4}" class="c-num" text-anchor="middle">{paso}</text></g>')
+
+
+def _dibujar_5v(c):
+    rieles = {r[0]: r[1] for r in c["rieles_h"]}
+    partes = []
+    for _, y, x0, x1, color, rotulo in c["rieles_h"]:
+        partes.append(f'<path d="M{x0} {y}H{x1}" stroke="{COLORES["rojo" if color == "rojo" else "azul"]}" stroke-width="10" stroke-linecap="round" opacity=".55"/>'
+                      f'<text x="{x1}" y="{y - 12 if y < 100 else y + 24}" class="c-nota" text-anchor="end">{rotulo}</text>')
+    # Los últimos pasos van debajo: así un cable que se une a otro ya puesto no lo corta.
+    partes += [_cable_5v(c, rieles, cable, i) for i, (_, cables) in reversed(list(enumerate(c["pasos"], 1))) for cable in cables]
+    partes += [_pieza_5v(p) for p in c["piezas"].values()]
+    return "".join(partes)
+
+
 def dibujar(nombre):
     c = CIRCUITOS[nombre]
+    if "fuente" in c:
+        return (f'<svg class="circuito-dibujo" viewBox="0 0 {c["ancho"]} {c["alto"]}" role="img">'
+                f'<title>{html.escape(c["titulo"])}. Los números de los cables son los pasos.</title>{_dibujar_5v(c)}</svg>')
     rieles = {r[0]: r[1] for r in c["rieles"]}
     usadas = {x for _, cables in c["pasos"] for cable in cables for x in cable[:2]}
     partes = [_arduino(c, usadas)]
@@ -243,5 +455,9 @@ def lista_de_piezas(nombre):
 def paso_a_paso(nombre, texto_a_html):
     pasos = "".join(f'<li data-paso="{i}">{texto_a_html(texto)}</li>'
                     for i, (texto, _) in enumerate(CIRCUITOS[nombre]["pasos"], 1))
-    return (f'<div class="armado" data-armado><figure class="lienzo" tabindex="0" aria-label="Dibujo del armado">{dibujar(nombre)}</figure>'
+    # "probado": False hasta que alguien lo arme de verdad y funcione.
+    aviso = "" if CIRCUITOS[nombre].get("probado", True) else (
+        "<blockquote><p><strong>Circuito aún sin probar en la mesa.</strong> Pasó nuestras revisiones, pero todavía no lo armamos "
+        "con piezas reales. Si algo no coincide, desconecten la fuente y revisen.</p></blockquote>")
+    return (f'{aviso}<div class="armado" data-armado><figure class="lienzo" tabindex="0" aria-label="Dibujo del armado">{dibujar(nombre)}</figure>'
             f'<ol class="armado-pasos">{pasos}</ol></div>')

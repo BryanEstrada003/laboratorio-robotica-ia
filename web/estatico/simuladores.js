@@ -1,5 +1,5 @@
 // La pantalla de los simuladores. Las cuentas están en circuitos-calculo.js.
-import { alarma, inicial, resolver, TIEMPOS } from "./circuitos-calculo.js";
+import { alarma, comparador, escalon, inicial, paseo, resolver, seguir, TIEMPOS } from "./circuitos-calculo.js";
 
 const ohm = document.getElementById("sim-ohm");
 if (ohm) {
@@ -58,6 +58,65 @@ if (sim) {
   $("#al-largo").addEventListener("click", () => enviar("largo"));
   $("#al-ventana").addEventListener("click", () => enviar("ventana"));
   setInterval(() => { if (a.estado !== "DESARMADA" && a.estado !== "ARMADA") enviar("tiempo", 0.25); }, 250);
+  $(".sim-controles").hidden = false;
+  pintar();
+}
+
+const subir = document.getElementById("sim-escalera");
+if (subir) {
+  const $ = (s) => subir.querySelector(s);
+  const pintar = () => {
+    const pedidos = [...subir.querySelectorAll("input:checked")].map((c) => c.value);
+    const { nivel, porque, nota } = escalon(pedidos);
+    for (const li of subir.querySelectorAll("[data-nivel]")) {
+      const n = +li.dataset.nivel;
+      li.toggleAttribute("aria-current", n === nivel);
+      li.classList.toggle("sobra", n > nivel);
+    }
+    $("#es-nivel").textContent = `Escalón ${nivel}: ${$(`[data-nivel="${nivel}"] strong`).textContent}`;
+    $("#es-arduino").textContent = nivel < 6 ? "¿Arduino? No hace falta." : nivel === 8 ? "¿Arduino? Aquí conviene un ESP32." : "¿Arduino? Sí, vale la pena.";
+    $("#es-porque").textContent = porque;
+    $("#es-nota").textContent = nota;
+  };
+  subir.addEventListener("change", pintar);
+  $("#es-borrar").addEventListener("click", () => {
+    for (const c of subir.querySelectorAll("input")) c.checked = false;
+    pintar();
+  });
+  $(".sim-controles").hidden = false;
+  pintar();
+}
+
+const umbral = document.getElementById("sim-umbral");
+if (umbral) {
+  const $ = (s) => umbral.querySelector(s);
+  let encendido = false;
+  const ANCHO = 600, ALTO = 190, BANDA = 26;
+  const pintar = () => {
+    const t = +$("#um-t").value, limite = +$("#um-limite").value, h = +$("#um-h").value;
+    encendido = comparador(t, limite, h, encendido);
+    $("#um-t-texto").textContent = `${t.toFixed(1)} °C`;
+    $("#um-limite-texto").textContent = `${limite.toFixed(1)} °C`;
+    $("#um-h-texto").textContent = h ? `${h.toFixed(1)} °C` : "ninguno";
+    $("#um-luz").style.setProperty("--luz", encendido ? "#ff4b3e" : "#5b2a28");
+    $("#um-estado").textContent = encendido ? "LED encendido: ¡calor!" : "LED apagado";
+    $("#um-porque").textContent = t >= limite ? "La temperatura llegó al límite."
+      : encendido ? `Ya bajó del límite, pero sigue encendido hasta bajar de ${(limite - h).toFixed(1)} °C.`
+      : "Está por debajo del límite.";
+
+    const serie = paseo(limite), { estados, cambios } = seguir(serie, limite, h);
+    const x = (i) => (i / serie.length) * ANCHO, y = (v) => 10 + ((limite + 4 - v) / 9) * (ALTO - 20);
+    const paso = ANCHO / serie.length;
+    const linea = (v, clase, texto, x0, dy) => `<path d="M0 ${y(v)}H${ANCHO}" class="${clase}"/><text x="${x0}" y="${y(v) + dy}">${texto}</text>`;
+    $("#um-grafico").innerHTML = `<title>Temperatura que sube y baja, y estado del LED</title>
+${linea(limite, "g-limite", "se enciende", 4, -6)}${h ? linea(limite - h, "g-limite bajo", "se apaga", 270, 18) : ""}
+<path d="M${serie.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("L")}" class="g-temp"/>
+<rect x="0" y="${ALTO}" width="${ANCHO}" height="${BANDA}" class="g-apagado"/>
+${estados.map((e, i) => (e ? `<rect x="${x(i).toFixed(1)}" y="${ALTO}" width="${(paso + 0.3).toFixed(1)}" height="${BANDA}" class="g-encendido"/>` : "")).join("")}
+<text x="4" y="${ALTO + BANDA + 16}">Franja amarilla: LED encendido</text>`;
+    $("#um-cambios").textContent = `El LED cambió ${cambios} veces. ${cambios === 2 ? "Se encendió una vez y se apagó una vez: así se quiere." : "Está parpadeando cerca del límite."}`;
+  };
+  umbral.addEventListener("input", pintar);
   $(".sim-controles").hidden = false;
   pintar();
 }

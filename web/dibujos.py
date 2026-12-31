@@ -118,6 +118,21 @@ ICONOS = {
                    f'<path d="M24 36V22a16 16 0 0 1 32 0v14z" fill="#232a30" {T}/>'),
     "capacitor": (f'<path d="M34 46v12M46 46v10" {PATA}/><rect x="26" y="8" width="28" height="38" rx="5" fill="#2463c2" {T}/>'
                   '<rect x="44" y="10" width="7" height="34" fill="#c4ccd0"/>'),
+    "chip": (f'<path d="M18 20H8M18 30H8M18 40H8M62 20h10M62 30h10M62 40h10" {PATA}/>'
+             f'<rect x="18" y="10" width="44" height="40" rx="3" fill="#232a30" {T}/><path d="M34 10a6 6 0 0 0 12 0" fill="#8a979e"/>'
+             '<circle cx="25" cy="18" r="2.5" fill="#fff"/>'),
+    "fuente": _placa("#2b3a44", '<rect x="2" y="18" width="18" height="20" fill="#c4ccd0" stroke="var(--tinta)"/>'
+                     '<text x="25" y="34" font-size="13" fill="#fff" font-family="monospace">5V</text>'
+                     '<path d="M52 17h16" stroke="#ff7468" stroke-width="4"/><path d="M52 43h16" stroke="#76b0ff" stroke-width="4"/>'),
+    "humedad": (f'<path d="M26 28v28M54 28v28" stroke="#c4ccd0" stroke-width="9"/><path d="M26 28v28M54 28v28" {PATA}/>'
+                f'<rect x="18" y="8" width="44" height="22" rx="3" fill="#2463c2" {T}/>'
+                '<path d="M40 11q-7 9 0 13q7-4 0-13" fill="#fff"/>'),
+    "bomba": (f'<path d="M56 24h12V8" fill="none" stroke="#76b0ff" stroke-width="7"/><rect x="12" y="16" width="46" height="32" rx="8" fill="#dde3e6" {T}/>'
+              '<circle cx="35" cy="32" r="9" fill="#2463c2"/><path d="M12 40H2" stroke="#d3342a" stroke-width="3"/>'),
+    "esp32": _placa("#1a1a1a", '<rect x="26" y="15" width="30" height="24" rx="2" fill="#c4ccd0"/>'
+                    '<path d="M30 20h4v5h4v-5h4v5h4v-5h5" fill="none" stroke="#4a555c" stroke-width="2"/>'
+                    '<rect x="2" y="23" width="12" height="12" fill="#c4ccd0"/>'
+                    '<path d="M18 13h50M18 47h50" stroke="#e0b64a" stroke-width="3" stroke-dasharray="3 3"/>'),
 }
 
 

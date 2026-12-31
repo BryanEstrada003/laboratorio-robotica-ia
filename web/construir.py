@@ -50,7 +50,34 @@ LECCIONES = [
     (8, None, "Capacitores y fuentes", "06-robot-asistente", "Carga RC y fuente simulada", "p. 104-112 y 208-217"),
     (9, None, "555, amplificador operacional y filtros", None, "Parpadeo y filtro", "p. 317-325 y 330-345"),
 ]
-# Dibujo de cada proyecto y de cada fila del inventario.
+# Talleres sin Arduino (o donde se decide si hace falta): número, carpeta, título, proyecto, idea nueva, páginas
+TALLERES = [
+    (1, "t1-ventana", "La ventana que avisa, sin programar", "01-alarma-ventana", "Circuito abierto y cerrado", "p. 454-455"),
+    (2, "t2-luz-noche", "Luz de noche", "02-robot-que-te-sigue", "El transistor como botón eléctrico", "p. 204-205 y 249-250"),
+    (3, "t3-incendio", "Alarma de incendio en una maqueta", "03-piedra-papel-tijera", "Comparar con un límite", "p. 203-204, 340 y 354"),
+    (4, None, "Sin falsas alarmas: compuertas", "04-varita-magica", "Y, O, NO y tabla de verdad", "p. 470-476"),
+    (5, None, "Regadera autónoma", "05-reciclaje", "Mover una carga y esperar", "p. 251-252 y 323-325"),
+    (6, None, "Incubadora de maqueta: ¿compuertas o Arduino?", "06-robot-asistente", "Elegir y justificar", "p. 454-455 y 470-482"),
+    (7, None, "Dos Arduinos que conversan", None, "Un mensaje y un acuerdo", "p. 465-468"),
+    (8, None, "La maqueta en el celular", None, "Red local con ESP32", "no lo cubre"),
+]
+# Dibujos de cada lección y taller en la ruta.
+DIBUJOS = {
+    "leccion": [("resistencia", "multimetro"), ("boton",), ("servo", "potenciometro"), ("ldr", "ntc"), ("chip",),
+                ("diodo", "led"), ("transistor", "rele"), ("capacitor",), ("chip", "capacitor")],
+    "taller": [("aluminio", "led"), ("ldr", "transistor"), ("ntc", "potenciometro"), ("chip", "buzzer"), ("humedad", "bomba"),
+               ("ntc", "chip"), ("arduino", "jumpers"), ("esp32",)],
+}
+# Los nueve escalones: nombre y dibujo.
+ESCALONES = [("Sin electrónica", "carton"), ("Interruptor y LED", "led"), ("Sensor y transistor", "transistor"),
+             ("Comparador", "potenciometro"), ("Compuertas", "chip"), ("Temporizador 555", "capacitor"),
+             ("Arduino", "arduino"), ("Placas que conversan", "jumpers"), ("ESP32 e internet de las cosas", "esp32")]
+REQUISITOS = [("avisar", "Encender una luz si algo se abre o se cierra"), ("medir", "Medir luz, calor o humedad"),
+              ("limite", "Reaccionar en un punto exacto y ajustable"), ("combinar", "Juntar varias condiciones de sí o no"),
+              ("esperar", "Esperar un tiempo fijo"), ("cambiar", "Contar, o cambiar las reglas seguido"),
+              ("numeros", "Mostrar números o mover un servo"), ("repartir", "Repartir el trabajo entre dos placas"),
+              ("lejos", "Verlo o recibir avisos lejos")]
+# Dibujo de cada proyecto y de cada fila del inventario y de las compras.
 ESCENAS = {"00-inventario": ("protoboard", "jumpers"), "01-alarma-ventana": ("aluminio", "buzzer"),
            "02-robot-que-te-sigue": ("esp32cam", "servo"), "03-piedra-papel-tijera": ("arduino", "servo"),
            "04-varita-magica": ("joystick", "rgb"), "05-reciclaje": ("esp32cam", "carton"),
@@ -61,6 +88,10 @@ INVENTARIO = {
     "Cartón": "carton", "Dos \"ojos\"": "ultrasonido", "Cúpula": "pir", "Cajita azul o blanca": "dht11",
     "Tubito": "reed", "Placa con un chip": "acelerometro", "Placa azul grande": "rfid", "Pantalla": "lcd",
     "Teclado": "teclado", "Caja azul": "rele",
+}
+COMPRAS = {
+    "Multímetro": "multimetro", "Transistor": "transistor", "LM358": "chip", "Compuertas": "chip", "Temporizador": "chip",
+    "Capacitores": "capacitor", "Sensor de humedad": "humedad", "Bomba": "bomba", "ESP32 DevKit": "esp32", "Base USB": "esp32cam",
 }
 MODELOS = ("blaze_face_short_range.tflite", "hand_landmarker.task")
 
@@ -143,7 +174,33 @@ def simulador_alarma():
 <p class="estado">En cualquier estado, mantener el botón 2 segundos vuelve a DESARMADA.</p></div>"""
 
 
-SIMULADORES = {"ohm": simulador_ohm, "alarma": simulador_alarma}
+def simulador_escalera():
+    casillas = "".join(f'<li><label><input type="checkbox" value="{clave}"><span>{texto}</span></label></li>' for clave, texto in REQUISITOS)
+    escalones = "".join(f'<li data-nivel="{n}" style="--n:{n}"><span class="numero">{n}</span>{icono(dibujo)}<strong>{nombre}</strong></li>'
+                        for n, (nombre, dibujo) in enumerate(ESCALONES))
+    return f"""<div class="simulador" id="sim-escalera">
+<div class="sim-controles" hidden><p><strong>Nuestro proyecto necesita…</strong></p>
+<ul class="requisitos">{casillas}</ul><button type="button" id="es-borrar">Borrar marcas</button>
+<div aria-live="polite"><p class="mensaje" id="es-nivel"></p><p class="lectura" id="es-arduino"></p><p id="es-porque"></p><p class="estado" id="es-nota"></p></div></div>
+<ol class="escalera">{escalones}</ol></div>"""
+
+
+def simulador_umbral():
+    def control(clave, texto, minimo, maximo, inicial):
+        return (f'<label class="campo">{texto}: <strong id="um-{clave}-texto"></strong>'
+                f'<input type="range" id="um-{clave}" min="{minimo}" max="{maximo}" step="0.1" value="{inicial}"></label>')
+    return f"""<div class="simulador" id="sim-umbral">
+<noscript><p>El simulador necesita JavaScript. Con el límite en 35 °C y sin separación, una temperatura que tiembla hace parpadear el LED; con 2 °C de separación, enciende y apaga una sola vez.</p></noscript>
+<div class="sim-controles" hidden>
+<div class="alarma-panel"><span class="luz" id="um-luz" aria-hidden="true"></span>
+<div aria-live="polite"><p class="mensaje" id="um-estado"></p><p id="um-porque"></p></div></div>
+{control("t", "Temperatura de la NTC", 20, 50, 28)}{control("limite", "Límite (la perilla)", 25, 45, 35)}{control("h", "Separación entre encender y apagar", 0, 3, 0)}
+<h3>Una medición real, que tiembla</h3>
+<svg class="grafico" id="um-grafico" viewBox="0 0 600 240" role="img"></svg>
+<p class="lectura" id="um-cambios"></p></div></div>"""
+
+
+SIMULADORES = {"ohm": simulador_ohm, "alarma": simulador_alarma, "escalera": simulador_escalera, "umbral": simulador_umbral}
 
 
 def bloques(cuerpo):
@@ -182,6 +239,8 @@ def destino_de(enlace, origen):
         nuevo = f"../guias/{ruta.parent.name}.html"
     elif ruta.name == "leccion.md":
         nuevo = f"../estudio/{ruta.parent.name}.html"
+    elif ruta.parent.name == "estudio":
+        nuevo = f"../estudio/{ruta.stem}.html"
     elif ruta.name == "banco-de-ideas.md":
         nuevo = "../guias/banco-de-ideas.html"
     else:
@@ -222,100 +281,199 @@ def codigo_de(carpeta):
     return "<h2>Código de este proyecto</h2>\n" + "\n".join(partes)
 
 
+def paso(tipo, titulo, url, dibujos, nota="", clave=None):
+    """Un paso de la ruta. Sin url = todavía no está escrito."""
+    return {"tipo": tipo, "titulo": titulo, "url": url, "dibujos": dibujos, "nota": nota, "clave": clave}
+
+
+def armar_ruta():
+    """Semanas en orden. En cada una: primero la lección, después el taller y al final el proyecto."""
+    ruta = [{"id": "semana-0", "nombre": "Antes de empezar", "que": "Miren qué piezas tienen y aprendan a elegir", "pasos": [
+        paso("Prepara", "Inventario del kit", "guias/00-inventario.html", ESCENAS["00-inventario"], clave="00-inventario"),
+        paso("Piensa", "¿Necesito un Arduino para esto?", "estudio/escalera.html", ("led", "arduino"), clave="escalera")]}]
+    for i, (carpeta, semana, corto, que_hace, donde, _) in enumerate(PROYECTOS[1:], 1):
+        pasos = [paso("Aprende", f"Lección {n}: {t}", d and f"estudio/{d}.html", DIBUJOS["leccion"][n - 1], clave=d)
+                 for n, d, t, p, _, _ in LECCIONES if p == carpeta]
+        pasos += [paso("Practica", f"Taller {n}: {t}", d and f"estudio/{d}.html", DIBUJOS["taller"][n - 1], por_comprar(d), d)
+                  for n, d, t, p, _, _ in TALLERES if p == carpeta]
+        pasos.append(paso("Construye", f"Proyecto: {corto}", f"guias/{carpeta}.html", ESCENAS[carpeta], donde, carpeta))
+        ruta.append({"id": f"semana-{i}", "nombre": f"{semana}: {corto}", "que": que_hace, "pasos": pasos})
+    return ruta
+
+
+def por_comprar(circuito):
+    """Lo que un taller necesita y no viene en el kit ni se encuentra en casa."""
+    piezas = CIRCUITOS[circuito]["piezas"].values() if circuito else ()
+    faltan = [p["nombre"] for p in piezas if not p["kit"] and p["tipo"] != "aluminio"]
+    return f"Hay que comprar: {', '.join(faltan)}" if faltan else ""
+
+
+RUTA = armar_ruta()
+LISTOS = [(s, p) for s in RUTA for p in s["pasos"] if p["url"]]  # los pasos que ya se pueden abrir, en orden
+
+
+def barra(url):
+    """Arriba de cada página: la semana y sus pasos, con el actual marcado."""
+    for s in RUTA:
+        if not any(p["url"] == url for p in s["pasos"]):
+            continue
+        tipos = {}
+        for p in s["pasos"]:
+            tipos.setdefault(p["tipo"], []).append(p)
+        items = []
+        for n, (tipo, pasos) in enumerate(tipos.items(), 1):
+            texto = f'<span class="n">{n}</span> {tipo}'
+            listos = [p for p in pasos if p["url"]]
+            if any(p["url"] == url for p in pasos):
+                items.append(f'<li class="{tipo.lower()}" aria-current="step">{texto}</li>')
+            elif listos:
+                items.append(f'<li class="{tipo.lower()}"><a href="../{listos[0]["url"]}">{texto}</a></li>')
+            else:
+                items.append(f'<li class="futura">{texto} (pronto)</li>')
+        return (f'<nav class="camino" aria-label="Pasos de la semana"><a href="../index.html#{s["id"]}">{s["nombre"]}</a>'
+                f'<ol>{"".join(items)}</ol></nav>\n')
+    return ""
+
+
+def pie(url):
+    """Abajo de cada página: un solo botón principal, el siguiente paso."""
+    urls = [p["url"] for _, p in LISTOS]
+    if url not in urls:
+        return '<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="../index.html#ruta">Volver a la ruta</a></nav>'
+    i = urls.index(url)
+    if i + 1 < len(urls):
+        sem, sig = LISTOS[i + 1]
+        cambio = f'{sem["nombre"].split(":")[0]}. ' if sem is not LISTOS[i][0] else ""
+        boton = f'<a class="boton principal" href="../{sig["url"]}">Siguiente: {cambio}{sig["titulo"]}</a>'
+    else:
+        boton = '<a class="boton principal" href="banco-de-ideas.html">Siguiente: más ideas</a>'
+    antes = f'<a href="../{urls[i - 1]}">Anterior: {LISTOS[i - 1][1]["titulo"]}</a>' if i else ""
+    return f'<nav class="siguiente" aria-label="Continuar">{boton}<span>{antes}<a href="../index.html#{LISTOS[i][0]["id"]}">Ver la ruta</a></span></nav>'
+
+
 def construir_guias():
     casillas = {}
-    for i, (carpeta, _, corto, que_hace, _, demo) in enumerate(PROYECTOS):
+    for carpeta, _, corto, que_hace, _, demo in PROYECTOS:
         titulo, cuerpo, casillas[carpeta] = convertir(RAIZ / carpeta / "guia.md", carpeta)
         if carpeta == "00-inventario":
-            cuerpo = dibujar_inventario(cuerpo)
-        lecciones = [f'<a href="../estudio/{d}.html">Lección {n}: {t}</a>' for n, d, t, p, _, _ in LECCIONES
-                     if d and p == carpeta]
-        if lecciones:
-            cuerpo = cuerpo.replace("</h1>", f'</h1>\n<p class="acompana">Para entenderlo mejor: {" · ".join(lecciones)}</p>', 1)
+            cuerpo = dibujar_filas(cuerpo, INVENTARIO)
         if demo:
             aviso = (f'</h1>\n<p><a class="boton principal" href="../demos/{demo}.html">'
                      f"Probar la demo en el navegador</a></p>")
             cuerpo = cuerpo.replace("</h1>", aviso, 1)
-        enlaces = []
-        if i > 0:
-            enlaces.append(f'<a href="{PROYECTOS[i - 1][0]}.html">Anterior: {PROYECTOS[i - 1][2]}</a>')
-        if i + 1 < len(PROYECTOS):
-            enlaces.append(f'<a href="{PROYECTOS[i + 1][0]}.html">Siguiente: {PROYECTOS[i + 1][2]}</a>')
-        pie = '<nav class="siguiente" aria-label="Guías">' + "".join(enlaces) + "</nav>"
+        url = f"guias/{carpeta}.html"
         escribir(f"guias/{carpeta}.html", f"{corto} | {NOMBRE}", que_hace,
-                 f'<article class="guia">\n{cuerpo}\n{codigo_de(carpeta)}\n{pie}\n</article>', guiones_de(cuerpo))
+                 f'<article class="guia">\n{barra(url)}{cuerpo}\n{codigo_de(carpeta)}\n{pie(url)}\n</article>', guiones_de(cuerpo))
     titulo, cuerpo, _ = convertir(RAIZ / "banco-de-ideas.md", "banco-de-ideas")
     escribir("guias/banco-de-ideas.html", f"{titulo} | {NOMBRE}", "Diez proyectos más para seguir",
-             f'<article class="guia">\n{cuerpo}\n</article>')
+             f'<article class="guia">\n{cuerpo}\n{pie("guias/banco-de-ideas.html")}\n</article>')
     return casillas
 
 
-def dibujar_inventario(cuerpo):
-    """Pone el dibujo de la pieza en la primera celda de cada fila."""
+def dibujar_filas(cuerpo, dibujos):
+    """Pone el dibujo de la pieza en la primera celda de cada fila de las tablas."""
     def fila(m):
-        for comienzo, dibujo in INVENTARIO.items():
+        for comienzo, dibujo in dibujos.items():
             if html.unescape(m[1]).startswith(comienzo):
                 return f'<tr>\n<td><span class="pieza-fila">{icono(dibujo)}<span>{m[1]}</span></span></td>'
-        sys.exit(f"Inventario: falta el dibujo de '{m[1]}' en INVENTARIO")
+        sys.exit(f"Falta el dibujo de '{m[1]}' en INVENTARIO o COMPRAS")
     return re.sub(r"<tr>\n<td>(.*?)</td>", fila, cuerpo)
 
 
 def construir_estudio():
-    """Escribe las lecciones y la página del plan. Devuelve las casillas de cada lección."""
+    """Escribe lecciones, talleres, la escalera, las compras y el índice. Devuelve las casillas de cada una."""
     casillas = {}
-    for n, carpeta, titulo, proyecto, _, _ in LECCIONES:
-        if not carpeta:
-            continue
-        _, cuerpo, casillas[carpeta] = convertir(RAIZ / "estudio" / carpeta / "leccion.md", f"estudio-{carpeta}")
-        pie = (f'<nav class="siguiente" aria-label="Lecciones"><a href="index.html">Plan de estudio</a>'
-               f'<a href="../guias/{proyecto}.html">Ir al proyecto</a></nav>')
-        escribir(f"estudio/{carpeta}.html", f"{titulo} | {NOMBRE}", f"Lección {n}: {titulo}",
-                 f'<article class="guia leccion">\n{cuerpo}\n{pie}\n</article>', guiones_de(cuerpo))
-    cortos = {p[0]: (p[1], p[2]) for p in PROYECTOS}
-    tarjetas = []
-    for n, carpeta, titulo, proyecto, practica, paginas in LECCIONES:
-        semana, corto = cortos.get(proyecto, ("Extra", None))
-        nombre = f'<a href="{carpeta}.html">{titulo}</a>' if carpeta else titulo
-        estado = (f'<span class="avance" data-casillas="{" ".join(casillas[carpeta])}"></span>'
-                  if carpeta else '<span class="pronto">En preparación</span>')
-        enlace = f'<a href="../guias/{proyecto}.html">{corto}</a>' if proyecto else "Para seguir aprendiendo"
-        tarjetas.append(f'<li class="{"lista" if carpeta else "futura"}"><p class="semana">{semana} · Lección {n}</p>'
-                        f'<h2>{nombre}</h2><p>Práctica: {practica}</p><p>Proyecto: {enlace}</p>'
-                        f'<p>Libro: {paginas}</p>{estado}</li>')
-    escribir("estudio/index.html", f"Plan de estudio | {NOMBRE}", "Lecciones que acompañan a cada proyecto",
-             f"""<h1>Plan de estudio</h1>
-<p>Cada lección acompaña a un proyecto: se aprende la idea, se prueba y se usa. Las páginas son de
-<em>Electrónica aplicada</em>, de A. Hermosa Donate (Alfaomega / Marcombo, 2013).</p>
-<ol class="plan">{"".join(tarjetas)}</ol>""")
+
+    def pagina(archivo, nombre, clave, titulo, descripcion, dibujos=None):
+        url = f"estudio/{nombre}.html"
+        _, cuerpo, casillas[nombre] = convertir(RAIZ / "estudio" / archivo, clave)
+        if dibujos:
+            cuerpo = dibujar_filas(cuerpo, dibujos)
+        escribir(url, f"{titulo} | {NOMBRE}", descripcion,
+                 f'<article class="guia leccion">\n{barra(url)}{cuerpo}\n{pie(url)}\n</article>', guiones_de(cuerpo))
+
+    for n, carpeta, titulo, *_ in LECCIONES:
+        if carpeta:
+            pagina(f"{carpeta}/leccion.md", carpeta, f"estudio-{carpeta}", titulo, f"Lección {n}: {titulo}")
+    for n, carpeta, titulo, *_ in TALLERES:
+        if carpeta:
+            pagina(f"{carpeta}/leccion.md", carpeta, f"taller-{carpeta}", titulo, f"Taller {n}: {titulo}")
+    pagina("escalera.md", "escalera", "estudio-escalera", "¿Necesito un Arduino para esto?",
+           "Elijan la solución más simple que resuelva el problema")
+    pagina("compras.md", "compras", "estudio-compras", "Qué comprar y para qué", "Qué piezas faltan, cuántas y para qué", COMPRAS)
+
+    semanas = {p[0]: p[1] for p in PROYECTOS}
+
+    def filas(lista):
+        return "".join(
+            f'<tr><td>{semanas.get(proyecto, "Extra")}</td><td>'
+            + (f'<a href="{carpeta}.html">{n}. {titulo}</a>' if carpeta else f'{n}. {titulo} <span class="pronto">(en preparación)</span>')
+            + f"</td><td>{idea}</td><td>{paginas}</td></tr>" for n, carpeta, titulo, proyecto, idea, paginas in lista)
+
+    def tabla(columna, lista):
+        return (f'<div class="tabla"><table><thead><tr><th>Cuándo</th><th>Tema</th><th>{columna}</th><th>Páginas del libro</th></tr></thead>'
+                f"<tbody>{filas(lista)}</tbody></table></div>")
+
+    escribir("estudio/index.html", f"Índice de temas | {NOMBRE}", "Todas las lecciones y talleres, para buscar un tema",
+             f"""<article class="guia indice"><h1>Índice de temas</h1>
+<p>Esta página sirve para <strong>buscar</strong> un tema. Si quieren saber qué hacer ahora, sigan la ruta: ahí está todo en orden.</p>
+<p><a class="boton principal" href="../index.html#ruta">Ir a la ruta</a></p>
+<h2>Lecciones: aprender la idea</h2>
+{tabla("Práctica", LECCIONES)}
+<h2>Talleres: practicar y descubrir</h2>
+{tabla("Idea nueva", TALLERES)}
+<p>El libro es <em>Electrónica aplicada</em>, de A. Hermosa Donate (Alfaomega / Marcombo, 2013).</p>
+<h2>También</h2>
+<ul><li><a href="escalera.html">¿Necesito un Arduino para esto?</a></li><li><a href="compras.html">Qué comprar y para qué</a></li></ul></article>""")
     return casillas
 
 
 def construir_portada(casillas, lecciones_casillas):
-    def tarjeta(c, semana, corto, que_hace, donde):
-        dibujos = "".join(icono(d) for d in ESCENAS[c])
-        lecciones = "".join(
-            f'<li><a href="estudio/{d}.html">Lección {n}: {t}</a></li>' if d else f"<li>Lección {n}: {t} (pronto)</li>"
-            for n, d, t, p, _, _ in LECCIONES if p == c)
-        lecciones = f'<ul class="chips">{lecciones}</ul>' if lecciones else ""
-        return (f'<li><div class="escena-tarjeta">{dibujos}</div><p class="semana">{semana}{" · " + donde if donde else ""}</p>'
-                f'<h3><a href="guias/{c}.html">{corto}</a></h3><p>{que_hace}</p>{lecciones}'
-                f'<span class="avance" data-casillas="{" ".join(casillas[c])}"></span></li>')
+    casillas = casillas | lecciones_casillas
 
-    ruta = "\n".join(tarjeta(c, s, n, q, d) for c, s, n, q, d, _ in PROYECTOS)
+    def item(p):
+        if not p["url"]:
+            return f'<p class="pronto">{p["titulo"]} (en preparación)</p>'
+        dibujos = "".join(icono(d) for d in p["dibujos"])
+        nota = f'<small>{p["nota"]}</small>' if p["nota"] else ""
+        return (f'<div class="item" data-item><div class="escena-tarjeta">{dibujos}</div><a href="{p["url"]}">{p["titulo"]}</a>{nota}'
+                f'<span class="avance" data-casillas="{" ".join(casillas[p["clave"]])}"></span></div>')
+
+    def semana(s):
+        tipos = {}
+        for p in s["pasos"]:
+            tipos.setdefault(p["tipo"], []).append(p)
+        columnas = "".join(
+            f'<li class="{tipo.lower()}{"" if any(p["url"] for p in pasos) else " futura"}"><p class="tipo"><span class="n">{n}</span> {tipo}</p>'
+            f'{"".join(item(p) for p in pasos)}</li>' for n, (tipo, pasos) in enumerate(tipos.items(), 1))
+        return (f'<section class="semana-ruta" id="{s["id"]}"><h3>{s["nombre"]}</h3><p>{s["que"]}</p>'
+                f'<ol class="tres-pasos">{columnas}</ol></section>')
+
+    ruta = "\n".join(semana(s) for s in RUTA)
+    extras = "".join(f"<li>{tipo} {n}: {t}</li>" for tipo, lista in (("Taller", TALLERES), ("Lección", LECCIONES))
+                     for n, _, t, p, *_ in lista if not p)
     demos = "\n".join(f'<li><a href="demos/{d}.html">{t}</a><p>{p}</p></li>' for d, (t, p) in DEMOS.items())
+    primero = LISTOS[0][1]
     escribir("index.html", NOMBRE, "Seis proyectos con Arduino, ESP32-CAM e inteligencia artificial", f"""
 <section class="portada">
 <div><h1>Construye un robot y enséñale a pensar</h1>
-<p>Seis proyectos con Arduino, una ESP32&#8209;CAM y tu propia inteligencia artificial.</p>
-<div class="acciones"><a class="boton principal" href="guias/{PROYECTOS[0][0]}.html">Empezar por el inventario</a>
-<a class="boton" href="demos/cara.html">Probar una demo</a></div></div>
+<p>Seis semanas. Cada una: aprende una idea, practícala y construye un proyecto.</p>
+<div class="acciones"><a class="boton principal" id="continuar" href="{primero["url"]}">Empezar: {primero["titulo"]}</a>
+<a class="boton" href="#ruta">Ver la ruta</a></div></div>
 <div class="robot" id="robot-portada"></div>
 </section>
-<section id="ruta"><h2>La ruta de 6 semanas</h2>
-<ol class="tarjetas">
-{ruta}
+<section id="ruta"><h2>La ruta, en orden</h2>
+<p>Vayan de arriba hacia abajo. Cada semana tiene siempre los mismos tres pasos:</p>
+<ol class="leyenda">
+<li class="aprende"><strong><span class="n">1</span> Aprende</strong> Una <b>lección</b> explica la idea, con simulador y práctica.</li>
+<li class="practica"><strong><span class="n">2</span> Practica</strong> Un <b>taller</b> corto la usa en un circuito pequeño.</li>
+<li class="construye"><strong><span class="n">3</span> Construye</strong> El <b>proyecto</b> de robótica de la semana.</li>
 </ol>
-<p class="estado">El avance se guarda solo en este navegador, según las pruebas que marques en cada guía.</p></section>
+<p class="estado">Si un paso dice "en preparación", sigan con el que viene. El avance se guarda solo en este navegador, según las casillas que marquen al final de cada página.</p>
+{ruta}
+<section class="semana-ruta"><h3>Después de la semana 6</h3><p>En preparación:</p><ul>{extras}</ul>
+<p>Mientras tanto, hay <a href="guias/banco-de-ideas.html">más ideas para construir</a>.</p></section>
+</section>
 <section id="demos"><h2>Demos para probar ahora</h2>
 <ul class="demos">
 {demos}

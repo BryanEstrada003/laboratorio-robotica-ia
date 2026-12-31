@@ -1,6 +1,6 @@
 # Lección 1. Voltaje, corriente y resistencia
 
-**Acompaña a:** la [alarma de ventana](../../01-alarma-ventana/guia.md). Al terminar sabrán por qué el LED lleva una resistencia de 330 Ω.
+Al terminar sabrán por qué el LED de la [alarma de ventana](../../01-alarma-ventana/guia.md) lleva una resistencia de 330 Ω.
 
 ## Pregunta para empezar
 

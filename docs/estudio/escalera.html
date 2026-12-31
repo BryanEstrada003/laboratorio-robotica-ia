@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Necesito un Arduino para esto? | Laboratorio de robótica + IA</title>
+<meta name="description" content="Elijan la solución más simple que resuelva el problema">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="¿Necesito un Arduino para esto? | Laboratorio de robótica + IA">
+<meta property="og:description" content="Elijan la solución más simple que resuelva el problema">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estudio/escalera.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/simuladores.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../estudio/compras.html">Compras</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia leccion">
+<nav class="camino" aria-label="Pasos de la semana"><a href="../index.html#semana-0">Antes de empezar</a><ol><li class="prepara"><a href="../guias/00-inventario.html"><span class="n">1</span> Prepara</a></li><li class="piensa" aria-current="step"><span class="n">2</span> Piensa</li></ol></nav>
+<h1>¿Necesito un Arduino para esto?</h1>
+<p>No siempre. Hay problemas que se resuelven con un interruptor, y otros que piden una placa con WiFi. Todo depende de <strong>qué tan complejo es el problema</strong>.</p>
+<blockquote>
+<p><strong>La regla de la escalera:</strong> suban un escalón solo cuando el problema pida algo que el escalón actual no puede hacer.</p>
+</blockquote>
+<p>Usar de más también cuesta: más piezas, más cables, más cosas que pueden fallar y un programa que alguien tiene que cuidar.</p>
+<h2>Elijan el escalón</h2>
+<p>Piensen en un proyecto y marquen lo que necesita. Antes de marcar, digan en qué escalón creen que va a quedar.</p>
+<div class="simulador" id="sim-escalera">
+<div class="sim-controles" hidden><p><strong>Nuestro proyecto necesita…</strong></p>
+<ul class="requisitos"><li><label><input type="checkbox" value="avisar"><span>Encender una luz si algo se abre o se cierra</span></label></li><li><label><input type="checkbox" value="medir"><span>Medir luz, calor o humedad</span></label></li><li><label><input type="checkbox" value="limite"><span>Reaccionar en un punto exacto y ajustable</span></label></li><li><label><input type="checkbox" value="combinar"><span>Juntar varias condiciones de sí o no</span></label></li><li><label><input type="checkbox" value="esperar"><span>Esperar un tiempo fijo</span></label></li><li><label><input type="checkbox" value="cambiar"><span>Contar, o cambiar las reglas seguido</span></label></li><li><label><input type="checkbox" value="numeros"><span>Mostrar números o mover un servo</span></label></li><li><label><input type="checkbox" value="repartir"><span>Repartir el trabajo entre dos placas</span></label></li><li><label><input type="checkbox" value="lejos"><span>Verlo o recibir avisos lejos</span></label></li></ul><button type="button" id="es-borrar">Borrar marcas</button>
+<div aria-live="polite"><p class="mensaje" id="es-nivel"></p><p class="lectura" id="es-arduino"></p><p id="es-porque"></p><p class="estado" id="es-nota"></p></div></div>
+<ol class="escalera"><li data-nivel="0" style="--n:0"><span class="numero">0</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 22l28-12 28 12-28 12z" fill="#d9b06f" stroke="var(--tinta)" stroke-width="2"/><path d="M12 22v24l28 10V34z" fill="#c49a57" stroke="var(--tinta)" stroke-width="2"/><path d="M68 22v24L40 56V34z" fill="#b08645" stroke="var(--tinta)" stroke-width="2"/></svg><strong>Sin electrónica</strong></li><li data-nivel="1" style="--n:1"><span class="numero">1</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M34 36v18M46 36v12" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M28 36V20a12 12 0 0 1 24 0v16z" fill="#ff5a4d" stroke="var(--tinta)" stroke-width="2"/><path d="M25 36h30" stroke="var(--tinta)" stroke-width="2"/></svg><strong>Interruptor y LED</strong></li><li data-nivel="2" style="--n:2"><span class="numero">2</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M30 36v20M40 36v20M50 36v20" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 36V22a16 16 0 0 1 32 0v14z" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/></svg><strong>Sensor y transistor</strong></li><li data-nivel="3" style="--n:3"><span class="numero">3</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><circle cx="40" cy="26" r="20" fill="#4a555c" stroke="var(--tinta)" stroke-width="2"/><circle cx="40" cy="26" r="9" fill="#c4ccd0"/><path d="M40 26l5-7" stroke="var(--tinta)" stroke-width="2"/><path d="M28 44v12M40 46v10M52 44v12" stroke="#8a979e" stroke-width="3" fill="none"/></svg><strong>Comparador</strong></li><li data-nivel="4" style="--n:4"><span class="numero">4</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M18 20H8M18 30H8M18 40H8M62 20h10M62 30h10M62 40h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="18" y="10" width="44" height="40" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M34 10a6 6 0 0 0 12 0" fill="#8a979e"/><circle cx="25" cy="18" r="2.5" fill="#fff"/></svg><strong>Compuertas</strong></li><li data-nivel="5" style="--n:5"><span class="numero">5</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M34 46v12M46 46v10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="26" y="8" width="28" height="38" rx="5" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><rect x="44" y="10" width="7" height="34" fill="#c4ccd0"/></svg><strong>Temporizador 555</strong></li><li data-nivel="6" style="--n:6"><span class="numero">6</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="4" fill="#1d7a99" stroke="var(--tinta)" stroke-width="2"/><rect x="2" y="14" width="18" height="14" fill="#c4ccd0" stroke="var(--tinta)"/><rect x="30" y="32" width="34" height="9" fill="#1a1a1a"/><path d="M28 15h40M14 45h52" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="3 2"/></svg><strong>Arduino</strong></li><li data-nivel="7" style="--n:7"><span class="numero">7</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M10 44C20 0 45 60 70 16" fill="none" stroke="var(--mas)" stroke-width="4"/><path d="M10 16C35 0 45 70 70 44" fill="none" stroke="var(--menos)" stroke-width="4"/><path d="M10 44v10M70 16V6M10 16V6M70 44v10" stroke="#8a979e" stroke-width="3" fill="none"/></svg><strong>Placas que conversan</strong></li><li data-nivel="8" style="--n:8"><span class="numero">8</span><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="4" fill="#1a1a1a" stroke="var(--tinta)" stroke-width="2"/><rect x="26" y="15" width="30" height="24" rx="2" fill="#c4ccd0"/><path d="M30 20h4v5h4v-5h4v5h4v-5h5" fill="none" stroke="#4a555c" stroke-width="2"/><rect x="2" y="23" width="12" height="12" fill="#c4ccd0"/><path d="M18 13h50M18 47h50" stroke="#e0b64a" stroke-width="3" stroke-dasharray="3 3"/></svg><strong>ESP32 e internet de las cosas</strong></li></ol></div><h2>Los nueve escalones</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escalón</th>
+<th>Sirve cuando…</th>
+<th>Se queda corto cuando…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Sin electrónica</strong></td>
+<td>Una botella con una mecha de tela ya riega la planta</td>
+<td>Hay que medir o avisar</td>
+</tr>
+<tr>
+<td><strong>1. Interruptor y LED</strong></td>
+<td>Basta saber si algo está abierto o cerrado</td>
+<td>Hay que hacer lo contrario, o mover algo más grande que un LED</td>
+</tr>
+<tr>
+<td><strong>2. Sensor y transistor</strong></td>
+<td>Basta con &quot;más o menos oscuro&quot;</td>
+<td>Importa el punto exacto</td>
+</tr>
+<tr>
+<td><strong>3. Comparador</strong> (LM358)</td>
+<td>Hay un límite que se ajusta con una perilla</td>
+<td>Hay que juntar varias condiciones</td>
+</tr>
+<tr>
+<td><strong>4. Compuertas</strong> (74HC08 y otras)</td>
+<td>Son pocas reglas fijas de sí o no</td>
+<td>Las reglas cambian o hay que contar</td>
+</tr>
+<tr>
+<td><strong>5. Temporizador</strong> (555)</td>
+<td>Hay un solo tiempo fijo</td>
+<td>Hay horarios, pantalla o registro de datos</td>
+</tr>
+<tr>
+<td><strong>6. Arduino</strong></td>
+<td>Hay varias reglas, números, pantalla o servos</td>
+<td>Hay que avisar lejos o repartir el trabajo</td>
+</tr>
+<tr>
+<td><strong>7. Placas que conversan</strong></td>
+<td>Dos placas se reparten las tareas</td>
+<td>Hay que verlo desde el celular</td>
+</tr>
+<tr>
+<td><strong>8. ESP32 e internet de las cosas</strong></td>
+<td>Hay que ver o avisar por la red</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>No es una lista de &quot;peor a mejor&quot;. Los chips de los escalones 3, 4 y 5 no tienen programa que se trabe y empiezan a trabajar apenas reciben corriente. Y los escalones de arriba usan los de abajo: un Arduino también necesita sensores, resistencias y transistores.</p>
+<h2>Un mismo problema en varios escalones: la regadera</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Lo que se pide</th>
+<th>Solución más simple</th>
+<th>Escalón</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Que la planta no se seque el fin de semana&quot;</td>
+<td>Botella con mecha</td>
+<td>0</td>
+</tr>
+<tr>
+<td>&quot;Que riegue cuando la tierra esté seca&quot;</td>
+<td>Sensor de humedad y comparador</td>
+<td>3</td>
+</tr>
+<tr>
+<td>&quot;…pero solo si hay agua en el tanque&quot;</td>
+<td>Una compuerta AND</td>
+<td>4</td>
+</tr>
+<tr>
+<td>&quot;…y nunca más de 10 segundos&quot;</td>
+<td>Un 555</td>
+<td>5</td>
+</tr>
+<tr>
+<td>&quot;…a las 6 de la mañana, y que guarde los datos&quot;</td>
+<td>Arduino, con reloj y memoria</td>
+<td>6</td>
+</tr>
+<tr>
+<td>&quot;…y que me avise al celular&quot;</td>
+<td>ESP32</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fíjense:</strong> la regadera es la misma. Lo que cambia es lo que le pedimos.</p>
+<h2>Dos familias</h2>
+<ul>
+<li><strong>Sistema cableado:</strong> lo que hace depende de cómo están conectadas las piezas. Para cambiar una regla, se cambian los cables.</li>
+<li><strong>Sistema programable:</strong> lo que hace depende de un programa. Para cambiar una regla, se cambia el código.</li>
+</ul>
+<p>Los escalones 1 a 5 son cableados. Del 6 en adelante, programables.</p>
+<h2>Piensen</h2>
+<p><strong>1.</strong> Una luz de escalera se enciende con un botón y se apaga sola al minuto. ¿Qué escalón es?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>El <strong>5</strong>. Es un solo tiempo fijo: un 555 alcanza. Si además pidieran tiempos distintos de día y de noche, ya convendría un Arduino.</p>
+</details>
+<p><strong>2.</strong> La alarma de ventana del proyecto 1 espera 10 segundos, avisa, suena y se desarma con el botón. ¿Se podría hacer sin Arduino?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>Se podría, con varios chips que recuerden en qué estado está y midan cada tiempo. Pero son <strong>cinco estados, tres tiempos</strong> y una luz de colores: con Arduino son menos piezas, y cambiar 10 segundos por 20 es cambiar un número. Aquí el Arduino sí se justifica.</p>
+</details>
+<p><strong>3.</strong> Alguien propone un ESP32 con WiFi para encender la luz de un clóset al abrir la puerta. ¿Qué le dirían?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>Que baje al escalón <strong>1</strong>: un interruptor en la puerta. Funciona sin programa, sin red y casi no puede fallar.</p>
+</details>
+<h2>Lean en el libro</h2>
+<p>Hermosa Donate, A. (2013). <em>Electrónica aplicada</em>. Alfaomega / Marcombo.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>454 y 455</td>
+<td>Sistemas cableados y sistemas programables</td>
+<td>¿Qué hay que modificar en cada uno para que haga algo distinto?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>¿Cómo sé que lo aprendí?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-escalera:dad09410"><span>Nombré un aparato de la casa y dije en qué escalón está.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-escalera:f70b4816"><span>Puedo explicar por qué usar de más también cuesta.</span></label></li>
+</ul>
+
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="../estudio/01-ohm.html">Siguiente: Semana 1. Lección 1: Voltaje, corriente y resistencia</a><span><a href="../guias/00-inventario.html">Anterior: Inventario del kit</a><a href="../index.html#semana-0">Ver la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

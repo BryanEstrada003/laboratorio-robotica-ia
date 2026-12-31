@@ -23,9 +23,25 @@ Dos sesiones fijas de 60-90 minutos por semana y una de colchón, por si algo no
 
 ## Plan de estudio
 
-Cada proyecto tiene lecciones que lo acompañan, con simuladores y prácticas. Por ahora está la [lección 1](estudio/01-ohm/leccion.md); el plan completo está en la página web, en **Estudiar**.
+Cada semana tiene tres pasos, siempre en este orden:
+
+1. **Aprende:** una lección explica la idea, con simulador y práctica.
+2. **Practica:** un taller corto la usa en un circuito pequeño, casi siempre sin Arduino.
+3. **Construye:** el proyecto de robótica de la semana.
+
+| Sem. | 1. Aprende | 2. Practica | 3. Construye |
+|---|---|---|---|
+| Antes | [Inventario](00-inventario/guia.md) | [¿Necesito un Arduino para esto?](estudio/escalera.md) | |
+| 1 | [Voltaje, corriente y resistencia](estudio/01-ohm/leccion.md) | [La ventana que avisa](estudio/t1-ventana/leccion.md) | [Alarma de ventana](01-alarma-ventana/guia.md) |
+| 2 | En preparación | [Luz de noche](estudio/t2-luz-noche/leccion.md) | [Robot que te sigue](02-robot-que-te-sigue/guia.md) |
+| 3 | En preparación | [Alarma de incendio en maqueta](estudio/t3-incendio/leccion.md) | [Piedra, papel o tijera](03-piedra-papel-tijera/guia.md) |
+| 4 a 6 | En preparación | En preparación | Varita mágica, reciclaje y robot asistente |
+
+Si un paso está en preparación, sigan con el que viene. Lo que falta comprar está en la [lista de compras](estudio/compras.md).
 
 Para agregar una lección: creen `estudio/NN-tema/leccion.md` y pongan la carpeta en `LECCIONES`, en `web/construir.py`. Dentro del texto se pueden usar bloques `piezas`, `circuito` (definidos en `web/circuitos.py`), `simulador`, `respuesta` y `profundizar`.
+
+Para agregar un taller: creen `estudio/tN-tema/leccion.md` y pongan la carpeta en `TALLERES`. Si el circuito no lleva Arduino, en `web/circuitos.py` usen `"fuente": "5v"`. Una sola idea nueva y máximo 6 pasos.
 
 Pruebas de los dibujos y las cuentas:
 
