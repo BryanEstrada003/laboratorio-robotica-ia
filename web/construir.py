@@ -14,6 +14,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 from circuitos import CIRCUITOS, lista_de_piezas, paso_a_paso
+from componentes import COMPONENTES, FAMILIAS, LIBROS, citar, enlace, ficha, mini, tiene_ficha
 from dibujos import icono
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -40,26 +41,26 @@ DEMOS = {
 }
 # número, carpeta (None = todavía no escrita), título, proyecto, práctica, qué leer en Hermosa (página impresa)
 LECCIONES = [
-    (1, "01-ohm", "Voltaje, corriente y resistencia", "01-alarma-ventana", "Ohm y Kirchhoff", "p. 25-46 y 81-103"),
-    (2, None, "Entradas digitales y pull-up", "01-alarma-ventana", "Botón con y sin resistencia", "23.2, p. 448"),
-    (3, None, "Potencia, PWM y servos", "02-robot-que-te-sigue", "Potenciómetro y brillo", "Unidad 4, p. 54-62"),
-    (4, None, "Sensores: del mundo a un número", "03-piedra-papel-tijera", "Divisor con LDR y NTC", "11.5-11.6, p. 203-204"),
-    (5, None, "Binario y compuertas", "04-varita-magica", "Marcha y paro con memoria", "p. 455 y 471-480"),
-    (6, None, "Diodos y LED", "05-reciclaje", "Diodo al derecho y al revés", "11.3-11.4, p. 199-202"),
-    (7, None, "Transistor y relé", "05-reciclaje", "El Arduino mueve una carga", "Unidad 14, p. 232-251"),
-    (8, None, "Capacitores y fuentes", "06-robot-asistente", "Carga RC y fuente simulada", "p. 104-112 y 208-217"),
-    (9, None, "555, amplificador operacional y filtros", None, "Parpadeo y filtro", "p. 317-325 y 330-345"),
+    (1, "01-ohm", "Voltaje, corriente y resistencia", "01-alarma-ventana", "Ohm y Kirchhoff", [("hermosa", "25-46 y 81-103"), ("torrente", "1-17 y 57-60")]),
+    (2, None, "Entradas digitales y pull-up", "01-alarma-ventana", "Botón con y sin resistencia", [("hermosa", "448"), ("torrente", "16-17 y 303-310")]),
+    (3, None, "Potencia, PWM y servos", "02-robot-que-te-sigue", "Potenciómetro y brillo", [("hermosa", "54-62"), ("torrente", "277-279 y 322-328")]),
+    (4, None, "Sensores: del mundo a un número", "03-piedra-papel-tijera", "Divisor con LDR y NTC", [("hermosa", "203-204"), ("torrente", "392-396 y 423-428")]),
+    (5, None, "Binario y compuertas", "04-varita-magica", "Marcha y paro con memoria", [("hermosa", "455 y 471-480"), ("platt", "186-195")]),
+    (6, None, "Diodos y LED", "05-reciclaje", "Diodo al derecho y al revés", [("hermosa", "199-202"), ("torrente", "34-36")]),
+    (7, None, "Transistor y relé", "05-reciclaje", "El Arduino mueve una carga", [("hermosa", "232-251"), ("torrente", "40-42"), ("platt", "61-65")]),
+    (8, None, "Capacitores y fuentes", "06-robot-asistente", "Carga RC y fuente simulada", [("hermosa", "104-112 y 208-217"), ("torrente", "36-39")]),
+    (9, None, "555, amplificador operacional y filtros", None, "Parpadeo y filtro", [("hermosa", "317-325 y 330-345"), ("platt", "141-150")]),
 ]
 # Talleres sin Arduino (o donde se decide si hace falta): número, carpeta, título, proyecto, idea nueva, páginas
 TALLERES = [
-    (1, "t1-ventana", "La ventana que avisa, sin programar", "01-alarma-ventana", "Circuito abierto y cerrado", "p. 454-455"),
-    (2, "t2-luz-noche", "Luz de noche", "02-robot-que-te-sigue", "El transistor como botón eléctrico", "p. 204-205 y 249-250"),
-    (3, "t3-incendio", "Alarma de incendio en una maqueta", "03-piedra-papel-tijera", "Comparar con un límite", "p. 203-204, 340 y 354"),
-    (4, None, "Sin falsas alarmas: compuertas", "04-varita-magica", "Y, O, NO y tabla de verdad", "p. 470-476"),
-    (5, None, "Regadera autónoma", "05-reciclaje", "Mover una carga y esperar", "p. 251-252 y 323-325"),
-    (6, None, "Incubadora de maqueta: ¿compuertas o Arduino?", "06-robot-asistente", "Elegir y justificar", "p. 454-455 y 470-482"),
-    (7, None, "Dos Arduinos que conversan", None, "Un mensaje y un acuerdo", "p. 465-468"),
-    (8, None, "La maqueta en el celular", None, "Red local con ESP32", "no lo cubre"),
+    (1, "t1-ventana", "La ventana que avisa, sin programar", "01-alarma-ventana", "Circuito abierto y cerrado", [("hermosa", "454-455"), ("torrente", "42-44")]),
+    (2, "t2-luz-noche", "Luz de noche", "02-robot-que-te-sigue", "El transistor como botón eléctrico", [("hermosa", "204-205 y 249-250"), ("torrente", "33 y 40-42")]),
+    (3, "t3-incendio", "Alarma de incendio en una maqueta", "03-piedra-papel-tijera", "Comparar con un límite", [("hermosa", "203-204, 340 y 354"), ("torrente", "423-428")]),
+    (4, None, "Sin falsas alarmas: compuertas", "04-varita-magica", "Y, O, NO y tabla de verdad", [("hermosa", "470-476"), ("platt", "186-195")]),
+    (5, None, "Regadera autónoma", "05-reciclaje", "Mover una carga y esperar", [("hermosa", "323-325"), ("platt", "141-150")]),
+    (6, None, "Incubadora de maqueta: ¿compuertas o Arduino?", "06-robot-asistente", "Elegir y justificar", [("hermosa", "454-455 y 470-482")]),
+    (7, None, "Dos Arduinos que conversan", None, "Un mensaje y un acuerdo", [("hermosa", "465-468")]),
+    (8, None, "La maqueta en el celular", None, "Red local con ESP32", []),
 ]
 # Dibujos de cada lección y taller en la ruta.
 DIBUJOS = {
@@ -90,7 +91,7 @@ INVENTARIO = {
     "Teclado": "teclado", "Caja azul": "rele",
 }
 COMPRAS = {
-    "Multímetro": "multimetro", "Transistor": "transistor", "LM358": "chip", "Compuertas": "chip", "Temporizador": "chip",
+    "Multímetro": "multimetro", "Transistor": "transistor", "LM358": "lm358", "Compuertas": "chip", "Temporizador": "chip",
     "Capacitores": "capacitor", "Sensor de humedad": "humedad", "Bomba": "bomba", "ESP32 DevKit": "esp32", "Base USB": "esp32cam",
 }
 MODELOS = ("blaze_face_short_range.tflite", "hand_landmarker.task")
@@ -204,28 +205,34 @@ SIMULADORES = {"ohm": simulador_ohm, "alarma": simulador_alarma, "escalera": sim
 
 
 def bloques(cuerpo):
-    """Cambia los bloques ```piezas, ```circuito, ```simulador, ```respuesta y ````profundizar."""
+    """Cambia los bloques ```piezas, ```circuito, ```simulador, ```respuesta, ````profundizar, ```ficha y ```pieza."""
     def cambiar(m):
         tipo, texto = m[1], html.unescape(m[2]).strip()
         if tipo == "respuesta":
             return f'<details class="respuesta"><summary>Ver respuesta</summary>{md.render(texto)}</details>\n'
         if tipo == "profundizar":
             return f'<details class="profundizar"><summary>Para profundizar</summary>{md.render(texto)}</details>\n'
-        validos = SIMULADORES if tipo == "simulador" else CIRCUITOS
+        validos = SIMULADORES if tipo == "simulador" else COMPONENTES if tipo in ("ficha", "pieza") else CIRCUITOS
         if texto not in validos:
             sys.exit(f"Bloque {tipo}: no existe '{texto}'. Opciones: {', '.join(validos)}")
+        if tipo == "ficha":
+            return ficha(texto)
+        if tipo == "pieza":
+            return (f'<div class="simulador" data-pieza="{texto}"><p>Este control necesita JavaScript. '
+                    "Las características de arriba dicen lo mismo con palabras.</p></div>")
         if tipo == "piezas":
             return lista_de_piezas(texto)
         if tipo == "circuito":
             return paso_a_paso(texto, md.renderInline)
         return SIMULADORES[texto]()
 
-    patron = r'<pre><code class="language-(piezas|circuito|simulador|respuesta|profundizar)">(.*?)</code></pre>\n?'
+    patron = r'<pre><code class="language-(piezas|circuito|simulador|respuesta|profundizar|ficha|pieza)">(.*?)</code></pre>\n?'
     return re.sub(patron, cambiar, cuerpo, flags=re.S)
 
 
 def guiones_de(cuerpo):
-    nombres = [n for n, marca in (("pasos", "data-armado"), ("simuladores", 'class="simulador"')) if marca in cuerpo]
+    nombres = [n for n, marca in (("pasos", "data-armado"), ("simuladores", 'id="sim-'), ("piezas", "data-pieza"),
+                                 ("componentes", "../componentes/")) if marca in cuerpo]
     return "\n".join(f'<script type="module" src="{{{{raiz}}}}estatico/{n}.js"></script>' for n in nombres)
 
 
@@ -239,6 +246,8 @@ def destino_de(enlace, origen):
         nuevo = f"../guias/{ruta.parent.name}.html"
     elif ruta.name == "leccion.md":
         nuevo = f"../estudio/{ruta.parent.name}.html"
+    elif ruta.parent.name == "componentes":
+        nuevo = f"../componentes/{ruta.stem}.html"
     elif ruta.parent.name == "estudio":
         nuevo = f"../estudio/{ruta.stem}.html"
     elif ruta.name == "banco-de-ideas.md":
@@ -371,11 +380,12 @@ def construir_guias():
 
 
 def dibujar_filas(cuerpo, dibujos):
-    """Pone el dibujo de la pieza en la primera celda de cada fila de las tablas."""
+    """Pone el dibujo de la pieza, con el enlace a su ficha, en la primera celda de cada fila de las tablas."""
     def fila(m):
-        for comienzo, dibujo in dibujos.items():
+        for comienzo, clave in dibujos.items():
             if html.unescape(m[1]).startswith(comienzo):
-                return f'<tr>\n<td><span class="pieza-fila">{icono(dibujo)}<span>{m[1]}</span></span></td>'
+                dibujo = mini(clave) if tiene_ficha(clave) else icono(clave)
+                return f'<tr>\n<td><span class="pieza-fila">{enlace(clave, f"{dibujo}<span>{m[1]}</span>")}</span></td>'
         sys.exit(f"Falta el dibujo de '{m[1]}' en INVENTARIO o COMPRAS")
     return re.sub(r"<tr>\n<td>(.*?)</td>", fila, cuerpo)
 
@@ -408,12 +418,13 @@ def construir_estudio():
         return "".join(
             f'<tr><td>{semanas.get(proyecto, "Extra")}</td><td>'
             + (f'<a href="{carpeta}.html">{n}. {titulo}</a>' if carpeta else f'{n}. {titulo} <span class="pronto">(en preparación)</span>')
-            + f"</td><td>{idea}</td><td>{paginas}</td></tr>" for n, carpeta, titulo, proyecto, idea, paginas in lista)
+            + f"</td><td>{idea}</td><td>{citar(paginas)}</td></tr>" for n, carpeta, titulo, proyecto, idea, paginas in lista)
 
     def tabla(columna, lista):
-        return (f'<div class="tabla"><table><thead><tr><th>Cuándo</th><th>Tema</th><th>{columna}</th><th>Páginas del libro</th></tr></thead>'
+        return (f'<div class="tabla"><table><thead><tr><th>Cuándo</th><th>Tema</th><th>{columna}</th><th>Páginas de los libros</th></tr></thead>'
                 f"<tbody>{filas(lista)}</tbody></table></div>")
 
+    libros = "".join(f"<li>{cita} {aviso}</li>" for _, cita, aviso in LIBROS.values())
     escribir("estudio/index.html", f"Índice de temas | {NOMBRE}", "Todas las lecciones y talleres, para buscar un tema",
              f"""<article class="guia indice"><h1>Índice de temas</h1>
 <p>Esta página sirve para <strong>buscar</strong> un tema. Si quieren saber qué hacer ahora, sigan la ruta: ahí está todo en orden.</p>
@@ -422,10 +433,46 @@ def construir_estudio():
 {tabla("Práctica", LECCIONES)}
 <h2>Talleres: practicar y descubrir</h2>
 {tabla("Idea nueva", TALLERES)}
-<p>El libro es <em>Electrónica aplicada</em>, de A. Hermosa Donate (Alfaomega / Marcombo, 2013).</p>
+<h2>Los libros</h2>
+<ul>{libros}</ul>
 <h2>También</h2>
-<ul><li><a href="escalera.html">¿Necesito un Arduino para esto?</a></li><li><a href="compras.html">Qué comprar y para qué</a></li></ul></article>""")
+<ul><li><a href="../componentes/index.html">Componentes, pieza por pieza</a></li><li><a href="escalera.html">¿Necesito un Arduino para esto?</a></li><li><a href="compras.html">Qué comprar y para qué</a></li></ul></article>""")
     return casillas
+
+
+def construir_componentes():
+    """La galería y una ficha por pieza. Va después de las guías: de ahí salen las páginas donde se usa cada una."""
+    paginas = [(p["titulo"], p["url"], (DOCS / p["url"]).read_text(encoding="utf-8")) for _, p in LISTOS if p["clave"] != "00-inventario"]
+    for clave, c in COMPONENTES.items():
+        _, cuerpo, _ = convertir(RAIZ / "estudio/componentes" / f"{clave}.md", f"componente-{clave}")
+        resumen, fin, resto = cuerpo.partition("</dl></div>")
+        usos = "".join(f'<li><a href="../{url}">{titulo}</a></li>' for titulo, url, texto in paginas if f"../componentes/{clave}.html" in texto)
+        usos = f"<ul>{usos}</ul>" if usos else "<p>Todavía en ningún paso de la ruta. Sirve para inventar proyectos propios.</p>"
+        compra = '<p><a href="../estudio/compras.html">Ver la lista de compras</a></p>' if c["kit"].startswith("No, ") else ""
+        lecturas = f"<h2>Lean en los libros</h2>\n<p>{citar(c['libros'])}</p>" if c["libros"] else ""
+        escribir(f"componentes/{clave}.html", f"{c['nombre']} | {NOMBRE}", f"{c['nombre']}: {c['frase'].lower()}",
+                 f"""<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / {FAMILIAS[c["familia"]].split(":")[0]}</p>
+<div data-resumen>{resumen}{fin}</div>{compra}
+{resto}
+<h2>Se usa en</h2>
+{usos}
+{lecturas}
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>""", guiones_de(cuerpo))
+
+    familias = ""
+    for familia, nombre in FAMILIAS.items():
+        tarjetas = "".join(
+            f'<li><a href="{clave}.html">{mini(clave)}<strong>{c["nombre"]}</strong></a><span>{c["frase"]}</span>'
+            + ("" if c["kit"].startswith("Sí") else f'<small class="falta">{"por comprar" if c["kit"].startswith("No, ") else "no está en el kit"}</small>') + "</li>"
+            for clave, c in COMPONENTES.items() if c["familia"] == familia)
+        familias += f'<h2>{nombre}</h2>\n<ul class="galeria">{tarjetas}</ul>\n'
+    escribir("componentes/index.html", f"Componentes | {NOMBRE}", "Cada pieza del kit: qué hace, cómo se conecta y cómo saber si funciona",
+             f"""<div class="indice"><h1>Componentes</h1>
+<p class="entrada">Para consultar cuando no conozcan una pieza. No hay que leerlos todos: en las lecciones, talleres y proyectos, toquen el nombre o el dibujo de una pieza y aparece su ficha.</p>
+<div class="acciones"><a class="boton principal" href="../index.html#ruta">Ir a la ruta</a><a class="boton" href="../estudio/compras.html">Qué comprar</a></div>
+{familias}</div>""")
 
 
 def construir_portada(casillas, lecciones_casillas):
@@ -541,7 +588,7 @@ def main():
 
     ruta_modelo("cara"), ruta_modelo("mano")  # los descarga si faltan
     # docs/ se genera completo: solo se borra lo que este programa escribe.
-    for carpeta in ("guias", "demos", "estudio", "estatico", "modelos"):
+    for carpeta in ("guias", "demos", "estudio", "componentes", "estatico", "modelos"):
         shutil.rmtree(DOCS / carpeta, ignore_errors=True)
     shutil.copytree(WEB / "estatico", DOCS / "estatico")
     (DOCS / "modelos").mkdir()
@@ -549,6 +596,7 @@ def main():
         shutil.copy2(RAIZ / "modelos" / nombre, DOCS / "modelos" / nombre)
     (DOCS / ".nojekyll").touch()
     construir_portada(construir_guias(), construir_estudio())
+    construir_componentes()
     construir_demos()
     print("Página lista en", DOCS)
 

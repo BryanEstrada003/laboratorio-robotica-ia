@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teclado 4x4 | Laboratorio de robótica + IA</title>
+<meta name="description" content="Teclado 4x4: 16 botones con solo 8 cables">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Teclado 4x4 | Laboratorio de robótica + IA">
+<meta property="og:description" content="Teclado 4x4: 16 botones con solo 8 cables">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/teclado.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Sensores</p>
+<div data-resumen><h1>Teclado 4x4</h1>
+<p>Las teclas forman una cuadrícula. Al apretar una se une su fila con su columna, y el cruce dice cuál fue.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Teclado 4x4, con sus partes numeradas</title><rect x="16" y="4" width="48" height="52" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><rect x="21" y="9" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="21" y="20" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="21" y="31" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="21" y="42" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="31" y="9" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="31" y="20" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="31" y="31" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="31" y="42" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="41" y="9" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="41" y="20" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="41" y="31" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="41" y="42" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="51" y="9" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="51" y="20" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="51" y="31" width="8" height="8" rx="1" fill="#dde3e6"/><rect x="51" y="42" width="8" height="8" rx="1" fill="#dde3e6"/></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row">1 a 4</th><td>Suelen ser las filas</td></tr><tr><th scope="row">5 a 8</th><td>Suelen ser las columnas. Comprueben con el multímetro</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Cómo sabe la tecla</dt><dd>Por el cruce de una fila y una columna</dd></div><div><dt>Cables</dt><dd>4 filas y 4 columnas</dd></div><div><dt>Polaridad</dt><dd>No tiene, pero importa el orden</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 1</dd></div></dl></div></div>
+<h2>Cómo se conecta</h2>
+<p>Ocho pines digitales seguidos. En el programa hace falta la librería <em>Keypad</em>.</p>
+<p><strong>El error más común:</strong> suponer cuáles son las filas. Con el multímetro en continuidad, aprieten una tecla y busquen qué dos cables pitan.</p>
+
+<h2>Se usa en</h2>
+<p>Todavía en ningún paso de la ruta. Sirve para inventar proyectos propios.</p>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 318-320</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

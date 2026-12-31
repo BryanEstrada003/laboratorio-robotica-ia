@@ -30,7 +30,7 @@
 <nav aria-label="Principal">
 <a href="../index.html#ruta">Ruta</a>
 <a href="../estudio/index.html">Índice</a>
-<a href="../estudio/compras.html">Compras</a>
+<a href="../componentes/index.html">Componentes</a>
 <a href="../index.html#demos">Demos</a>
 <a href="../guias/banco-de-ideas.html">Más ideas</a>
 <a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
@@ -44,6 +44,11 @@
 <p><strong>Meta:</strong> escribirle al robot &quot;ponte azul y saluda&quot; y que lo haga.<br />
 <strong>Nuevo:</strong> qué es un LLM, por qué se equivoca y cómo ponerle límites.</p>
 <p>Usa el robot del proyecto 2, sin cambios.</p>
+<h2>¿Necesito IA para esto?</h2>
+<p>Hagan su apuesta antes de mirar.</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p><strong>Para órdenes fijas, no.</strong> &quot;Ponte azul&quot; se resuelve buscando palabras: es más rápido y nunca inventa.</p>
+<p><strong>Para hablar como uno quiera, sí.</strong> Hay mil maneras de pedir lo mismo y no se pueden escribir todas. Este proyecto prueba los dos caminos, para que vean dónde se corta cada uno.</p>
+</details>
 <h2>Parte A: primero sin IA</h2>
 <pre><code class="language-bash">uv run python 06-robot-asistente/asistente.py --reglas --simulado
 uv run python 06-robot-asistente/asistente.py --reglas
@@ -150,6 +155,30 @@ uv run python 06-robot-asistente/asistente.py
 <tr>
 <td>&quot;LittleFS Mount Failed&quot;</td>
 <td>Partición equivocada o faltó subir la carpeta <code>data</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lean en el libro</h2>
+<p>Nuestros libros no explican los modelos de lenguaje (LLM). Sí ayudan con dos decisiones de este proyecto.</p>
+<p><strong>Para Mentor, en inglés:</strong> Warden, P. y Situnayake, D. (2020). <em>TinyML</em>. O'Reilly. Usa otra placa: lean las ideas, no copien el código.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>394 y 395</td>
+<td>¿Microcontrolador o un aparato más grande?</td>
+<td>¿Por qué recomienda probar primero la idea en una computadora? Comparen las partes B y C.</td>
+</tr>
+<tr>
+<td>453 y 454</td>
+<td>Privacidad y diseño (<em>Privacy</em>)</td>
+<td>Si agregan voz, ¿qué datos recogerían y cuáles necesitan de verdad?</td>
 </tr>
 </tbody>
 </table></div>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED | Laboratorio de robótica + IA</title>
+<meta name="description" content="LED: una lucecita con sentido único">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="LED | Laboratorio de robótica + IA">
+<meta property="og:description" content="LED: una lucecita con sentido único">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/led.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Los que actúan</p>
+<div data-resumen><h1>LED</h1>
+<p>Es una puerta de un solo sentido que brilla cuando la corriente pasa por ella.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>LED, con sus partes numeradas</title><path d="M34 36v18M46 36v12" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M28 36V20a12 12 0 0 1 24 0v16z" fill="#ff5a4d" stroke="var(--tinta)" stroke-width="2"/><path d="M25 36h30" stroke="var(--tinta)" stroke-width="2"/><path d="M34 54L24 66" stroke="var(--mas)" stroke-width="1.2"/><circle cx="34" cy="54" r="1.6" fill="var(--mas)"/><circle cx="24" cy="66" r="6.5" class="f-marca"/><text x="24" y="69" class="f-num" text-anchor="middle">1</text><path d="M46 48L58 62" stroke="var(--mas)" stroke-width="1.2"/><circle cx="46" cy="48" r="1.6" fill="var(--mas)"/><circle cx="58" cy="62" r="6.5" class="f-marca"/><text x="58" y="65" class="f-num" text-anchor="middle">2</text></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: LED</title><path d="M5 34h40M75 34h40M45 20v28l30-14zM75 20v28" class="e-cable"/><path d="M58 16l10-11M70 18l10-11" class="e-cable"/><path d="M-7-3L0 0l-7 3z" transform="translate(69 4) rotate(-48)" fill="var(--tinta)"/><path d="M-7-3L0 0l-7 3z" transform="translate(81 6) rotate(-48)" fill="var(--tinta)"/></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Pata larga (+)</th><td>Ánodo: hacia el lado de los 5 V</td></tr><tr><th scope="row"><span class="f-n">2</span> Pata corta (−)</th><td>Cátodo: hacia GND</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Polaridad</dt><dd>Sí: al revés no enciende</dd></div><div><dt>Se queda con</dt><dd>Unos 2 V el rojo; el azul y el blanco, unos 3 V</dd></div><div><dt>Corriente</dt><dd>Con 5 a 15 mA se ve bien</dd></div><div><dt>Siempre con</dt><dd>Una resistencia, por ejemplo de 330 Ω</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, de 5 colores</dd></div></dl></div></div>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="led"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>La pata larga hacia 5 V o el pin, la corta hacia GND, y <strong>siempre</strong> una resistencia en el camino. La cuenta: <code>R = (5 − 2) / corriente</code>. Con 330 Ω pasan unos 9 mA.</p>
+<p><strong>El error más común:</strong> conectarlo sin resistencia. Nada frena la corriente: se quema, o daña el pin del Arduino.</p>
+<h2>¿Está buena?</h2>
+<p>Prueben con 330 Ω y la fuente de 5 V. Si no enciende, denlo vuelta antes de pensar que está quemado.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../estudio/01-ohm.html">Lección 1: Voltaje, corriente y resistencia</a></li><li><a href="../estudio/t1-ventana.html">Taller 1: La ventana que avisa, sin programar</a></li><li><a href="../estudio/t2-luz-noche.html">Taller 2: Luz de noche</a></li><li><a href="../estudio/t3-incendio.html">Taller 3: Alarma de incendio en una maqueta</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 34-35<br><strong>Hermosa</strong>, p. 199-202</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potenciómetro | Laboratorio de robótica + IA</title>
+<meta name="description" content="Potenciómetro: una resistencia con perilla">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Potenciómetro | Laboratorio de robótica + IA">
+<meta property="og:description" content="Potenciómetro: una resistencia con perilla">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/potenciometro.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Básicos</p>
+<div data-resumen><h1>Potenciómetro</h1>
+<p>Es una resistencia larga con un contacto que se mueve. Al girar la perilla, el centro queda más cerca de un extremo o del otro, y su voltaje cambia.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Potenciómetro, con sus partes numeradas</title><circle cx="40" cy="26" r="20" fill="#4a555c" stroke="var(--tinta)" stroke-width="2"/><circle cx="40" cy="26" r="9" fill="#c4ccd0"/><path d="M40 26l5-7" stroke="var(--tinta)" stroke-width="2"/><path d="M28 44v12M40 46v10M52 44v12" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M28 56L18 68" stroke="var(--mas)" stroke-width="1.2"/><circle cx="28" cy="56" r="1.6" fill="var(--mas)"/><circle cx="18" cy="68" r="6.5" class="f-marca"/><text x="18" y="71" class="f-num" text-anchor="middle">1</text><path d="M40 56L40 70" stroke="var(--mas)" stroke-width="1.2"/><circle cx="40" cy="56" r="1.6" fill="var(--mas)"/><circle cx="40" cy="70" r="6.5" class="f-marca"/><text x="40" y="73" class="f-num" text-anchor="middle">2</text><path d="M52 56L62 68" stroke="var(--mas)" stroke-width="1.2"/><circle cx="52" cy="56" r="1.6" fill="var(--mas)"/><circle cx="62" cy="68" r="6.5" class="f-marca"/><text x="62" y="71" class="f-num" text-anchor="middle">3</text></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: Potenciómetro</title><path d="M5 30h25l5-10 10 20 10-20 10 20 10-20 5 10h35" class="e-cable"/><path d="M57 58V44" class="e-cable"/><path d="M-7-3L0 0l-7 3z" transform="translate(57 38) rotate(-90)" fill="var(--tinta)"/></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Extremo</th><td>A 5 V</td></tr><tr><th scope="row"><span class="f-n">2</span> Centro</th><td>La salida: el voltaje que elige la perilla</td></tr><tr><th scope="row"><span class="f-n">3</span> Extremo</th><td>A GND</td></tr></tbody></table></div><dl class="rasgos"><div><dt>El nuestro</dt><dd>10 kΩ</dd></div><div><dt>Polaridad</dt><dd>Si cambian los extremos, solo gira al revés</dd></div><div><dt>Entrega</dt><dd>En el centro, cualquier voltaje entre los dos extremos</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 1</dd></div></dl></div></div>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="potenciometro"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>Un extremo a 5 V, el otro a GND y el <strong>centro</strong> a donde quieran llevar el voltaje, por ejemplo al pin A0.</p>
+<p><strong>El error más común:</strong> conectar 5 V o GND en el centro. Al girar hasta un extremo se puede hacer un corto y quemar el potenciómetro.</p>
+<h2>¿Está buena?</h2>
+<p>Midan en Ω entre el centro y un extremo, sin nada conectado. Al girar, el número debe cambiar suave de 0 a 10 kΩ, sin saltos.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../estudio/t2-luz-noche.html">Taller 2: Luz de noche</a></li><li><a href="../estudio/t3-incendio.html">Taller 3: Alarma de incendio en una maqueta</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 31-33 y 328-336</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

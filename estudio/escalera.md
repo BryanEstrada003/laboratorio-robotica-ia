@@ -20,11 +20,11 @@ escalera
 |---|---|---|
 | **0. Sin electrónica** | Una botella con una mecha de tela ya riega la planta | Hay que medir o avisar |
 | **1. Interruptor y LED** | Basta saber si algo está abierto o cerrado | Hay que hacer lo contrario, o mover algo más grande que un LED |
-| **2. Sensor y transistor** | Basta con "más o menos oscuro" | Importa el punto exacto |
-| **3. Comparador** (LM358) | Hay un límite que se ajusta con una perilla | Hay que juntar varias condiciones |
+| **2. Sensor y [transistor](componentes/transistor.md)** | Basta con "más o menos oscuro" | Importa el punto exacto |
+| **3. Comparador** ([LM358](componentes/lm358.md)) | Hay un límite que se ajusta con una perilla | Hay que juntar varias condiciones |
 | **4. Compuertas** (74HC08 y otras) | Son pocas reglas fijas de sí o no | Las reglas cambian o hay que contar |
 | **5. Temporizador** (555) | Hay un solo tiempo fijo | Hay horarios, pantalla o registro de datos |
-| **6. Arduino** | Hay varias reglas, números, pantalla o servos | Hay que avisar lejos o repartir el trabajo |
+| **6. [Arduino](componentes/arduino.md)** | Hay varias reglas, números, pantalla o servos | Hay que avisar lejos o repartir el trabajo |
 | **7. Placas que conversan** | Dos placas se reparten las tareas | Hay que verlo desde el celular |
 | **8. ESP32 e internet de las cosas** | Hay que ver o avisar por la red | |
 

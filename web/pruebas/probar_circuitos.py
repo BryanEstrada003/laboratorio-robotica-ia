@@ -58,8 +58,8 @@ for nombre, ruta in SKETCH.items():
         assert (f"ard.{codigo[constante]}", terminal) in cables, f"{nombre}: {constante} no va a {terminal}"
 
 # La tabla de la guía 1 dice lo mismo.
-guia = (RAIZ / "01-alarma-ventana/guia.md").read_text(encoding="utf-8")
-for fila in ("Aluminio del marco | Pin 2 ", "Botón, una pata | Pin 4 ", "Buzzer (+) | Pin 6 ",
+guia = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", (RAIZ / "01-alarma-ventana/guia.md").read_text(encoding="utf-8"))  # sin los enlaces
+for fila in ("Aluminio del marco | Pin 2 ", "Botón, una pata | Pin 4 ", "Botón, pata en diagonal | GND ", "Buzzer (+) | Pin 6 ",
              "| Pin 11 |", "| Pin 10 |", "| Pin 9 |"):
     assert fila in guia, f"la guía ya no dice: {fila}"
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzzer | Laboratorio de robótica + IA</title>
+<meta name="description" content="Buzzer: vibra y hace sonido">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Buzzer | Laboratorio de robótica + IA">
+<meta property="og:description" content="Buzzer: vibra y hace sonido">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/buzzer.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Los que actúan</p>
+<div data-resumen><h1>Buzzer</h1>
+<p>Tiene una lámina que se mueve con la electricidad. Si se mueve muchas veces por segundo, el aire vibra y lo escuchamos.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Buzzer, con sus partes numeradas</title><path d="M32 42v14M48 42v14" stroke="#8a979e" stroke-width="3" fill="none"/><circle cx="40" cy="28" r="22" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><circle cx="40" cy="28" r="5" fill="#8a979e"/><text x="24" y="20" font-size="14" fill="#fff">+</text><path d="M32 56L20 66" stroke="var(--mas)" stroke-width="1.2"/><circle cx="32" cy="56" r="1.6" fill="var(--mas)"/><circle cx="20" cy="66" r="6.5" class="f-marca"/><text x="20" y="69" class="f-num" text-anchor="middle">1</text><path d="M48 56L60 66" stroke="var(--mas)" stroke-width="1.2"/><circle cx="48" cy="56" r="1.6" fill="var(--mas)"/><circle cx="60" cy="66" r="6.5" class="f-marca"/><text x="60" y="69" class="f-num" text-anchor="middle">2</text></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: Buzzer</title><path d="M42 12v36a24 18 0 0 0 0-36zM42 22H8M42 38H8" class="e-cable"/></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> +</th><td>Al pin 6. Suele ser la pata larga</td></tr><tr><th scope="row"><span class="f-n">2</span> −</th><td>A GND</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Activo</dt><dd>Suena solo con recibir 5 V, siempre igual</dd></div><div><dt>Pasivo</dt><dd>Necesita tone(): puede tocar melodías</dd></div><div><dt>Polaridad</dt><dd>Sí, casi siempre viene marcado el +</dd></div><div><dt>Cuidado</dt><dd>El pasivo con 5 V fijos no suena y puede calentarse</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 2</dd></div></dl></div></div>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="buzzer"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>La pata <strong>+</strong> al pin 6 y la otra a GND. Una resistencia de 100 Ω en el camino cuida el pin; a cambio, suena un poco más bajo. En el programa: <code>tone(6, 440)</code>.</p>
+<p><strong>El error más común:</strong> creer que está dañado porque no suena con 5 V fijos. Si es <strong>pasivo</strong>, es normal.</p>
+<h2>¿Está buena?</h2>
+<p>Con 100 Ω en serie, conéctenlo a 5 V <strong>solo un instante</strong>. Si pita, es activo. Si hace &quot;clic&quot;, es pasivo: desconéctenlo y pruébenlo con <code>tone()</code>.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../guias/01-alarma-ventana.html">Proyecto: Alarma de ventana</a></li><li><a href="../guias/02-robot-que-te-sigue.html">Proyecto: Robot que te sigue</a></li><li><a href="../estudio/t3-incendio.html">Taller 3: Alarma de incendio en una maqueta</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 365-373</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

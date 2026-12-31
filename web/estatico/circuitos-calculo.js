@@ -90,3 +90,43 @@ export function seguir(temperaturas, limite, histeresis) {
   });
   return { estados, cambios };
 }
+
+// --- Cuentas de las fichas de componentes ---
+
+/** Bandas de una resistencia: dos cifras y cuántos ceros. */
+export function bandas(ohmios) {
+  let ceros = 0, v = Math.round(ohmios);
+  while (v >= 100) { v = Math.floor(v / 10); ceros++; }
+  return [Math.floor(v / 10), v % 10, ceros];
+}
+
+/** Lo que lee analogRead() con 5 V de referencia. */
+export const lectura = (voltios) => Math.max(0, Math.min(1023, Math.round((voltios / 5) * 1023)));
+
+/** Voltaje entre dos resistencias puestas de 5 V a GND. */
+export const divisor = (arriba, abajo, fuente = 5) => (fuente * abajo) / (arriba + abajo);
+
+/** Corriente de un LED rojo (2 V) a 5 V. Sin resistencia, nada la limita. */
+export const corrienteLed = (ohmios) => (ohmios > 0 ? 3 / ohmios : Infinity);
+
+/** LDR GL5528, según su hoja de datos: unos 14 kΩ a 10 lux, gamma 0.7 y 1 MΩ a oscuras. */
+export const ldr = (lux) => Math.min(1e6, 14000 * (lux / 10) ** -0.7);
+
+/** NTC de 10 kΩ a 25 °C y B = 3950, la más común. */
+export const ntc = (grados) => 10000 * Math.exp(3950 * (1 / (grados + 273.15) - 1 / 298.15));
+
+/** Transistor con ganancia 100 que enciende un LED con 330 Ω. Corrientes en mA. */
+export function transistor(base, ganancia = 100, maximo = 8.5) {
+  const colector = Math.min(base * ganancia, maximo);
+  return { colector, modo: base <= 0 ? "corte" : colector < maximo ? "activo" : "saturado" };
+}
+
+/** Duración del pulso de un servo, en milisegundos. */
+export const pulso = (angulo) => 1 + Math.max(0, Math.min(180, angulo)) / 180;
+
+/** Lo que lee un pin con un botón hacia GND. Sin pull-up y suelto, nadie decide. */
+export const pinBoton = (pullup, apretado) => (apretado ? "LOW" : pullup ? "HIGH" : "?");
+
+export const buzzer = (tipo, senal) => ({
+  "activo fija": "suena", "activo tone": "raro", "pasivo fija": "clic", "pasivo tone": "nota",
+})[`${tipo} ${senal}`];

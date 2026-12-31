@@ -22,7 +22,7 @@
 <link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estatico/estilos.css">
 <script type="module" src="../estatico/sitio.js"></script>
-
+<script type="module" src="../estatico/componentes.js"></script>
 </head>
 <body>
 <header><div class="ancho">
@@ -30,7 +30,7 @@
 <nav aria-label="Principal">
 <a href="../index.html#ruta">Ruta</a>
 <a href="../estudio/index.html">Índice</a>
-<a href="../estudio/compras.html">Compras</a>
+<a href="../componentes/index.html">Componentes</a>
 <a href="../index.html#demos">Demos</a>
 <a href="../guias/banco-de-ideas.html">Más ideas</a>
 <a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
@@ -42,12 +42,18 @@
 <h1>5. Clasificador de reciclaje</h1>
 <p><strong>Meta:</strong> la cámara reconoce tapa, papel o vacío y una compuerta manda cada objeto a su caja.<br />
 <strong>Nuevo:</strong> redes neuronales para imágenes y pasar la IA de la PC a una placa.</p>
+<h2>¿Necesito IA para esto?</h2>
+<p>Hagan su apuesta antes de mirar.</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p><strong>Con una cámara, sí.</strong> ¿Cómo escribirían la regla de &quot;papel arrugado&quot;? Cada vez se ve distinto, pero ustedes lo reconocen en un parpadeo.</p>
+<p>Pero cambien la pregunta: si solo quisieran separar <strong>metal</strong> de papel, alcanzaría con ver si deja pasar la corriente, como el aluminio de la alarma. Antes de usar IA, busquen si hay algo más simple que medir.</p>
+</details>
 <h2>Preparación</h2>
 <p>El robot del proyecto 2, con una rampa de cartón y el servo moviendo una compuerta: <strong>tapa a 40°, reposo a 90° y papel a 140°</strong>. La cámara mira desde arriba, fija, siempre al mismo lugar.</p>
 <h2>Paso 1: tomar fotos</h2>
 <pre><code class="language-bash">uv run python 05-reciclaje/capturar.py
 </code></pre>
 <p><strong>1</strong> papel, <strong>2</strong> tapa, <strong>3</strong> vacío. Unas 25 fotos de cada uno por sesión y <strong>al menos 3 sesiones</strong> (cerrar y volver a ejecutar) cambiando luz, fondo y objetos. Solo objetos: nada de caras ni manos.</p>
+<p><strong>Miren sus datos antes de entrenar.</strong> Abran la carpeta <code>05-reciclaje/datos</code> y pasen las fotos una por una. Borren las movidas, las vacías que dicen &quot;tapa&quot; y las que tienen una mano. ¿Todas las tapas son rojas? Entonces la IA puede aprender &quot;rojo&quot; en vez de &quot;tapa&quot;.</p>
 <h2>Paso 2: entrenar</h2>
 <pre><code class="language-bash">uv run python 05-reciclaje/entrenar.py
 </code></pre>
@@ -60,7 +66,7 @@ uv run python 05-reciclaje/clasificar.py
 <p>Si está poco segura, <strong>no hace nada</strong>. Una buena IA también sabe decir &quot;no sé&quot;.</p>
 <p><strong>Intenten engañarla:</strong> una tapa blanca, papel arrugado, un juguete. Anoten qué la confunde.</p>
 <h2>Paso 4 (avanzado): la IA dentro de la ESP32-CAM</h2>
-<p>Lo dirige quien tenga el rol de Mentor.</p>
+<p>Lo dirige quien tenga el rol de Mentor. Antes, miren la ficha de la <a href="../componentes/esp32cam.html">ESP32-CAM</a>.</p>
 <p><strong>Preparar el Arduino IDE</strong> (libera varios GB antes):</p>
 <ol>
 <li><em>Preferencias &gt; URL adicionales:</em> <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></li>
@@ -165,6 +171,46 @@ uv run python 05-reciclaje/clasificar.py
 <tr>
 <td>No entra en modo de carga</td>
 <td>GPIO0 a GND y presionar RESET (si no usan la base USB)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lean en el libro</h2>
+<p>Torrente, Ó. (2013). <em>Arduino. Curso práctico de formación</em>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>277 a 279</td>
+<td>Los servomotores</td>
+<td>La compuerta empuja objetos: ¿por qué eso cambia cuánta corriente pide el servo?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Para Mentor, en inglés:</strong> Warden, P. y Situnayake, D. (2020). <em>TinyML</em>. O'Reilly. Usa otra placa: lean las ideas, no copien el código.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>397 y 398</td>
+<td>Miren los datos (<em>Look at the Data</em>)</td>
+<td>Según el autor, ¿en qué se va más tiempo: en los datos o en el diseño de la red?</td>
+</tr>
+<tr>
+<td>404 y 405</td>
+<td>Cuantizar (<em>Quantization</em>)</td>
+<td>Al guardar los pesos en 8 bits, ¿cuánto se achica el modelo?</td>
 </tr>
 </tbody>
 </table></div>

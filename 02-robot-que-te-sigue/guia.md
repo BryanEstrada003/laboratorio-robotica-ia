@@ -3,22 +3,36 @@
 **Meta:** la cabeza del robot gira hacia tu cara.
 **Nuevo:** la PC y el Arduino conversan; una imagen se convierte en un ángulo.
 
+## ¿Necesito IA para esto?
+
+Hagan su apuesta antes de mirar.
+
+```respuesta
+**Para encontrar la cara, sí. Para girar, no.**
+
+Intenten escribir la regla: "hay una cara si…". ¿Si hay dos ojos? ¿Y con lentes, de perfil o con poca luz? Ustedes reconocen una cara en un parpadeo, pero no pueden explicar la regla. Ahí la IA ayuda.
+
+En cambio, girar la cabeza es una cuenta: más a la derecha, más ángulo. Para eso alcanza una fórmula.
+
+**La regla:** si pueden escribirla, prográmenla. Si la reconocen de inmediato pero no saben explicarla, prueben con IA. (Idea de *TinyML*, de Warden y Situnayake, 2020, p. 395; en inglés, para Mentor.)
+```
+
 ## El cuerpo (sirve para los proyectos 2, 3, 5 y 6)
 
 Reutilicen la cabeza de robot del curso (semana 4 de *Robótica con movimiento*).
 
 | Pieza | Va a |
 |---|---|
-| Servo, cable amarillo o naranja | Pin 7 |
+| [Servo](../estudio/componentes/servo.md), cable amarillo o naranja | Pin 7 |
 | Servo, cable rojo | 5 V |
 | Servo, cable café | GND del Arduino |
-| Buzzer (+) / (−) | Pin 6 / GND |
-| RGB rojo, verde, azul (cada uno con 330 Ω) | Pines 11, 10, 9 |
+| [Buzzer](../estudio/componentes/buzzer.md) (+) / (−) | Pin 6 / GND |
+| [RGB](../estudio/componentes/rgb.md) rojo, verde, azul (cada uno con 330 Ω) | Pines 11, 10, 9 |
 | RGB, pata larga | GND |
 
 ## Pasos
 
-1. Suban `comun/robot_base/robot_base.ino`.
+1. Suban `comun/robot_base/robot_base.ino` al [Arduino](../estudio/componentes/arduino.md).
 2. **Sean ustedes el cerebro.** En el Monitor Serie (115200, *Nueva línea*) escriban:
    ```
    COLOR AZUL
@@ -69,7 +83,7 @@ La cámara queda **fija** junto al robot, no montada sobre la cabeza.
 | "No puedo abrir el puerto" | Cierren el Monitor Serie |
 | "No responde LISTO" | Falta subir `robot_base.ino` |
 | El Arduino se reinicia al mover el servo | El servo pide mucha corriente: prueben otro puerto USB, o una fuente de 5 V solo para el servo con los GND unidos |
-| No abre la cámara | `--camara 1`, o usen la ESP32-CAM (abajo) |
+| No abre la cámara | `--camara 1`, o usen la [ESP32-CAM](../estudio/componentes/esp32cam.md) (abajo) |
 
 ## Sin webcam: usar la ESP32-CAM
 
@@ -81,6 +95,23 @@ La cámara queda **fija** junto al robot, no montada sobre la cabeza.
    ```
 
 Irá más lento que una webcam. Quien esté en su WiFi y sepa la clave puede ver la cámara: desconéctenla al terminar.
+
+## Lean en el libro
+
+Torrente, Ó. (2013). *Arduino. Curso práctico de formación*.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 178 y 179 | Recibir datos por el puerto serie | Antes de leer una orden, ¿qué pregunta el programa con `Serial.available()`? |
+| 277 a 279 | Los servomotores | ¿Cuánto dura el pulso que deja el eje en 90°? ¿Cuándo recomienda una fuente aparte? |
+| 283 y 284 | La librería Servo | ¿En qué se diferencian `write()` y `writeMicroseconds()`? |
+
+**Para Mentor, en inglés:** Warden, P. y Situnayake, D. (2020). *TinyML*. O'Reilly. Usa otra placa: lean las ideas, no copien el código.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 221 y 222 | Detectar personas con una cámara | ¿Qué ventaja tiene para la privacidad que la imagen no salga del aparato? |
+
 
 ## Retos
 

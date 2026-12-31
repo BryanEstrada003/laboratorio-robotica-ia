@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip LM358 | Laboratorio de robótica + IA</title>
+<meta name="description" content="Chip LM358: compara dos voltajes">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Chip LM358 | Laboratorio de robótica + IA">
+<meta property="og:description" content="Chip LM358: compara dos voltajes">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/lm358.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Chips</p>
+<div data-resumen><h1>Chip LM358</h1>
+<p>Es un juez: mira dos voltajes y dice cuál es mayor. Si gana la entrada <strong>+</strong>, su salida sube; si gana la <strong>−</strong>, baja.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Chip LM358, con sus partes numeradas</title><rect x="24" y="2" width="32" height="56" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M35 2a5 5 0 0 0 10 0" fill="#8a979e"/><text x="40" y="33" class="c-pin" text-anchor="middle" style="font-size:7px">LM358</text><path d="M24 9H14M56 9h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 23H14M56 23h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 37H14M56 37h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 51H14M56 51h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M14 9L2 9" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="9" r="1.6" fill="var(--mas)"/><circle cx="2" cy="9" r="6.5" class="f-marca"/><text x="2" y="12" class="f-num" text-anchor="middle">1</text><path d="M14 23L2 23" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="23" r="1.6" fill="var(--mas)"/><circle cx="2" cy="23" r="6.5" class="f-marca"/><text x="2" y="26" class="f-num" text-anchor="middle">2</text><path d="M14 37L2 37" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="37" r="1.6" fill="var(--mas)"/><circle cx="2" cy="37" r="6.5" class="f-marca"/><text x="2" y="40" class="f-num" text-anchor="middle">3</text><path d="M14 51L2 51" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="51" r="1.6" fill="var(--mas)"/><circle cx="2" cy="51" r="6.5" class="f-marca"/><text x="2" y="54" class="f-num" text-anchor="middle">4</text><path d="M66 51L78 51" stroke="var(--mas)" stroke-width="1.2"/><circle cx="66" cy="51" r="1.6" fill="var(--mas)"/><circle cx="78" cy="51" r="6.5" class="f-marca"/><text x="78" y="54" class="f-num" text-anchor="middle">5</text><path d="M66 37L78 37" stroke="var(--mas)" stroke-width="1.2"/><circle cx="66" cy="37" r="1.6" fill="var(--mas)"/><circle cx="78" cy="37" r="6.5" class="f-marca"/><text x="78" y="40" class="f-num" text-anchor="middle">6</text><path d="M66 23L78 23" stroke="var(--mas)" stroke-width="1.2"/><circle cx="66" cy="23" r="1.6" fill="var(--mas)"/><circle cx="78" cy="23" r="6.5" class="f-marca"/><text x="78" y="26" class="f-num" text-anchor="middle">7</text><path d="M66 9L78 9" stroke="var(--mas)" stroke-width="1.2"/><circle cx="66" cy="9" r="1.6" fill="var(--mas)"/><circle cx="78" cy="9" r="6.5" class="f-marca"/><text x="78" y="12" class="f-num" text-anchor="middle">8</text></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: Chip LM358</title><path d="M36 4v52l48-26zM8 18h28M8 42h28M84 30h28" class="e-cable"/><text x="40" y="23" font-size="14">+</text><text x="40" y="47" font-size="14">−</text></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Salida A</th><td>Al LED, con 330 Ω</td></tr><tr><th scope="row"><span class="f-n">2</span> Entrada − A</th><td>El límite</td></tr><tr><th scope="row"><span class="f-n">3</span> Entrada + A</th><td>El sensor</td></tr><tr><th scope="row"><span class="f-n">4</span> GND</th><td>Al riel −</td></tr><tr><th scope="row"><span class="f-n">5</span> Entrada + B</th><td>Del segundo amplificador</td></tr><tr><th scope="row"><span class="f-n">6</span> Entrada − B</th><td>Del segundo amplificador</td></tr><tr><th scope="row"><span class="f-n">7</span> Salida B</th><td>Del segundo amplificador</td></tr><tr><th scope="row"><span class="f-n">8</span> VCC</th><td>Al riel + de 5 V</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Trae</dt><dd>Dos amplificadores iguales; usamos uno</dd></div><div><dt>Voltaje</dt><dd>Funciona con 5 V</dd></div><div><dt>Su salida</dt><dd>Sube hasta unos 3.5 V, no hasta 5 V</dd></div><div><dt>La muesca</dt><dd>Marca el lado de las patas 1 y 8</dd></div><div><dt>¿La tenemos?</dt><dd>No, hay que comprarlo</dd></div></dl></div></div><p><a href="../estudio/compras.html">Ver la lista de compras</a></p>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="lm358"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>Pata 8 a 5 V y pata 4 a GND. Una entrada recibe el sensor y la otra, el límite. La salida (pata 1) mueve un LED con 330 Ω.</p>
+<p><strong>El error más común:</strong> ponerlo girado. La <strong>muesca</strong> marca el lado de las patas 1 y 8. Al revés se calienta y se daña.</p>
+<h2>¿Está buena?</h2>
+<p>Con el chip alimentado, lleven la pata 3 al riel + a través de 10 kΩ y la 2 al riel −: la salida debe subir a unos 3.5 V. Cambien las dos y debe bajar casi a 0.</p>
+<p><a href="https://www.ti.com/lit/gpn/LM358-N">Hoja de datos</a> (en inglés). Se usa en el <a href="../estudio/t3-incendio.html">taller 3</a>.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../estudio/escalera.html">¿Necesito un Arduino para esto?</a></li><li><a href="../estudio/t3-incendio.html">Taller 3: Alarma de incendio en una maqueta</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Hermosa</strong>, p. 330-345</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

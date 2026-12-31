@@ -22,7 +22,7 @@
 <link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estatico/estilos.css">
 <script type="module" src="../estatico/sitio.js"></script>
-
+<script type="module" src="../estatico/componentes.js"></script>
 </head>
 <body>
 <header><div class="ancho">
@@ -30,7 +30,7 @@
 <nav aria-label="Principal">
 <a href="../index.html#ruta">Ruta</a>
 <a href="../estudio/index.html">Índice</a>
-<a href="../estudio/compras.html">Compras</a>
+<a href="../componentes/index.html">Componentes</a>
 <a href="../index.html#demos">Demos</a>
 <a href="../guias/banco-de-ideas.html">Más ideas</a>
 <a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
@@ -43,6 +43,13 @@
 <p><a class="boton principal" href="../demos/cara.html">Probar la demo en el navegador</a></p>
 <p><strong>Meta:</strong> la cabeza del robot gira hacia tu cara.<br />
 <strong>Nuevo:</strong> la PC y el Arduino conversan; una imagen se convierte en un ángulo.</p>
+<h2>¿Necesito IA para esto?</h2>
+<p>Hagan su apuesta antes de mirar.</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p><strong>Para encontrar la cara, sí. Para girar, no.</strong></p>
+<p>Intenten escribir la regla: &quot;hay una cara si…&quot;. ¿Si hay dos ojos? ¿Y con lentes, de perfil o con poca luz? Ustedes reconocen una cara en un parpadeo, pero no pueden explicar la regla. Ahí la IA ayuda.</p>
+<p>En cambio, girar la cabeza es una cuenta: más a la derecha, más ángulo. Para eso alcanza una fórmula.</p>
+<p><strong>La regla:</strong> si pueden escribirla, prográmenla. Si la reconocen de inmediato pero no saben explicarla, prueben con IA. (Idea de <em>TinyML</em>, de Warden y Situnayake, 2020, p. 395; en inglés, para Mentor.)</p>
+</details>
 <h2>El cuerpo (sirve para los proyectos 2, 3, 5 y 6)</h2>
 <p>Reutilicen la cabeza de robot del curso (semana 4 de <em>Robótica con movimiento</em>).</p>
 <div class="tabla"><table>
@@ -54,7 +61,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Servo, cable amarillo o naranja</td>
+<td><a href="../componentes/servo.html">Servo</a>, cable amarillo o naranja</td>
 <td>Pin 7</td>
 </tr>
 <tr>
@@ -66,11 +73,11 @@
 <td>GND del Arduino</td>
 </tr>
 <tr>
-<td>Buzzer (+) / (−)</td>
+<td><a href="../componentes/buzzer.html">Buzzer</a> (+) / (−)</td>
 <td>Pin 6 / GND</td>
 </tr>
 <tr>
-<td>RGB rojo, verde, azul (cada uno con 330 Ω)</td>
+<td><a href="../componentes/rgb.html">RGB</a> rojo, verde, azul (cada uno con 330 Ω)</td>
 <td>Pines 11, 10, 9</td>
 </tr>
 <tr>
@@ -81,7 +88,7 @@
 </table></div>
 <h2>Pasos</h2>
 <ol>
-<li>Suban <code>comun/robot_base/robot_base.ino</code>.</li>
+<li>Suban <code>comun/robot_base/robot_base.ino</code> al <a href="../componentes/arduino.html">Arduino</a>.</li>
 <li><strong>Sean ustedes el cerebro.</strong> En el Monitor Serie (115200, <em>Nueva línea</em>) escriban:<pre><code>COLOR AZUL
 SERVO 40
 NOTA 440 300
@@ -160,7 +167,7 @@ Si gira al lado contrario, agreguen <code>--invertir</code>. Se sale con <strong
 </tr>
 <tr>
 <td>No abre la cámara</td>
-<td><code>--camara 1</code>, o usen la ESP32-CAM (abajo)</td>
+<td><code>--camara 1</code>, o usen la <a href="../componentes/esp32cam.html">ESP32-CAM</a> (abajo)</td>
 </tr>
 </tbody>
 </table></div>
@@ -173,6 +180,51 @@ Si gira al lado contrario, agreguen <code>--invertir</code>. Se sale con <strong
 </li>
 </ol>
 <p>Irá más lento que una webcam. Quien esté en su WiFi y sepa la clave puede ver la cámara: desconéctenla al terminar.</p>
+<h2>Lean en el libro</h2>
+<p>Torrente, Ó. (2013). <em>Arduino. Curso práctico de formación</em>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>178 y 179</td>
+<td>Recibir datos por el puerto serie</td>
+<td>Antes de leer una orden, ¿qué pregunta el programa con <code>Serial.available()</code>?</td>
+</tr>
+<tr>
+<td>277 a 279</td>
+<td>Los servomotores</td>
+<td>¿Cuánto dura el pulso que deja el eje en 90°? ¿Cuándo recomienda una fuente aparte?</td>
+</tr>
+<tr>
+<td>283 y 284</td>
+<td>La librería Servo</td>
+<td>¿En qué se diferencian <code>write()</code> y <code>writeMicroseconds()</code>?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Para Mentor, en inglés:</strong> Warden, P. y Situnayake, D. (2020). <em>TinyML</em>. O'Reilly. Usa otra placa: lean las ideas, no copien el código.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>221 y 222</td>
+<td>Detectar personas con una cámara</td>
+<td>¿Qué ventaja tiene para la privacidad que la imagen no salga del aparato?</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Retos</h2>
 <ul>
 <li><strong>Explorador:</strong> dale personalidad al robot: orejas, cejas, antenas.</li>

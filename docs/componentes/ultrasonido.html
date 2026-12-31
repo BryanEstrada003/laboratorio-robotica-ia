@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultrasonido HC-SR04 | Laboratorio de robótica + IA</title>
+<meta name="description" content="Ultrasonido HC-SR04: mide distancias con el eco">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Ultrasonido HC-SR04 | Laboratorio de robótica + IA">
+<meta property="og:description" content="Ultrasonido HC-SR04: mide distancias con el eco">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/ultrasonido.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Sensores</p>
+<div data-resumen><h1>Ultrasonido HC-SR04</h1>
+<p>Grita un sonido que no oímos y mide cuánto tarda en volver el eco, como un murciélago.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Ultrasonido HC-SR04, con sus partes numeradas</title><rect x="8" y="10" width="64" height="40" rx="4" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><circle cx="27" cy="28" r="13" fill="#c4ccd0"/><circle cx="53" cy="28" r="13" fill="#c4ccd0"/><circle cx="27" cy="28" r="7" fill="#4a555c"/><circle cx="53" cy="28" r="7" fill="#4a555c"/></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row">VCC</th><td>5 V</td></tr><tr><th scope="row">Trig</th><td>El Arduino pide medir</td></tr><tr><th scope="row">Echo</th><td>Dura lo que tarda el eco en volver</td></tr><tr><th scope="row">GND</th><td>GND</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Alcance</dt><dd>De unos 2 cm a 4 m</dd></div><div><dt>Voltaje</dt><dd>5 V</dd></div><div><dt>Cuenta</dt><dd>centímetros = microsegundos del eco ÷ 58</dd></div><div><dt>Le cuesta ver</dt><dd>Telas, objetos inclinados o muy pequeños</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 1</dd></div></dl></div></div>
+<h2>Cómo se conecta</h2>
+<p>Echo y Trig van a dos pines digitales distintos. Hay que dejar unos 60 milisegundos entre medidas para no escuchar un eco viejo.</p>
+<p><strong>El error más común:</strong> apuntarlo a algo blando o inclinado: el sonido no vuelve.</p>
+
+<h2>Se usa en</h2>
+<p>Todavía en ningún paso de la ruta. Sirve para inventar proyectos propios.</p>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 440-446<br><strong>Encyclopedia 3</strong>, p. 31-38 (en inglés, Mentor)</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

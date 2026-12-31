@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor de inclinación SW-520D | Laboratorio de robótica + IA</title>
+<meta name="description" content="Sensor de inclinación SW-520D: un interruptor con una bolita adentro">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Sensor de inclinación SW-520D | Laboratorio de robótica + IA">
+<meta property="og:description" content="Sensor de inclinación SW-520D: un interruptor con una bolita adentro">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/inclinacion.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/componentes.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Sensores</p>
+<div data-resumen><h1>Sensor de inclinación SW-520D</h1>
+<p>Una bolita de metal une dos patas cuando está derecho. Al volcarlo, rueda y las suelta.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Sensor de inclinación SW-520D, con sus partes numeradas</title><path d="M35 42v14M45 42v14" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="28" y="6" width="24" height="36" rx="5" fill="#d9b06f" stroke="var(--tinta)" stroke-width="2"/><circle cx="40" cy="34" r="6" fill="#c4ccd0" stroke="#1a1a1a"/></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: Sensor de inclinación SW-520D</title><path d="M5 38h35M80 38h35M42 36L76 18" class="e-cable"/><circle cx="42" cy="38" r="3" class="e-r"/><circle cx="78" cy="38" r="3" class="e-r"/></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row">Pata</th><td>A un pin digital</td></tr><tr><th scope="row">Pata</th><td>A GND</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Derecho</dt><dd>La bolita une las dos patas</dd></div><div><dt>Volcado</dt><dd>La bolita se aleja y se abre</dd></div><div><dt>Polaridad</dt><dd>No tiene</dd></div><div><dt>Se conecta</dt><dd>Igual que un botón, con INPUT_PULLUP</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 1</dd></div></dl></div></div>
+<h2>Cómo se conecta</h2>
+<p>Igual que un <a href="../componentes/boton.html">botón</a>: una pata a un pin digital con <code>INPUT_PULLUP</code> y la otra a GND.</p>
+<p><strong>El error más común:</strong> leerlo mientras se mueve: la bolita rebota y da muchos sí y no seguidos.</p>
+
+<h2>Se usa en</h2>
+<p>Todavía en ningún paso de la ruta. Sirve para inventar proyectos propios.</p>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 452-454<br><strong>Encyclopedia 3</strong>, p. 55-62 (en inglés, Mentor)</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

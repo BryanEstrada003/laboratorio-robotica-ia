@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LM35 (termómetro) | Laboratorio de robótica + IA</title>
+<meta name="description" content="LM35 (termómetro): convierte grados en voltaje">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="LM35 (termómetro) | Laboratorio de robótica + IA">
+<meta property="og:description" content="LM35 (termómetro): convierte grados en voltaje">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/lm35.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Sensores</p>
+<div data-resumen><h1>LM35 (termómetro)</h1>
+<p>Es un termómetro que habla en voltaje. No hace falta una tabla: cada centésima de voltio es un grado.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>LM35 (termómetro), con sus partes numeradas</title><path d="M30 36v20M40 36v20M50 36v20" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 36V22a16 16 0 0 1 32 0v14z" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M30 56L20 68" stroke="var(--mas)" stroke-width="1.2"/><circle cx="30" cy="56" r="1.6" fill="var(--mas)"/><circle cx="20" cy="68" r="6.5" class="f-marca"/><text x="20" y="71" class="f-num" text-anchor="middle">1</text><path d="M40 56L40 70" stroke="var(--mas)" stroke-width="1.2"/><circle cx="40" cy="56" r="1.6" fill="var(--mas)"/><circle cx="40" cy="70" r="6.5" class="f-marca"/><text x="40" y="73" class="f-num" text-anchor="middle">2</text><path d="M50 56L60 68" stroke="var(--mas)" stroke-width="1.2"/><circle cx="50" cy="56" r="1.6" fill="var(--mas)"/><circle cx="60" cy="68" r="6.5" class="f-marca"/><text x="60" y="71" class="f-num" text-anchor="middle">3</text></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> 5 V</th><td>Con la cara plana hacia ustedes, la de la izquierda</td></tr><tr><th scope="row"><span class="f-n">2</span> Salida</th><td>Al pin A0</td></tr><tr><th scope="row"><span class="f-n">3</span> GND</th><td>La de la derecha</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Entrega</dt><dd>0.01 V por cada °C: a 25 °C son 0.25 V</dd></div><div><dt>Voltaje</dt><dd>De 4 a 30 V; usamos 5 V</dd></div><div><dt>Se confunde con</dt><dd>Un transistor: lean lo que dice impreso</dd></div><div><dt>Polaridad</dt><dd>Al revés se calienta y se daña</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 1</dd></div></dl></div></div>
+<h2>Cómo se conecta</h2>
+<p>Izquierda a 5 V, centro a A0 y derecha a GND, con la cara plana hacia ustedes. En el programa: <code>analogRead(A0) * 500.0 / 1023</code>.</p>
+<p><strong>El error más común:</strong> ponerlo al revés. Si quema al tocarlo, desconecten de inmediato.</p>
+<p><strong>Sobre los libros:</strong> Hermosa solo lo nombra. Torrente explica un primo suyo, el TMP36; no copien su fórmula, porque el TMP36 resta 0.5 V y el LM35 no.</p>
+
+<h2>Se usa en</h2>
+<p>Todavía en ningún paso de la ruta. Sirve para inventar proyectos propios.</p>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 428-432<br><strong>Hermosa</strong>, p. 353</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

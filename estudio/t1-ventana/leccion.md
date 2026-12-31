@@ -18,7 +18,7 @@ Hablen un momento y hagan su apuesta: ¿sí o no?, ¿por qué?
 
 La corriente necesita un camino completo: sale del **+**, pasa por las piezas y vuelve al **−**. Si el camino se corta en cualquier parte, no circula en ninguna.
 
-- **Ventana cerrada:** las dos tiras de aluminio se tocan, el camino está completo y el LED enciende.
+- **Ventana cerrada:** las dos tiras de aluminio se tocan, el camino está completo y el [LED](../componentes/led.md) enciende.
 - **Ventana abierta:** el camino se corta y el LED se apaga.
 
 ## Piezas
@@ -27,7 +27,7 @@ La corriente necesita un camino completo: sale del **+**, pasa por las piezas y 
 t1-ventana
 ```
 
-> **La fuente:** la MB102 se encaja en la protoboard. Revisen que su puente (la piecita que elige el voltaje) esté en **5V** y no en 3.3V. Si no la tienen a mano, usen los pines **5V** y **GND** de un Arduino: sin programa que haga algo, solo es una fuente.
+> **La fuente:** la [MB102](../componentes/fuente.md) se encaja en la [protoboard](../componentes/protoboard.md). Revisen que su puente (la piecita que elige el voltaje) esté en **5V** y no en 3.3V. Si no la tienen a mano, usen los pines **5V** y **GND** de un Arduino: sin programa que haga algo, solo es una fuente.
 
 ## Armado
 
@@ -91,6 +91,12 @@ Hermosa Donate, A. (2013). *Electrónica aplicada*. Alfaomega / Marcombo.
 | Páginas | Busquen | Pregunta para responder al leer |
 |---|---|---|
 | 454 y 455 | Sistemas cableados | ¿Por qué este taller es un sistema cableado? |
+
+Torrente, Ó. (2013). *Arduino. Curso práctico de formación*.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 42 a 44 | Pulsadores | Nuestro aluminio, ¿se parece más a un botón normalmente abierto o normalmente cerrado? |
 
 ## ¿Cómo sé que lo aprendí?
 

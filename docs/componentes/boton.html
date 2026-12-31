@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botón | Laboratorio de robótica + IA</title>
+<meta name="description" content="Botón: une dos cables mientras lo aprietan">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Botón | Laboratorio de robótica + IA">
+<meta property="og:description" content="Botón: une dos cables mientras lo aprietan">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/boton.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Básicos</p>
+<div data-resumen><h1>Botón</h1>
+<p>Es un puente que se levanta solo: mientras lo aprietan, la corriente pasa; al soltarlo, se corta.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Botón, con sus partes numeradas</title><path d="M22 18h-10M22 42h-10M58 18h10M58 42h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="20" y="10" width="40" height="40" rx="5" fill="#c4ccd0" stroke="var(--tinta)" stroke-width="2"/><circle cx="40" cy="30" r="12" fill="#232a30"/><path d="M12 18L-4 12" stroke="var(--mas)" stroke-width="1.2"/><circle cx="12" cy="18" r="1.6" fill="var(--mas)"/><circle cx="-4" cy="12" r="6.5" class="f-marca"/><text x="-4" y="15" class="f-num" text-anchor="middle">1</text><path d="M68 42L84 50" stroke="var(--mas)" stroke-width="1.2"/><circle cx="68" cy="42" r="1.6" fill="var(--mas)"/><circle cx="84" cy="50" r="6.5" class="f-marca"/><text x="84" y="53" class="f-num" text-anchor="middle">2</text></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: Botón</title><path d="M5 38h35M80 38h35M38 24h44M60 24V10" class="e-cable"/><circle cx="42" cy="38" r="3" class="e-r"/><circle cx="78" cy="38" r="3" class="e-r"/></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Una pata</th><td>Por ejemplo, al pin 4</td></tr><tr><th scope="row"><span class="f-n">2</span> La de la diagonal</th><td>Por ejemplo, a GND</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Estado normal</dt><dd>Abierto: no pasa corriente</dd></div><div><dt>Patas</dt><dd>Son 4, pero en realidad son 2 pares ya unidos</dd></div><div><dt>El truco</dt><dd>Usen dos patas en diagonal: siempre funciona</dd></div><div><dt>Rebote</dt><dd>Al apretarlo tiembla unos milisegundos</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 5</dd></div></dl></div></div>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="boton"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>Con Arduino: una pata a un pin digital y la de la <strong>diagonal</strong> a GND. En el programa, <code>pinMode(4, INPUT_PULLUP)</code>. Así, apretado se lee <code>LOW</code>.</p>
+<p><strong>El error más común:</strong> usar dos patas que ya están unidas por dentro: el Arduino cree que está siempre apretado. En <strong>diagonal</strong> nunca pasa.</p>
+<h2>¿Está buena?</h2>
+<p>Con el multímetro en continuidad, busquen dos patas que piten <strong>solo</strong> al apretar. Las que pitan siempre son el mismo par.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../guias/01-alarma-ventana.html">Proyecto: Alarma de ventana</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 42-44 y 303-310</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

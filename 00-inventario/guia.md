@@ -11,6 +11,8 @@ La factura dice "kit starter Arduino R3", pero no qué trae. Hoy lo averiguan.
 
 ## Lo que necesitan los proyectos
 
+Toquen una pieza para ver qué hace, cómo se conecta y cómo saber si funciona.
+
 | Pieza | Cantidad | Proyectos | ¿Tenemos? |
 |---|---|---|---|
 | Arduino UNO y cable USB | 1 | 1 al 6 |Sí, como 4 placas; revisar cables USB |

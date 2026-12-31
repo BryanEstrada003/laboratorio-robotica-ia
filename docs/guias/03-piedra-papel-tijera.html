@@ -22,7 +22,7 @@
 <link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estatico/estilos.css">
 <script type="module" src="../estatico/sitio.js"></script>
-
+<script type="module" src="../estatico/componentes.js"></script>
 </head>
 <body>
 <header><div class="ancho">
@@ -30,7 +30,7 @@
 <nav aria-label="Principal">
 <a href="../index.html#ruta">Ruta</a>
 <a href="../estudio/index.html">Índice</a>
-<a href="../estudio/compras.html">Compras</a>
+<a href="../componentes/index.html">Componentes</a>
 <a href="../index.html#demos">Demos</a>
 <a href="../guias/banco-de-ideas.html">Más ideas</a>
 <a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
@@ -43,13 +43,19 @@
 <p><a class="boton principal" href="../demos/manos.html">Probar la demo en el navegador</a></p>
 <p><strong>Meta:</strong> entrenar su propia IA y jugar contra ella.<br />
 <strong>Nuevo:</strong> crear datos, entrenar y tomarle un examen justo.</p>
+<h2>¿Necesito IA para esto?</h2>
+<p>Hagan su apuesta antes de mirar.</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p><strong>Depende.</strong> Encontrar la mano en la imagen, sí: es como la cara del proyecto 2.</p>
+<p>Con los 21 puntos ya marcados se podría intentar una regla: &quot;si hay dos dedos estirados, es tijera&quot;. Funciona con la mano derecha y de frente, y falla cuando la giran. Pueden seguir agregando reglas o mostrarle ejemplos a la IA. Aquí hacemos lo segundo.</p>
+</details>
 <h2>Preparación</h2>
-<p>El mismo robot del proyecto 2. En un cartón, dibujen un tablero en semicírculo y peguen una flecha al servo: <strong>piedra a 30°, papel a 90° y tijera a 150°</strong>.</p>
+<p>El mismo robot del proyecto 2. En un cartón, dibujen un tablero en semicírculo y peguen una flecha al <a href="../componentes/servo.html">servo</a>: <strong>piedra a 30°, papel a 90° y tijera a 150°</strong>.</p>
 <h2>Paso 1: crear los datos</h2>
 <pre><code class="language-bash">uv run python 03-piedra-papel-tijera/capturar.py --persona ana
 </code></pre>
 <p>Mantengan <strong>1</strong> (piedra), <strong>2</strong> (papel) o <strong>3</strong> (tijera) mientras mueven un poco la mano. Suelten, cambien de posición y repitan: <strong>mínimo 6 tomas de cada gesto por persona</strong>. Usen apodos.</p>
 <p>No se guardan fotos, solo 21 puntos de la mano. El programa les resta la posición y el tamaño: así da igual si la mano está cerca o lejos.</p>
+<p><strong>Miren sus datos antes de entrenar.</strong> Al salir, el programa dice cuántos ejemplos hay de cada gesto. ¿Hay muchos más de uno? Graben más de los otros. ¿Alguien apretó la tecla equivocada? Un ejemplo mal puesto enseña mal.</p>
 <h2>Paso 2: entrenar y examinar</h2>
 <pre><code class="language-bash">uv run python 03-piedra-papel-tijera/entrenar.py
 uv run python 03-piedra-papel-tijera/entrenar.py --probar-con ana
@@ -146,6 +152,34 @@ uv run python 03-piedra-papel-tijera/jugar.py
 <tr>
 <td>&quot;No vi bien tu mano&quot;</td>
 <td>Más luz y la mano completa en la imagen</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lean en el libro</h2>
+<p><strong>Para Mentor, en inglés:</strong> Warden, P. y Situnayake, D. (2020). <em>TinyML</em>. O'Reilly. Usa otra placa: lean las ideas, no copien el código.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 a 16</td>
+<td>Reunir y etiquetar datos (<em>Collect a Dataset</em>)</td>
+<td>Además de ser muchos, ¿qué deben cubrir los datos?</td>
+</tr>
+<tr>
+<td>41 y 42</td>
+<td>Separar los datos (<em>Splitting the Data</em>)</td>
+<td>¿En qué tres partes los divide y para qué sirve cada una?</td>
+</tr>
+<tr>
+<td>398</td>
+<td>Datos desbalanceados (<em>unbalanced</em>)</td>
+<td>¿Qué pasa si de un gesto hay muchos más ejemplos que de otro?</td>
 </tr>
 </tbody>
 </table></div>

@@ -43,10 +43,13 @@ Para agregar una lección: creen `estudio/NN-tema/leccion.md` y pongan la carpet
 
 Para agregar un taller: creen `estudio/tN-tema/leccion.md` y pongan la carpeta en `TALLERES`. Si el circuito no lleva Arduino, en `web/circuitos.py` usen `"fuente": "5v"`. Una sola idea nueva y máximo 6 pasos.
 
-Pruebas de los dibujos y las cuentas:
+Para agregar un componente: un dibujo en `ICONOS` (`web/dibujos.py`), sus datos en `COMPONENTES` (`web/componentes.py`) y el texto en `estudio/componentes/<pieza>.md`. Las tarjetas y los dibujos de los circuitos lo enlazan solos; en el texto, enlácenlo la primera vez que aparece. "Se usa en" se llena solo.
+
+Pruebas de los dibujos, las fichas y las cuentas:
 
 ```bash
 python3 web/pruebas/probar_circuitos.py
+uv run --group web python web/pruebas/probar_componentes.py
 node web/pruebas/probar_calculos.mjs
 ```
 

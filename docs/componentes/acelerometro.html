@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acelerómetro MPU6050 | Laboratorio de robótica + IA</title>
+<meta name="description" content="Acelerómetro MPU6050: siente hacia dónde se mueve y se inclina">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Acelerómetro MPU6050 | Laboratorio de robótica + IA">
+<meta property="og:description" content="Acelerómetro MPU6050: siente hacia dónde se mueve y se inclina">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/acelerometro.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Sensores</p>
+<div data-resumen><h1>Acelerómetro MPU6050</h1>
+<p>Siente empujones y la gravedad. Con eso sabe si está quieto, inclinado o moviéndose.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Acelerómetro MPU6050, con sus partes numeradas</title><rect x="8" y="10" width="64" height="40" rx="4" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><rect x="32" y="22" width="16" height="16" fill="#1a1a1a"/><path d="M14 46h52" stroke="#e0b64a" stroke-width="4" stroke-dasharray="3 3"/></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row">VCC</th><td>Según la placa</td></tr><tr><th scope="row">GND</th><td>GND</td></tr><tr><th scope="row">SCL</th><td>A5</td></tr><tr><th scope="row">SDA</th><td>A4</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Mide</dt><dd>Aceleración y giro en tres direcciones</dd></div><div><dt>Habla con el Arduino</dt><dd>Por I2C, con solo 2 cables</dd></div><div><dt>Voltaje</dt><dd>El chip usa 3.3 V; muchas placas aceptan 5 V. Lean la suya</dd></div><div><dt>Quieto</dt><dd>Siente la gravedad: 1 g hacia abajo</dd></div><div><dt>¿La tenemos?</dt><dd>No está en nuestro kit</dd></div></dl></div></div>
+<h2>Cómo se conecta</h2>
+<p>SDA a A4 y SCL a A5. En el programa hace falta una librería.</p>
+<p><strong>El error más común:</strong> pensar que mide distancia o posición. Mide <strong>cambios</strong> de velocidad.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../guias/04-varita-magica.html">Proyecto: Varita mágica</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Encyclopedia 3</strong>, p. 69-74 (en inglés, Mentor)<br><strong>TinyML</strong>, p. 279-289 (en inglés, Mentor)</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

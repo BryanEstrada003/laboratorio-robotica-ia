@@ -22,7 +22,7 @@
 <link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estatico/estilos.css">
 <script type="module" src="../estatico/sitio.js"></script>
-
+<script type="module" src="../estatico/componentes.js"></script>
 </head>
 <body>
 <header><div class="ancho">
@@ -30,7 +30,7 @@
 <nav aria-label="Principal">
 <a href="../index.html#ruta">Ruta</a>
 <a href="../estudio/index.html">Índice</a>
-<a href="../estudio/compras.html">Compras</a>
+<a href="../componentes/index.html">Componentes</a>
 <a href="../index.html#demos">Demos</a>
 <a href="../guias/banco-de-ideas.html">Más ideas</a>
 <a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
@@ -42,12 +42,17 @@
 <h1>4. Varita mágica (TinyML)</h1>
 <p><strong>Meta:</strong> hacer gestos con el joystick y que el Arduino, <strong>sin computadora</strong>, reconozca el hechizo.<br />
 <strong>Nuevo:</strong> una IA que cabe en 2 KB de memoria.</p>
+<h2>¿Necesito IA para esto?</h2>
+<p>Hagan su apuesta antes de mirar.</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p><strong>Casi no.</strong> Son solo cuatro gestos, y se puede escribir una regla: &quot;si cruza muchas veces de lado a lado, es zigzag&quot;. Lo difícil es elegir los números: ¿cuántas veces es &quot;muchas&quot;?</p>
+<p>Eso es lo que hace la IA aquí: ustedes proponen las preguntas y ella busca los números en sus ejemplos. Más abajo van a competir contra ella.</p>
+</details>
 <h2>Conexiones</h2>
 <p>Las del robot del proyecto 2, más:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Joystick</th>
+<th><a href="../componentes/joystick.html">Joystick</a></th>
 <th>Va a</th>
 </tr>
 </thead>
@@ -86,6 +91,7 @@
 <li><strong>golpe:</strong> un solo movimiento hacia abajo, y soltar.</li>
 <li><strong>quieto:</strong> no mover nada. Sirve para que la IA sepa decir &quot;aquí no hubo gesto&quot;.</li>
 </ul>
+<p><strong>Miren sus datos antes de entrenar.</strong> Abran <code>04-varita-magica/gestos.csv</code> como hoja de cálculo. Cada fila es un gesto. ¿Los <code>quieto</code> tienen números casi iguales todo el tiempo? ¿Hay algún <code>circulo</code> que no se mueve? Borren esa fila.</p>
 <h2>Paso 2: entrenar</h2>
 <pre><code class="language-bash">uv run python 04-varita-magica/entrenar.py
 uv run python 04-varita-magica/entrenar.py --probar-con ana
@@ -154,11 +160,56 @@ uv run python 04-varita-magica/entrenar.py --probar-con ana
 </tr>
 </tbody>
 </table></div>
+<h2>Lean en el libro</h2>
+<p>Torrente, Ó. (2013). <em>Arduino. Curso práctico de formación</em>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>76 y 77</td>
+<td>Las memorias del microcontrolador</td>
+<td>¿En cuál queda guardado <code>modelo.h</code> al subir el programa? ¿Cuál es la de 2 KB?</td>
+</tr>
+<tr>
+<td>336 a 338</td>
+<td>Joysticks como entradas analógicas</td>
+<td>¿Entre qué números se mueve cada eje?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Para Mentor, en inglés:</strong> Warden, P. y Situnayake, D. (2020). <em>TinyML</em>. O'Reilly. Usa otra placa: lean las ideas, no copien el código.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>279 a 283</td>
+<td>Una varita mágica con acelerómetro</td>
+<td>¿Qué mide su varita que nuestro joystick no puede?</td>
+</tr>
+<tr>
+<td>397</td>
+<td>Preparar rasgos (<em>Feature Generation</em>)</td>
+<td>¿Para qué transformar los datos antes de dárselos a la IA? Comparen con nuestros 6 rasgos.</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Retos</h2>
 <ul>
 <li><strong>Explorador:</strong> inventa los hechizos y cambia sus luces y sonidos.</li>
 <li><strong>Constructor:</strong> agrega un gesto nuevo. Hay que tocar <code>GESTOS</code> en <code>capturar.py</code> y <code>lanzarHechizo</code> en <code>varita.ino</code>.</li>
-<li><strong>Mentor:</strong> compara el árbol con una red neuronal pequeña: ¿cuánta memoria usaría y cuánto mejora? Si el kit trae un MPU6050, hagan una varita de verdad.</li>
+<li><strong>Mentor:</strong> compara el árbol con una red neuronal pequeña: ¿cuánta memoria usaría y cuánto mejora? Para una varita de verdad hace falta un <a href="../componentes/acelerometro.html">acelerómetro MPU6050</a>, que no viene en nuestro kit. <em>TinyML</em> (en inglés) desarrolla una desde la página 279, con otra placa: sirve por las ideas, no para copiar el código.</li>
 </ul>
 
 <h2>Código de este proyecto</h2>

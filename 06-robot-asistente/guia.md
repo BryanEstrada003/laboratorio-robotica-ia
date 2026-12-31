@@ -5,6 +5,16 @@
 
 Usa el robot del proyecto 2, sin cambios.
 
+## ¿Necesito IA para esto?
+
+Hagan su apuesta antes de mirar.
+
+```respuesta
+**Para órdenes fijas, no.** "Ponte azul" se resuelve buscando palabras: es más rápido y nunca inventa.
+
+**Para hablar como uno quiera, sí.** Hay mil maneras de pedir lo mismo y no se pueden escribir todas. Este proyecto prueba los dos caminos, para que vean dónde se corta cada uno.
+```
+
 ## Parte A: primero sin IA
 
 ```bash
@@ -80,6 +90,18 @@ Hagan un ensayo el día anterior y graben un video de respaldo.
 | "El LLM no respondió" | La otra terminal debe seguir abierta con `llama-server` |
 | Muy lento | Cierren programas, o usen un modelo más pequeño |
 | "LittleFS Mount Failed" | Partición equivocada o faltó subir la carpeta `data` |
+
+## Lean en el libro
+
+Nuestros libros no explican los modelos de lenguaje (LLM). Sí ayudan con dos decisiones de este proyecto.
+
+**Para Mentor, en inglés:** Warden, P. y Situnayake, D. (2020). *TinyML*. O'Reilly. Usa otra placa: lean las ideas, no copien el código.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 394 y 395 | ¿Microcontrolador o un aparato más grande? | ¿Por qué recomienda probar primero la idea en una computadora? Comparen las partes B y C. |
+| 453 y 454 | Privacidad y diseño (*Privacy*) | Si agregan voz, ¿qué datos recogerían y cuáles necesitan de verdad? |
+
 
 ## Retos
 

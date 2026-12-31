@@ -1,6 +1,6 @@
 // Cuentas de los simuladores.   node web/pruebas/probar_calculos.mjs
 import assert from "node:assert/strict";
-import { alarma, comparador, escalon, inicial, paseo, REQUISITOS, resolver, seguir } from "../estatico/circuitos-calculo.js";
+import { alarma, bandas, buzzer, comparador, corrienteLed, divisor, escalon, inicial, lectura, ldr, ntc, paseo, pinBoton, pulso, REQUISITOS, resolver, seguir, transistor } from "../estatico/circuitos-calculo.js";
 
 const R = [1000, 4700, 39000];
 const cerca = (a, b, tol = 0.0006) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b}`);
@@ -46,4 +46,23 @@ for (const limite of [25, 30, 35, 45]) {
   assert.ok(seguir(paseo(limite), limite, 0).cambios > 4, "sin histéresis debe parpadear");
   assert.equal(seguir(paseo(limite), limite, 2).cambios, 2, "con histéresis no debe parpadear");
 }
+// Fichas de componentes
+assert.deepEqual([330, 100, 4700, 10000, 1e6].map(bandas), [[3, 3, 1], [1, 0, 1], [4, 7, 2], [1, 0, 3], [1, 0, 5]]);
+assert.deepEqual([-1, 0, 2.5, 5, 9].map(lectura), [0, 0, 512, 1023, 1023]);
+cerca(divisor(10000, 10000), 2.5);
+cerca(corrienteLed(330) * 1000, 9.09, 0.01);
+assert.equal(corrienteLed(0), Infinity);
+cerca(ldr(10), 14000, 1);
+assert.ok(ldr(0.001) === 1e6 && ldr(100) > 2500 && ldr(100) < 3000 && ldr(1000) < ldr(100));
+cerca(ntc(25), 10000, 0.01);
+cerca(divisor(ntc(25), 4700), 1.6, 0.01); // la tabla del taller 3
+cerca(divisor(ntc(35), 4700), 2.1, 0.01);
+cerca(divisor(ntc(45), 4700), 2.6, 0.02);
+assert.deepEqual([0, 0.04, 0.2].map((i) => transistor(i).modo), ["corte", "activo", "saturado"]);
+cerca(transistor(0.04).colector, 4);
+cerca(transistor(0.2).colector, 8.5);
+assert.deepEqual([0, 90, 180, 500].map(pulso), [1, 1.5, 2, 2]);
+assert.deepEqual([pinBoton(true, false), pinBoton(true, true), pinBoton(false, true), pinBoton(false, false)], ["HIGH", "LOW", "LOW", "?"]);
+assert.deepEqual([["activo", "fija"], ["activo", "tone"], ["pasivo", "fija"], ["pasivo", "tone"]].map(([t, q]) => buzzer(t, q)), ["suena", "raro", "clic", "nota"]);
+
 console.log("Cuentas y estados correctos");

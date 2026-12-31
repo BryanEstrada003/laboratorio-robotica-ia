@@ -41,4 +41,4 @@ No hay que comprar nada para esto, pero nos ayuda a elegir bien los próximos ta
 - [ ] La NTC: ¿cuántos ohmios mide a temperatura ambiente? Suele rondar los 10 kΩ.
 - [ ] El relé: ¿viene montado en una placa o es solo la caja azul?
 
-> **Para probar el buzzer:** pongan una resistencia de 100 Ω en serie y conéctenlo **solo un instante**. Si es pasivo no va a sonar seguido, y dejarlo conectado puede calentarlo.
+> **Para probar el [buzzer](componentes/buzzer.md):** pongan una resistencia de 100 Ω en serie y conéctenlo **solo un instante**. Si es pasivo no va a sonar seguido, y dejarlo conectado puede calentarlo.

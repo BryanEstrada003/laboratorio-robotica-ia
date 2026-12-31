@@ -57,6 +57,8 @@ Si no tienen la de 39 kΩ, usen otra y calculen con su valor.
 
 ### Cómo medir sin romper nada
 
+Si es la primera vez, miren la ficha del [multímetro](../componentes/multimetro.md).
+
 | Quiero medir | Perilla | Cómo se conecta |
 |---|---|---|
 | Voltaje | V DC | **En paralelo:** las puntas tocan las dos patas de la pieza, sin desarmar nada |
@@ -95,7 +97,7 @@ A0 mide contra GND, o sea, el voltaje que queda sobre la de 39 kΩ. **Nunca** le
 
 ## ¿Y el LED de la alarma?
 
-Un LED se queda con unos 2 V (cambia un poco según el color). Los 3 V restantes caen en la resistencia:
+Un [LED](../componentes/led.md) se queda con unos 2 V (cambia un poco según el color). Los 3 V restantes caen en la [resistencia](../componentes/resistencia.md):
 
 `I = (5 − 2) / 330 ≈ 0.009 A = 9 mA`
 
@@ -166,6 +168,13 @@ Hermosa Donate, A. (2013). *Electrónica aplicada*. Alfaomega / Marcombo.
 | 37 a 46 | Resistencias y código de colores | ¿Para qué sirve la cuarta banda? |
 | 81 a 93 | Ley de Ohm, serie, paralelo y mixtos | ¿Por qué la resistencia total en paralelo es menor que la más pequeña? |
 | 94 a 103 | Kirchhoff y Thévenin | ¿Qué es un nudo y qué es una malla? |
+
+Torrente, Ó. (2013). *Arduino. Curso práctico de formación*. Explica lo mismo pensando ya en el Arduino.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 12 a 16 | Serie, paralelo y divisor de tensión | ¿En cuál de los dos la corriente es la misma en todas las piezas? |
+| 57 a 60 | Uso del multímetro digital | ¿Para qué sirve probar la continuidad en una protoboard vieja? |
 
 ## ¿Cómo sé que lo aprendí?
 

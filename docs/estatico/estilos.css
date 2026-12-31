@@ -224,3 +224,56 @@ details.profundizar { border: 2px dashed var(--menos); border-radius: 8px; paddi
 .g-encendido { fill: var(--led); }
 .grafico text { paint-order: stroke; stroke: var(--hoja); stroke-width: 3px; }
 @media (max-width: 30rem) { .escalera li { margin-left: calc(var(--n) * 1.6%); } }
+
+/* Componentes: galería, ficha y panel */
+a[href*="componentes/"]:not([href*="index.html"]) { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+.piezas a, .pieza-fila a { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+.piezas a { flex-direction: column; gap: .25rem; }
+.piezas li:has(a:hover), .galeria li:has(a:hover) { border-color: var(--tinta); }
+.circuito-dibujo a { cursor: pointer; }
+.circuito-dibujo a:hover { opacity: .72; }
+.entrada { max-width: 46rem; }
+.galeria { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1rem; }
+.galeria li { position: relative; background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: .9rem; display: flex; flex-direction: column; gap: .3rem; line-height: 1.4; }
+.galeria a { display: flex; flex-direction: column; gap: .5rem; text-decoration: none; color: var(--tinta); }
+.galeria a::after { content: ""; position: absolute; inset: 0; }
+.galeria .icono { width: 7.5rem; margin-inline: auto; }
+.galeria span { font-size: .9375rem; color: var(--suave); }
+.migas { margin: 0 0 .5rem; color: var(--suave); }
+.f-dibujos { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 1rem; align-items: center; }
+.f-dibujos figure { margin: 0; }
+.f-dibujos figure:only-child { grid-column: 1 / -1; }
+.f-dibujos svg { display: block; width: 100%; max-height: 17rem; fill: var(--tinta); }
+.f-dibujos figcaption { text-align: center; font-size: .9375rem; color: var(--suave); }
+.f-marca { fill: var(--hoja); stroke: var(--mas); stroke-width: 1.4; }
+.f-num { fill: var(--tinta); font: 700 8px var(--mono); }
+.f-n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border: 2px solid var(--mas); border-radius: 50%; font: 700 .85em var(--mono); margin-right: .35em; }
+.f-patas th { font-weight: 600; width: 40%; }
+.f-patas td, .f-patas th { padding-block: .4rem; }
+.rasgos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem 1.5rem; margin: 1.25rem 0; }
+.rasgos dt { font-weight: 700; }
+.rasgos dd { margin: 0; line-height: 1.45; }
+.pieza-panel { display: grid; grid-template-columns: 13rem 1fr; gap: 1.25rem; align-items: center; }
+.pieza-panel svg { width: 100%; fill: var(--tinta); font-size: 13px; overflow: visible; }
+.pieza-panel p { margin: .25rem 0; }
+.pieza-panel .mensaje { min-height: 0; font-size: 1.35rem; }
+.pieza-panel > div { min-height: 7.5rem; }
+.campo select { max-width: 100%; }
+.marcar { display: flex; gap: .6rem; align-items: baseline; }
+.p-apagado { fill: var(--linea); }
+.p-borde { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.p-borde2 { stroke: var(--tinta); stroke-width: 2; }
+.p-linea { fill: none; stroke: var(--tinta); stroke-width: 3; }
+.p-pata { fill: none; stroke: #8a979e; stroke-width: 4; }
+.p-chico { font-size: 6.5px; fill: #fff; }
+.panel { width: min(40rem, calc(100% - 2rem)); max-height: min(88vh, 52rem); overflow-y: auto; border: 2px solid var(--tinta); border-radius: 10px; background: var(--fondo); color: var(--tinta); padding: 1.25rem 1.5rem 0; }
+.panel::backdrop { background: rgb(10 18 24 / .55); }
+.panel h1 { font-size: 1.6rem; }
+.panel table { border-collapse: collapse; width: 100%; }
+.panel-pie { position: sticky; bottom: 0; background: var(--fondo); border-top: 1px solid var(--linea); padding-block: .9rem; margin: 0; }
+@media (max-width: 48rem) {
+  .panel { width: 100%; max-width: none; margin: auto 0 0; max-height: 85vh; border-radius: 12px 12px 0 0; padding-inline: 1rem; }
+  .pieza-panel { grid-template-columns: 1fr; }
+  .pieza-panel svg { max-width: 13rem; margin-inline: auto; }
+  .galeria { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .75rem; }
+}

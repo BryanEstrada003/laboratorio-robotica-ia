@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-CAM | Laboratorio de robótica + IA</title>
+<meta name="description" content="ESP32-CAM: cámara, wifi y cerebro en una placa">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="ESP32-CAM | Laboratorio de robótica + IA">
+<meta property="og:description" content="ESP32-CAM: cámara, wifi y cerebro en una placa">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/esp32cam.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Placas y energía</p>
+<div data-resumen><h1>ESP32-CAM</h1>
+<p>Tiene cámara, WiFi y un procesador mucho más rápido que el del UNO. Puede correr una IA pequeña.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>ESP32-CAM, con sus partes numeradas</title><rect x="8" y="10" width="64" height="40" rx="4" fill="#1a1a1a" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="16" width="24" height="24" rx="3" fill="#4a555c"/><circle cx="40" cy="28" r="7" fill="#10161a" stroke="#76b0ff" stroke-width="2"/><rect x="58" y="38" width="8" height="6" fill="#fff"/></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row">5V y GND</th><td>Energía</td></tr><tr><th scope="row">U0T</th><td>Envía datos: al pin 0 del UNO</td></tr><tr><th scope="row">U0R</th><td>Recibe datos. Nunca al pin 1 del UNO</td></tr><tr><th scope="row">IO0</th><td>A GND solo para cargar el programa</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Alimentación</dt><dd>5 V por su pin 5V, con fuente estable</dd></div><div><dt>Sus pines</dt><dd>Son de 3.3 V: nunca les den 5 V</dd></div><div><dt>No trae USB</dt><dd>Necesita la base ESP32-CAM-MB o un adaptador</dd></div><div><dt>Privacidad</dt><dd>Con su clave, y desconectada al terminar</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 1; falta la base</dd></div></dl></div></div>
+<h2>Cómo se conecta</h2>
+<p>Aliméntenla con 5 V estables. Para hablar con el UNO: su U0T al pin 0 y los GND unidos.</p>
+<p><strong>El error más común:</strong> unir el pin 1 (TX) del UNO a la ESP32-CAM: son 5 V y ella aguanta 3.3 V.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../guias/02-robot-que-te-sigue.html">Proyecto: Robot que te sigue</a></li><li><a href="../guias/05-reciclaje.html">Proyecto: Clasificador de reciclaje</a></li></ul>
+
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

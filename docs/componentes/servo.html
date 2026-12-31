@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servomotor SG90 | Laboratorio de robótica + IA</title>
+<meta name="description" content="Servomotor SG90: gira hasta el ángulo que le pidan">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Servomotor SG90 | Laboratorio de robótica + IA">
+<meta property="og:description" content="Servomotor SG90: gira hasta el ángulo que le pidan">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/servo.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Los que actúan</p>
+<div data-resumen><h1>Servomotor SG90</h1>
+<p>Es un motor que obedece: le dicen un ángulo, va hasta ahí y se queda. Por dentro tiene un potenciómetro que le avisa en qué posición está.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Servomotor SG90, con sus partes numeradas</title><rect x="10" y="22" width="48" height="28" rx="3" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><rect x="38" y="12" width="14" height="10" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><path d="M45 12l26-6 2 8-28 6z" fill="var(--hoja)" stroke="var(--tinta)" stroke-width="2"/><path d="M10 30H2" stroke="#ef7d1a" stroke-width="3"/><path d="M10 36H2" stroke="#d3342a" stroke-width="3"/><path d="M10 42H2" stroke="#7a4a21" stroke-width="3"/><path d="M2 30L-8 20" stroke="var(--mas)" stroke-width="1.2"/><circle cx="2" cy="30" r="1.6" fill="var(--mas)"/><circle cx="-8" cy="20" r="6.5" class="f-marca"/><text x="-8" y="23" class="f-num" text-anchor="middle">1</text><path d="M2 36L-10 36" stroke="var(--mas)" stroke-width="1.2"/><circle cx="2" cy="36" r="1.6" fill="var(--mas)"/><circle cx="-10" cy="36" r="6.5" class="f-marca"/><text x="-10" y="39" class="f-num" text-anchor="middle">2</text><path d="M2 42L-8 52" stroke="var(--mas)" stroke-width="1.2"/><circle cx="2" cy="42" r="1.6" fill="var(--mas)"/><circle cx="-8" cy="52" r="6.5" class="f-marca"/><text x="-8" y="55" class="f-num" text-anchor="middle">3</text></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: Servomotor SG90</title><path d="M5 30h33M82 30h33" class="e-cable"/><circle cx="60" cy="30" r="22" class="e-r"/><text x="53" y="36" font-size="18">M</text></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Naranja o amarillo</th><td>La orden, desde el pin 7</td></tr><tr><th scope="row"><span class="f-n">2</span> Rojo</th><td>5 V</td></tr><tr><th scope="row"><span class="f-n">3</span> Café o negro</th><td>GND</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Movimiento</dt><dd>De 0 a 180 grados, y se queda ahí</dd></div><div><dt>Voltaje</dt><dd>5 V</dd></div><div><dt>Corriente</dt><dd>Al arrancar pide mucha: puede reiniciar el Arduino</dd></div><div><dt>Orden</dt><dd>Un pulso cada 20 milisegundos: su duración dice el ángulo</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 4</dd></div></dl></div></div>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="servo"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>Naranja al pin 7, rojo a 5 V, café a GND. Para uno solo suele alcanzar el Arduino. Con más de uno, o si se reinicia, usen otra fuente de 5 V <strong>con los GND unidos</strong>.</p>
+<p><strong>El error más común:</strong> girarlo con la mano, a la fuerza, mientras está conectado: se rompen los engranajes, que son de plástico.</p>
+<h2>¿Está buena?</h2>
+<p>Suban el ejemplo <em>Servo &gt; Sweep</em> del Arduino IDE (cambien el pin a 7): debe ir y volver sin trabarse. Si tiembla, casi siempre es falta de corriente.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../guias/02-robot-que-te-sigue.html">Proyecto: Robot que te sigue</a></li><li><a href="../guias/03-piedra-papel-tijera.html">Proyecto: Piedra, papel o tijera</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 277-279 y 283-287</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

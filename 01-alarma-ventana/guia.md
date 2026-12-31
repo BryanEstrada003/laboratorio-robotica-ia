@@ -11,7 +11,7 @@ Ya saben qué es un circuito cerrado. Peguen un pedazo de papel aluminio en el m
 - Abierta: se separan y el pin 2 lee `HIGH`.
 - **Cable cortado: también lee `HIGH`.** Cortar el cable no apaga la alarma, la dispara.
 
-Si el kit trae un sensor magnético (reed), reemplaza al aluminio sin cambiar el código.
+Si consiguen un [sensor magnético (reed)](../estudio/componentes/reed.md), reemplaza al aluminio sin cambiar el código.
 
 ## Piezas
 
@@ -33,11 +33,11 @@ Los números del dibujo son los pasos. Para entender las resistencias, miren la 
 |---|---|---|
 | Aluminio del marco | Pin 2 | |
 | Aluminio de la hoja | GND | |
-| Botón, una pata | Pin 4 | |
-| Botón, pata del otro lado | GND | |
-| Buzzer (+) | Pin 6 | |
+| [Botón](../estudio/componentes/boton.md), una pata | Pin 4 | |
+| Botón, pata en diagonal | GND | |
+| [Buzzer](../estudio/componentes/buzzer.md) (+) | Pin 6 | |
 | Buzzer (−) | GND | |
-| RGB, pata roja | Resistencia de 330 Ω | Pin 11 |
+| [RGB](../estudio/componentes/rgb.md), pata roja | Resistencia de 330 Ω | Pin 11 |
 | RGB, pata verde | Resistencia de 330 Ω | Pin 10 |
 | RGB, pata azul | Resistencia de 330 Ω | Pin 9 |
 | RGB, pata más larga | GND | |
@@ -88,15 +88,35 @@ Cerrar la ventana durante el AVISO **no** detiene la alarma. ¿Por qué conviene
 | Pasa esto | Revisen |
 |---|---|
 | Siempre dice "Cierra la ventana primero" | El aluminio no se toca; prueben uniendo los cables |
-| El botón parece siempre presionado | Está girado: usen patas de lados opuestos |
+| El botón parece siempre presionado | Usan dos patas que ya están unidas por dentro: elijan dos en **diagonal** |
 | Los colores salen cambiados | Intercambien los números de `PIN_ROJO`, `PIN_VERDE` y `PIN_AZUL` |
 | Suena siempre el mismo tono | El buzzer es "activo"; funciona igual como alarma |
 
 ## Retos
 
 - **Explorador:** diseña un soporte para que el aluminio haga contacto siempre. Prueba 20 veces.
-- **Constructor:** agrega la fotorresistencia en A0 para que se arme sola cuando oscurezca.
-- **Mentor:** cambia el botón por una clave secreta de joystick (por ejemplo, izquierda-derecha-arriba).
+- **Constructor:** agrega la [fotorresistencia (LDR)](../estudio/componentes/ldr.md) en A0 para que se arme sola cuando oscurezca.
+- **Mentor:** cambia el botón por una clave secreta de [joystick](../estudio/componentes/joystick.md) (por ejemplo, izquierda-derecha-arriba).
 - **Detectives:** en el *Manual de Introducción*, página 7, el paso 8 dice que la resistencia de 10k va al **positivo**, pero el dibujo la muestra en el **negativo**. ¿Cuál funciona? Pista: ¿qué leería el pin 4 sin presionar el botón?
+
+````profundizar
+### La misma alarma, sin Arduino
+
+¿Se puede tener tiempo para salir y un último aviso **sin programa**? Sí. En *Make: Electronics*, Charles Platt arma una alarma parecida con tres chips temporizadores 555, uno para cada espera.
+
+| Lo que hace | Aquí | Sin Arduino |
+|---|---|---|
+| Tiempo para salir | Estado SALIENDO | Primer 555 |
+| Último aviso | Estado AVISO | Segundo 555 |
+| Sirena | Estado SONANDO | Tercer 555 |
+| Cambiar 10 segundos por 20 | Un número en el código | Cambiar una resistencia o un capacitor |
+| Agregar una clave | Más código | Otro circuito |
+
+El autor cuenta que su primer diseño parecía bueno en el papel y en la protoboard **falló**. Lo rediseñó. Eso también es electrónica.
+
+**Conversen:** ¿cuál elegirían para vender mil alarmas iguales? ¿Y para seguir inventando?
+
+Platt, C. (2021). *Make: Electronics* (3.ª ed.), p. 161-174. En inglés, para Mentor. Usa 9 V: es para leer y comparar, no para copiar.
+````
 
 > Es un proyecto para aprender. No reemplaza un seguro en la ventana ni una alarma comercial. Si suena de verdad, avisen a un adulto; no vayan a investigar.

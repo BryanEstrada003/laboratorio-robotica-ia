@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED RGB | Laboratorio de robótica + IA</title>
+<meta name="description" content="LED RGB: tres led en uno: rojo, verde y azul">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="LED RGB | Laboratorio de robótica + IA">
+<meta property="og:description" content="LED RGB: tres led en uno: rojo, verde y azul">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/rgb.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Los que actúan</p>
+<div data-resumen><h1>LED RGB</h1>
+<p>Son tres LED en una sola cápsula. Mezclando cuánto brilla cada uno salen los demás colores, como en una pantalla.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>LED RGB, con sus partes numeradas</title><path d="M30 36v14M37 36v20M44 36v14M51 36v14" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M26 36V20a14 14 0 0 1 28 0v16z" fill="#eef3f5" stroke="var(--tinta)" stroke-width="2"/><circle cx="34" cy="24" r="4" fill="#ff4b3e"/><circle cx="46" cy="24" r="4" fill="#3b8bff"/><circle cx="40" cy="31" r="4" fill="#2fd36b"/><path d="M23 36h34" stroke="var(--tinta)" stroke-width="2"/><path d="M30 50L14 58" stroke="var(--mas)" stroke-width="1.2"/><circle cx="30" cy="50" r="1.6" fill="var(--mas)"/><circle cx="14" cy="58" r="6.5" class="f-marca"/><text x="14" y="61" class="f-num" text-anchor="middle">1</text><path d="M37 56L31 71" stroke="var(--mas)" stroke-width="1.2"/><circle cx="37" cy="56" r="1.6" fill="var(--mas)"/><circle cx="31" cy="71" r="6.5" class="f-marca"/><text x="31" y="74" class="f-num" text-anchor="middle">2</text><path d="M44 50L49 68" stroke="var(--mas)" stroke-width="1.2"/><circle cx="44" cy="50" r="1.6" fill="var(--mas)"/><circle cx="49" cy="68" r="6.5" class="f-marca"/><text x="49" y="71" class="f-num" text-anchor="middle">3</text><path d="M51 50L66 58" stroke="var(--mas)" stroke-width="1.2"/><circle cx="51" cy="50" r="1.6" fill="var(--mas)"/><circle cx="66" cy="58" r="6.5" class="f-marca"/><text x="66" y="61" class="f-num" text-anchor="middle">4</text></svg></figure><figure><svg viewBox="0 -8 120 76" role="img"><title>Símbolo: LED RGB</title><path d="M5 34h40M75 34h40M45 20v28l30-14zM75 20v28" class="e-cable"/><path d="M58 16l10-11M70 18l10-11" class="e-cable"/><path d="M-7-3L0 0l-7 3z" transform="translate(69 4) rotate(-48)" fill="var(--tinta)"/><path d="M-7-3L0 0l-7 3z" transform="translate(81 6) rotate(-48)" fill="var(--tinta)"/></svg><figcaption>Su símbolo en los planos</figcaption></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Rojo</th><td>Con 330 Ω, al pin 11</td></tr><tr><th scope="row"><span class="f-n">2</span> La más larga (−)</th><td>Cátodo común, a GND</td></tr><tr><th scope="row"><span class="f-n">3</span> Verde</th><td>Con 330 Ω, al pin 10</td></tr><tr><th scope="row"><span class="f-n">4</span> Azul</th><td>Con 330 Ω, al pin 9</td></tr></tbody></table></div><dl class="rasgos"><div><dt>El nuestro</dt><dd>Cátodo común: la pata larga va a GND</dd></div><div><dt>Resistencias</dt><dd>Tres, una por color</dd></div><div><dt>Colores</dt><dd>Se mezclan cambiando el brillo de cada uno</dd></div><div><dt>Pines</dt><dd>Con ~ (PWM): 11, 10 y 9</dd></div><div><dt>¿La tenemos?</dt><dd>Sí; revisen que sea de cátodo común</dd></div></dl></div></div>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="rgb"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>La pata <strong>más larga</strong> a GND y las otras tres, cada una con <strong>su</strong> resistencia de 330 Ω, a los pines 11, 10 y 9.</p>
+<p><strong>El error más común:</strong> una sola resistencia en la pata larga para los tres colores: al mezclar, el brillo de uno cambia el de los otros.</p>
+<h2>¿Está buena?</h2>
+<p>Con 330 Ω, toquen con 5 V cada pata corta, teniendo la larga en GND: debe encender un color por vez. Si no enciende ninguno, puede ser de <strong>ánodo común</strong>: la larga va a 5 V.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../guias/01-alarma-ventana.html">Proyecto: Alarma de ventana</a></li><li><a href="../guias/02-robot-que-te-sigue.html">Proyecto: Robot que te sigue</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Torrente</strong>, p. 34-35 y 322-328</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

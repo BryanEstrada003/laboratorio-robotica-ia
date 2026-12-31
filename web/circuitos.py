@@ -9,6 +9,7 @@ cable puede llevar una lista de esquinas [(x, y), ...] y el lugar de su número:
 
 import html
 
+from componentes import enlace, mini
 from dibujos import T, icono, resistencia_en, valor
 
 # Patas del Arduino dibujado: alto de cada una.
@@ -86,7 +87,7 @@ CIRCUITOS = {
              [("ard.9", "r_azul.a", "azul"), ("r_azul.b", "rgb.b", "azul")]),
             ("Buzzer: la pata **+** al pin **6** y la otra al riel −.",
              [("ard.6", "buzzer.mas", "amarillo"), ("buzzer.menos", "gnd", "negro")]),
-            ("Botón: una pata al pin **4** y la pata **del otro lado** al riel −.",
+            ("Botón: una pata al pin **4** y la que está en **diagonal** al riel −.",
              [("ard.4", "boton.a", "morado"), ("boton.b", "gnd", "negro")]),
             ("Ventana: la tira del **marco** al pin **2** y la de la **hoja** al riel −. Deben tocarse al cerrar.",
              [("ard.2", "aluminio.marco", "celeste"), ("aluminio.hoja", "gnd", "negro")]),
@@ -207,7 +208,7 @@ CIRCUITOS = {
         "piezas": {
             "fuente": _fuente(),
             "protoboard": {"tipo": "protoboard", "nombre": "Protoboard", "kit": True},
-            "u1": {"tipo": "chip", "nombre": "Chip LM358", "rotulo": "LM358", "cuantas": 8, "vcc": "8", "gnd": "4",
+            "u1": {"tipo": "chip", "ficha": "lm358", "nombre": "Chip LM358", "rotulo": "LM358", "cuantas": 8, "vcc": "8", "gnd": "4",
                    "x": 540, "y": 190, "kit": False},
             "ntc": {"tipo": "ntc", "nombre": "NTC de 10 kΩ (sensor de calor)", "x": 350, "y": 110, "kit": True},
             "r1": _r("Resistencia de 4.7 kΩ", 4700, 350, 250),
@@ -406,6 +407,11 @@ def _cable_5v(circuito, rieles, cable, paso):
             f'<text x="{nx}" y="{ny + 4}" class="c-num" text-anchor="middle">{paso}</text></g>')
 
 
+def _tocable(p, dibujo):
+    """La pieza dentro del dibujo también abre su ficha. Fuera del teclado: ahí están las tarjetas de arriba."""
+    return enlace(p.get("ficha", p["tipo"]), dibujo, f' tabindex="-1" aria-label="Ficha: {html.escape(p["nombre"])}"') if dibujo else ""
+
+
 def _dibujar_5v(c):
     rieles = {r[0]: r[1] for r in c["rieles_h"]}
     partes = []
@@ -414,25 +420,25 @@ def _dibujar_5v(c):
                       f'<text x="{x1}" y="{y - 12 if y < 100 else y + 24}" class="c-nota" text-anchor="end">{rotulo}</text>')
     # Los últimos pasos van debajo: así un cable que se une a otro ya puesto no lo corta.
     partes += [_cable_5v(c, rieles, cable, i) for i, (_, cables) in reversed(list(enumerate(c["pasos"], 1))) for cable in cables]
-    partes += [_pieza_5v(p) for p in c["piezas"].values()]
+    partes += [_tocable(p, _pieza_5v(p)) for p in c["piezas"].values()]
     return "".join(partes)
 
 
 def dibujar(nombre):
     c = CIRCUITOS[nombre]
     if "fuente" in c:
-        return (f'<svg class="circuito-dibujo" viewBox="0 0 {c["ancho"]} {c["alto"]}" role="img">'
+        return (f'<svg class="circuito-dibujo" viewBox="0 0 {c["ancho"]} {c["alto"]}" role="group">'
                 f'<title>{html.escape(c["titulo"])}. Los números de los cables son los pasos.</title>{_dibujar_5v(c)}</svg>')
     rieles = {r[0]: r[1] for r in c["rieles"]}
     usadas = {x for _, cables in c["pasos"] for cable in cables for x in cable[:2]}
-    partes = [_arduino(c, usadas)]
+    partes = [_tocable(c["piezas"]["arduino"], _arduino(c, usadas))]
     for _, x, y0, y1, color, rotulo in c["rieles"]:
         partes.append(f'<path d="M{x} {y0}V{y1}" stroke="{COLORES["rojo" if color == "rojo" else "azul"]}" stroke-width="10" stroke-linecap="round" opacity=".55"/>'
                       f'<text x="{x + 12}" y="{y0 + 4}" class="c-nota">{rotulo}</text>')
-    partes += [_pieza(p) for p in c["piezas"].values() if "x" in p]
+    partes += [_tocable(p, _pieza(p)) for p in c["piezas"].values() if "x" in p]
     partes += [_cable(c, rieles, cable, i) for i, (_, cables) in enumerate(c["pasos"], 1) for cable in cables]
     alto = max(c["alto"], 384)
-    return (f'<svg class="circuito-dibujo" viewBox="0 0 {c["ancho"]} {alto}" role="img">'
+    return (f'<svg class="circuito-dibujo" viewBox="0 0 {c["ancho"]} {alto}" role="group">'
             f'<title>{html.escape(c["titulo"])}. Los números de los cables son los pasos.</title>{"".join(partes)}</svg>')
 
 
@@ -448,7 +454,10 @@ def lista_de_piezas(nombre):
         cuantas = f"{cantidad} × " if cantidad and cantidad > 1 else ""
         estado = ('<small class="en-kit">en el kit</small>' if p["kit"]
                   else '<small class="falta">no viene en el kit</small>')
-        tarjetas.append(f'<li>{icono(p["tipo"], ohmios=p.get("ohmios"))}<strong>{cuantas}{html.escape(p["nombre"])}</strong>{estado}</li>')
+        clave = p.get("ficha", p["tipo"])
+        dibujo = icono(p["tipo"], ohmios=p.get("ohmios")) if "ficha" not in p else mini(clave)
+        contenido = f'{dibujo}<strong>{cuantas}{html.escape(p["nombre"])}</strong>'
+        tarjetas.append(f"<li>{enlace(clave, contenido)}{estado}</li>")
     return f'<ul class="piezas">{"".join(tarjetas)}</ul>'
 
 

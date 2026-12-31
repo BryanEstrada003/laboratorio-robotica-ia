@@ -20,14 +20,14 @@ Piensen en el taller 2: la luz de noche encendía poco a poco. ¿Sirve eso para 
 
 Un comparador mira dos voltajes y responde una sola cosa: ¿cuál es mayor?
 
-| Entrada del LM358 | Qué recibe |
+| Entrada del [LM358](../componentes/lm358.md) | Qué recibe |
 |---|---|
 | **+** (pata 3) | El voltaje del sensor. Sube cuando hace más calor |
 | **−** (pata 2) | El límite, que ustedes eligen con el potenciómetro |
 
 Si el sensor supera al límite, la salida (pata 1) sube y enciende el LED. Si no, baja.
 
-El sensor es una **NTC**: una resistencia que **disminuye** cuando se calienta.
+El sensor es una **[NTC](../componentes/ntc.md)**: una resistencia que **disminuye** cuando se calienta.
 
 ### El problema del parpadeo
 
@@ -87,7 +87,7 @@ Donde dos cables se cruzan en el dibujo no se tocan: están unidos solo donde ha
 ## Retos
 
 - **Explorador:** decoren la casita y busquen el mejor lugar para el sensor. ¿En qué lugar reacciona más rápido?
-- **Constructor:** agreguen un buzzer. La pata 1 no tiene fuerza para moverlo: usen un 2N2222, con 1 kΩ entre la pata 1 y la base.
+- **Constructor:** agreguen un [buzzer](../componentes/buzzer.md). La pata 1 no tiene fuerza para moverlo: usen un [2N2222](../componentes/transistor.md), con 1 kΩ entre la pata 1 y la base.
 - **Mentor:** conviértanla en alarma de **frío**. Predigan qué dos piezas hay que intercambiar.
 - **Detectives:** alguien armó todo, pero su LED está encendido con el cuarto fresco y se apaga al calentar la NTC. ¿Qué cables cambió?
 
@@ -127,7 +127,7 @@ Con 470 kΩ la separación sería de unos 0.4 °C. ¿Qué valor daría unos 4 °
 - Funciona con una sola fuente de 5 V. Muchos libros, como el nuestro en la página 341, explican los operacionales con fuente **doble** (+ y −), que otros modelos sí necesitan.
 - Sus entradas trabajan bien hasta unos 3.5 V con esta fuente. No pongan el límite pegado al riel +.
 - El chip trae **dos** amplificadores. En un montaje definitivo, el que no se usa no se deja al aire: se une la pata 6 con la 7 y la 5 se lleva al riel −.
-- Un comparador "de verdad", como el LM393, hace lo mismo más rápido, pero su salida solo sabe bajar: necesita una resistencia hacia el riel +. El módulo sensor de sonido del kit trae uno, con su propio potenciómetro.
+- Un comparador "de verdad", como el LM393, hace lo mismo más rápido, pero su salida solo sabe bajar: necesita una resistencia hacia el riel +. El módulo [sensor de sonido](../componentes/sonido.md) del kit trae uno, con su propio potenciómetro.
 ````
 
 ## Lean en el libro
@@ -140,7 +140,15 @@ Hermosa Donate, A. (2013). *Electrónica aplicada*. Alfaomega / Marcombo.
 | 340 | Lazo abierto, lazo cerrado y realimentación | La de 100 kΩ va a la entrada +. ¿Es realimentación positiva o negativa? |
 | 354 | Sensor de temperatura con NTC | ¿Para qué usa el autor el potenciómetro? |
 
-El libro no explica la histéresis. Para eso: Texas Instruments, [Comparator with Hysteresis Reference Design](https://www.ti.com/lit/pdf/tidu020) (en inglés).
+Torrente, Ó. (2013). *Arduino. Curso práctico de formación*.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 423 a 425 | Termistores | ¿Por qué hace falta otra resistencia para que un Arduino pueda leer la NTC? |
+
+**Para Mentor, en inglés:** *Encyclopedia of Electronic Components*, vol. 3, desde la página 147.
+
+Estos libros no explican la histéresis. Para eso: Texas Instruments, [Comparator with Hysteresis Reference Design](https://www.ti.com/lit/pdf/tidu020) (en inglés).
 
 **Otras fuentes:** [hoja de datos del LM358](https://www.ti.com/lit/gpn/LM358-N) y [termostato analógico con NTC, de Elektor](https://www.elektormagazine.com/articles/build-ntc-based-analog-thermostat), que usa la misma idea para mover un relé. La maqueta es un diseño propio de este laboratorio.
 

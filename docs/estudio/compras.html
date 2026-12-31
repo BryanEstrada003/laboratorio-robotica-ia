@@ -22,7 +22,7 @@
 <link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estatico/estilos.css">
 <script type="module" src="../estatico/sitio.js"></script>
-
+<script type="module" src="../estatico/componentes.js"></script>
 </head>
 <body>
 <header><div class="ancho">
@@ -30,7 +30,7 @@
 <nav aria-label="Principal">
 <a href="../index.html#ruta">Ruta</a>
 <a href="../estudio/index.html">Índice</a>
-<a href="../estudio/compras.html">Compras</a>
+<a href="../componentes/index.html">Componentes</a>
 <a href="../index.html#demos">Demos</a>
 <a href="../guias/banco-de-ideas.html">Más ideas</a>
 <a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
@@ -51,17 +51,17 @@
 </thead>
 <tbody>
 <tr>
-<td><span class="pieza-fila"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="20" y="3" width="40" height="54" rx="5" fill="#f2b01d" stroke="var(--tinta)" stroke-width="2"/><rect x="25" y="9" width="30" height="14" fill="#cfe8c4" stroke="#1a1a1a"/><text x="28" y="20" font-size="10" fill="#10161a" font-family="monospace">5.00</text><circle cx="40" cy="36" r="9" fill="#232a30"/><path d="M40 36v-8" stroke="#fff" stroke-width="2"/><circle cx="31" cy="51" r="3" fill="#1a1a1a"/><circle cx="49" cy="51" r="3" fill="#d3342a"/></svg><span>Multímetro</span></span></td>
+<td><span class="pieza-fila"><a href="../componentes/multimetro.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="20" y="3" width="40" height="54" rx="5" fill="#f2b01d" stroke="var(--tinta)" stroke-width="2"/><rect x="25" y="9" width="30" height="14" fill="#cfe8c4" stroke="#1a1a1a"/><text x="28" y="20" font-size="10" fill="#10161a" font-family="monospace">5.00</text><circle cx="40" cy="36" r="9" fill="#232a30"/><path d="M40 36v-8" stroke="#fff" stroke-width="2"/><circle cx="31" cy="51" r="3" fill="#1a1a1a"/><circle cx="49" cy="51" r="3" fill="#d3342a"/></svg><span>Multímetro</span></a></span></td>
 <td>1</td>
 <td>Lección 1 y encontrar fallas en todo lo demás. Uno sencillo alcanza</td>
 </tr>
 <tr>
-<td><span class="pieza-fila"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M30 36v20M40 36v20M50 36v20" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 36V22a16 16 0 0 1 32 0v14z" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/></svg><span>Transistor 2N2222 (PN2222A o P2N2222A)</span></span></td>
+<td><span class="pieza-fila"><a href="../componentes/transistor.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M30 36v20M40 36v20M50 36v20" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 36V22a16 16 0 0 1 32 0v14z" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/></svg><span>Transistor 2N2222 (PN2222A o P2N2222A)</span></a></span></td>
 <td>5</td>
 <td>Taller 2 y más adelante el relé. Son delicados: conviene tener repuesto</td>
 </tr>
 <tr>
-<td><span class="pieza-fila"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M18 20H8M18 30H8M18 40H8M62 20h10M62 30h10M62 40h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="18" y="10" width="44" height="40" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M34 10a6 6 0 0 0 12 0" fill="#8a979e"/><circle cx="25" cy="18" r="2.5" fill="#fff"/></svg><span>LM358, de 8 patas para protoboard (DIP)</span></span></td>
+<td><span class="pieza-fila"><a href="../componentes/lm358.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="24" y="2" width="32" height="56" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M35 2a5 5 0 0 0 10 0" fill="#8a979e"/><text x="40" y="33" class="c-pin" text-anchor="middle" style="font-size:7px">LM358</text><path d="M24 9H14M56 9h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 23H14M56 23h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 37H14M56 37h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 51H14M56 51h10" stroke="#8a979e" stroke-width="3" fill="none"/></svg><span>LM358, de 8 patas para protoboard (DIP)</span></a></span></td>
 <td>2</td>
 <td>Taller 3</td>
 </tr>
@@ -120,7 +120,7 @@
 <td>Taller 8. Es más cómodo que la ESP32-CAM: tiene más pines libres y USB propio</td>
 </tr>
 <tr>
-<td><span class="pieza-fila"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="4" fill="#1a1a1a" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="16" width="24" height="24" rx="3" fill="#4a555c"/><circle cx="40" cy="28" r="7" fill="#10161a" stroke="#76b0ff" stroke-width="2"/><rect x="58" y="38" width="8" height="6" fill="#fff"/></svg><span>Base USB para la ESP32-CAM (ESP32-CAM-MB)</span></span></td>
+<td><span class="pieza-fila"><a href="../componentes/esp32cam.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="4" fill="#1a1a1a" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="16" width="24" height="24" rx="3" fill="#4a555c"/><circle cx="40" cy="28" r="7" fill="#10161a" stroke="#76b0ff" stroke-width="2"/><rect x="58" y="38" width="8" height="6" fill="#fff"/></svg><span>Base USB para la ESP32-CAM (ESP32-CAM-MB)</span></a></span></td>
 <td>1</td>
 <td>Proyecto 5, parte avanzada</td>
 </tr>
@@ -140,7 +140,7 @@
 <li class="casilla"><label><input type="checkbox" data-casilla="estudio-compras:2ca18f18"><span>El relé: ¿viene montado en una placa o es solo la caja azul?</span></label></li>
 </ul>
 <blockquote>
-<p><strong>Para probar el buzzer:</strong> pongan una resistencia de 100 Ω en serie y conéctenlo <strong>solo un instante</strong>. Si es pasivo no va a sonar seguido, y dejarlo conectado puede calentarlo.</p>
+<p><strong>Para probar el <a href="../componentes/buzzer.html">buzzer</a>:</strong> pongan una resistencia de 100 Ω en serie y conéctenlo <strong>solo un instante</strong>. Si es pasivo no va a sonar seguido, y dejarlo conectado puede calentarlo.</p>
 </blockquote>
 
 <nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="../index.html#ruta">Volver a la ruta</a></nav>

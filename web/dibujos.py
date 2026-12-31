@@ -72,7 +72,8 @@ ICONOS = {
     "servo": (f'<rect x="10" y="22" width="48" height="28" rx="3" fill="#2463c2" {T}/>'
               f'<rect x="38" y="12" width="14" height="10" fill="#2463c2" {T}/>'
               f'<path d="M45 12l26-6 2 8-28 6z" fill="var(--hoja)" {T}/>'
-              '<path d="M10 30H2M10 36H2" stroke="#ef7d1a" stroke-width="3"/><path d="M10 42H2" stroke="#d3342a" stroke-width="3"/>'),
+              '<path d="M10 30H2" stroke="#ef7d1a" stroke-width="3"/><path d="M10 36H2" stroke="#d3342a" stroke-width="3"/>'
+              '<path d="M10 42H2" stroke="#7a4a21" stroke-width="3"/>'),
     "joystick": _placa("#232a30", '<circle cx="40" cy="30" r="15" fill="#4a555c"/><circle cx="40" cy="30" r="8" fill="#10161a"/>'
                        '<path d="M40 11l-4 6h8zM40 49l-4-6h8zM21 30l6-4v8zM59 30l-6-4v8z" fill="#fff"/>'),
     "esp32cam": _placa("#1a1a1a", '<rect x="28" y="16" width="24" height="24" rx="3" fill="#4a555c"/>'
@@ -129,6 +130,23 @@ ICONOS = {
                 '<path d="M40 11q-7 9 0 13q7-4 0-13" fill="#fff"/>'),
     "bomba": (f'<path d="M56 24h12V8" fill="none" stroke="#76b0ff" stroke-width="7"/><rect x="12" y="16" width="46" height="32" rx="8" fill="#dde3e6" {T}/>'
               '<circle cx="35" cy="32" r="9" fill="#2463c2"/><path d="M12 40H2" stroke="#d3342a" stroke-width="3"/>'),
+    "lm35": f'<path d="M30 36v20M40 36v20M50 36v20" {PATA}/><path d="M24 36V22a16 16 0 0 1 32 0v14z" fill="#232a30" {T}/>'
+            '<text x="40" y="30" font-size="9" fill="#fff" text-anchor="middle" font-family="monospace">LM35</text>',
+    "sonido": _placa("#c9352b", '<circle cx="22" cy="30" r="11" fill="#c4ccd0" stroke="#1a1a1a"/><circle cx="22" cy="30" r="7" fill="#1a1a1a"/>'
+                     '<rect x="42" y="18" width="14" height="14" fill="#2463c2"/><circle cx="49" cy="25" r="4" fill="#e0b64a"/><path d="M62 18h8M62 26h8M62 34h8M62 42h8" stroke="#e0b64a" stroke-width="3"/>'),
+    "inclinacion": (f'<path d="M35 42v14M45 42v14" {PATA}/><rect x="28" y="6" width="24" height="36" rx="5" fill="#d9b06f" {T}/>'
+                    '<circle cx="40" cy="34" r="6" fill="#c4ccd0" stroke="#1a1a1a"/>'),
+    "agua": _placa("#c9352b", '<path d="M16 17h32M16 23h32M16 29h32M16 35h32M16 41h32" stroke="#e0b64a" stroke-width="2.5"/>'
+                   '<path d="M62 20h10M62 30h10M62 40h10" stroke="#c4ccd0" stroke-width="3"/>'),
+    "infrarrojo": (f'<path d="M14 40v14M22 40v14M30 40v14" {PATA}/><rect x="8" y="14" width="28" height="27" rx="4" fill="#232a30" {T}/><circle cx="22" cy="27" r="8" fill="#4a555c"/>'
+                   f'<rect x="48" y="4" width="24" height="52" rx="4" fill="#dde3e6" {T}/>'
+                   + "".join(f'<circle cx="{54 + i * 6}" cy="{12 + j * 9}" r="2.3" fill="{"#d3342a" if j == 0 and i == 0 else "#232a30"}"/>' for i in range(3) for j in range(5))),
+    "motor": (f'<path d="M8 24q-6 0-6-8M8 36q-6 0-6 8" fill="none" stroke="#d3342a" stroke-width="3"/><rect x="8" y="14" width="46" height="32" rx="8" fill="#c4ccd0" {T}/>'
+              f'<rect x="54" y="26" width="18" height="8" fill="#8a979e" {T}/><path d="M18 14v32" stroke="#8a979e" stroke-width="3"/>'),
+    "pasoapaso": (f'<path d="M20 52v6M26 52v6M32 52v6M38 52v6" stroke="#ef7d1a" stroke-width="3"/><circle cx="40" cy="30" r="24" fill="#c4ccd0" {T}/>'
+                  f'<circle cx="40" cy="18" r="6" fill="#e0b64a" {T}/><path d="M6 30h10M64 30h10" stroke="#8a979e" stroke-width="7"/><rect x="28" y="38" width="24" height="16" fill="#2463c2" {T}/>'),
+    "display": (f'<rect x="20" y="3" width="40" height="54" rx="3" fill="#232a30" {T}/><path d="M31 11h18M31 30h18M31 49h18" stroke="#ff4b3e" stroke-width="4.5"/>'
+                '<path d="M29 14v13M51 14v13M51 33v13" stroke="#ff4b3e" stroke-width="4.5"/><path d="M29 33v13" stroke="#4a555c" stroke-width="4.5"/>'),
     "esp32": _placa("#1a1a1a", '<rect x="26" y="15" width="30" height="24" rx="2" fill="#c4ccd0"/>'
                     '<path d="M30 20h4v5h4v-5h4v5h4v-5h5" fill="none" stroke="#4a555c" stroke-width="2"/>'
                     '<rect x="2" y="23" width="12" height="12" fill="#c4ccd0"/>'

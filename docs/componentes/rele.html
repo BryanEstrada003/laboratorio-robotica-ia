@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relé SRD-05VDC | Laboratorio de robótica + IA</title>
+<meta name="description" content="Relé SRD-05VDC: un interruptor que mueve un imán">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Relé SRD-05VDC | Laboratorio de robótica + IA">
+<meta property="og:description" content="Relé SRD-05VDC: un interruptor que mueve un imán">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/rele.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Los que actúan</p>
+<div data-resumen><h1>Relé SRD-05VDC</h1>
+<p>Un imán eléctrico mueve un interruptor de verdad. Así una señal pequeña enciende algo más grande.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Relé SRD-05VDC, con sus partes numeradas</title><rect x="8" y="10" width="64" height="40" rx="4" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><rect x="14" y="14" width="34" height="32" fill="#3b8bff" stroke="#fff"/><rect x="56" y="16" width="12" height="28" fill="#2e9e4f"/><circle cx="62" cy="21" r="3" fill="#c4ccd0"/><circle cx="62" cy="30" r="3" fill="#c4ccd0"/><circle cx="62" cy="39" r="3" fill="#c4ccd0"/></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row">Bobina (2 patas)</th><td>Las que mueven el imán</td></tr><tr><th scope="row">COM</th><td>El común</td></tr><tr><th scope="row">NO</th><td>Abierto hasta que el relé se activa</td></tr><tr><th scope="row">NC</th><td>Cerrado hasta que el relé se activa</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Bobina</dt><dd>5 V y unos 70 a 90 mA: un pin no alcanza</dd></div><div><dt>Aísla</dt><dd>La bobina y los contactos no se tocan</dd></div><div><dt>Suelto necesita</dt><dd>Transistor y diodo. En módulo ya los trae</dd></div><div><dt>Regla de la casa</dt><dd>Nunca a la corriente de la pared</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 1</dd></div></dl></div></div>
+<h2>Cómo se conecta</h2>
+<p>Si está en módulo: VCC, GND e IN. Si está <strong>suelto</strong>, necesita un transistor y un diodo: su bobina pide más de lo que da un pin.</p>
+<p><strong>El error más común:</strong> conectar la bobina directo a un pin. O usarlo con la corriente de la pared: <strong>aquí no se hace</strong>.</p>
+
+<h2>Se usa en</h2>
+<p>Todavía en ningún paso de la ruta. Sirve para inventar proyectos propios.</p>
+<h2>Lean en los libros</h2>
+<p><strong>Platt</strong>, p. 61-65 (en inglés, Mentor)</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

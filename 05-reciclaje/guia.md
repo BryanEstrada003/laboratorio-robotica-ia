@@ -3,6 +3,16 @@
 **Meta:** la cámara reconoce tapa, papel o vacío y una compuerta manda cada objeto a su caja.
 **Nuevo:** redes neuronales para imágenes y pasar la IA de la PC a una placa.
 
+## ¿Necesito IA para esto?
+
+Hagan su apuesta antes de mirar.
+
+```respuesta
+**Con una cámara, sí.** ¿Cómo escribirían la regla de "papel arrugado"? Cada vez se ve distinto, pero ustedes lo reconocen en un parpadeo.
+
+Pero cambien la pregunta: si solo quisieran separar **metal** de papel, alcanzaría con ver si deja pasar la corriente, como el aluminio de la alarma. Antes de usar IA, busquen si hay algo más simple que medir.
+```
+
 ## Preparación
 
 El robot del proyecto 2, con una rampa de cartón y el servo moviendo una compuerta: **tapa a 40°, reposo a 90° y papel a 140°**. La cámara mira desde arriba, fija, siempre al mismo lugar.
@@ -14,6 +24,8 @@ uv run python 05-reciclaje/capturar.py
 ```
 
 **1** papel, **2** tapa, **3** vacío. Unas 25 fotos de cada uno por sesión y **al menos 3 sesiones** (cerrar y volver a ejecutar) cambiando luz, fondo y objetos. Solo objetos: nada de caras ni manos.
+
+**Miren sus datos antes de entrenar.** Abran la carpeta `05-reciclaje/datos` y pasen las fotos una por una. Borren las movidas, las vacías que dicen "tapa" y las que tienen una mano. ¿Todas las tapas son rojas? Entonces la IA puede aprender "rojo" en vez de "tapa".
 
 ## Paso 2: entrenar
 
@@ -38,7 +50,7 @@ Si está poco segura, **no hace nada**. Una buena IA también sabe decir "no sé
 
 ## Paso 4 (avanzado): la IA dentro de la ESP32-CAM
 
-Lo dirige quien tenga el rol de Mentor.
+Lo dirige quien tenga el rol de Mentor. Antes, miren la ficha de la [ESP32-CAM](../estudio/componentes/esp32cam.md).
 
 **Preparar el Arduino IDE** (libera varios GB antes):
 1. *Preferencias > URL adicionales:* `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
@@ -88,6 +100,22 @@ Lo dirige quien tenga el rol de Mentor.
 | Siempre dice "vacio" | El objeto debe ocupar buena parte del cuadro |
 | La ESP32-CAM se reinicia sola | Casi siempre es la alimentación: otro cable o fuente |
 | No entra en modo de carga | GPIO0 a GND y presionar RESET (si no usan la base USB) |
+
+## Lean en el libro
+
+Torrente, Ó. (2013). *Arduino. Curso práctico de formación*.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 277 a 279 | Los servomotores | La compuerta empuja objetos: ¿por qué eso cambia cuánta corriente pide el servo? |
+
+**Para Mentor, en inglés:** Warden, P. y Situnayake, D. (2020). *TinyML*. O'Reilly. Usa otra placa: lean las ideas, no copien el código.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 397 y 398 | Miren los datos (*Look at the Data*) | Según el autor, ¿en qué se va más tiempo: en los datos o en el diseño de la red? |
+| 404 y 405 | Cuantizar (*Quantization*) | Al guardar los pesos en 8 bits, ¿cuánto se achica el modelo? |
+
 
 ## Retos
 

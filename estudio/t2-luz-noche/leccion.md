@@ -16,7 +16,7 @@ Hagan su apuesta antes de mirar.
 
 ## La idea nueva: el transistor es un botón que aprieta la electricidad
 
-Un transistor tiene tres patas:
+Un [transistor](../componentes/transistor.md) tiene tres patas:
 
 | Pata | Qué hace |
 |---|---|
@@ -26,7 +26,7 @@ Un transistor tiene tres patas:
 
 **Poca corriente en la base controla mucha más corriente entre colector y emisor.** El sensor no tiene fuerza para encender bien el LED, pero sí para apretar ese botón.
 
-El sensor es una **LDR**: una resistencia que cambia con la luz. Con mucha luz tiene poca resistencia; a oscuras, mucha.
+El sensor es una **[LDR](../componentes/ldr.md)**: una resistencia que cambia con la luz. Con mucha luz tiene poca resistencia; a oscuras, mucha.
 
 - **De día:** la LDR deja pasar fácil la corriente hacia el riel −. Casi nada llega a la base y el LED queda apagado.
 - **De noche:** la LDR se cierra. La corriente se va por la base y el LED enciende.
@@ -50,7 +50,7 @@ t2-luz-noche
 ## Prueben y anoten
 
 1. Tapen la LDR con el dedo y destápenla.
-2. Giren el potenciómetro hasta que el LED quede apagado con la luz del cuarto.
+2. Giren el [potenciómetro](../componentes/potenciometro.md) hasta que el LED quede apagado con la luz del cuarto.
 3. Acerquen la mano **muy despacio** y miren bien el LED.
 
 | Situación | ¿Qué creen que pasará? | ¿Qué pasó? |
@@ -121,6 +121,14 @@ Hermosa Donate, A. (2013). *Electrónica aplicada*. Alfaomega / Marcombo.
 |---|---|---|
 | 204 y 205 | Células fotoconductoras (LDR) | ¿Entre qué valores cambió la LDR que midió el autor? |
 | 249 y 250 | El transistor saturado y el encendido de un LED | En el circuito del libro, ¿el LED enciende con el interruptor abierto o cerrado? ¿Por qué? |
+
+Torrente, Ó. (2013). *Arduino. Curso práctico de formación*.
+
+| Páginas | Busquen | Pregunta para responder al leer |
+|---|---|---|
+| 40 a 42 | Transistores: corte, activo y saturación | Cuando el LED queda a medias, ¿en cuál de los tres modos está? |
+
+**Para Mentor, en inglés:** Platt, *Make: Electronics* (2021), experimento 10, desde la página 87. Usa 9 V y otro transistor: lean la idea, no copien el circuito.
 
 **Otras fuentes:** [luz de noche en Build Electronic Circuits](https://www.build-electronic-circuits.com/night-light-circuit/) (en inglés), con la misma idea y otros valores. Hojas de datos de onsemi: [PN2222A](https://www.onsemi.com/pdf/datasheet/pn2222a-d.pdf) y [P2N2222A](https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf).
 
