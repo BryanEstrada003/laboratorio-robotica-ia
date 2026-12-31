@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltaje, corriente y resistencia | Laboratorio de robótica + IA</title>
+<meta name="description" content="Lección 1: Voltaje, corriente y resistencia">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Voltaje, corriente y resistencia | Laboratorio de robótica + IA">
+<meta property="og:description" content="Lección 1: Voltaje, corriente y resistencia">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estudio/01-ohm.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/pasos.js"></script>
+<script type="module" src="../estatico/simuladores.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Estudiar</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia leccion">
+<h1>Lección 1. Voltaje, corriente y resistencia</h1>
+<p><strong>Acompaña a:</strong> la <a href="../guias/01-alarma-ventana.html">alarma de ventana</a>. Al terminar sabrán por qué el LED lleva una resistencia de 330 Ω.</p>
+<h2>Pregunta para empezar</h2>
+<p>Si conectan tres resistencias distintas a los mismos 5 V, ¿por cuál pasa más corriente? Anoten su apuesta.</p>
+<h2>La idea clave</h2>
+<p>Imaginen agua en mangueras:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Electricidad</th>
+<th>Se mide en</th>
+<th>En el agua sería</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Voltaje</strong> (V)</td>
+<td>voltios, V</td>
+<td>la presión</td>
+<td>El empujón que mueve las cargas. Siempre se mide <strong>entre dos puntos</strong></td>
+</tr>
+<tr>
+<td><strong>Corriente</strong> (I)</td>
+<td>amperios, A (o mA)</td>
+<td>el caudal</td>
+<td>Cuántas cargas pasan cada segundo</td>
+</tr>
+<tr>
+<td><strong>Resistencia</strong> (R)</td>
+<td>ohmios, Ω</td>
+<td>una parte angosta</td>
+<td>Cuánto se opone al paso</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ley de Ohm:</strong> <code>I = V / R</code>. Más voltaje, más corriente. Más resistencia, menos corriente.</p>
+<blockquote>
+<p>La analogía tiene límites. Un cable cortado no derrama nada: sin camino de vuelta, no circula corriente en ninguna parte del circuito. Y las cargas ya están dentro del cable: la fuente no las fabrica, las empuja.</p>
+</blockquote>
+<p><strong>Leyes de Kirchhoff:</strong></p>
+<ul>
+<li><strong>De corrientes:</strong> lo que entra a una unión es igual a lo que sale.</li>
+<li><strong>De voltajes:</strong> al recorrer un camino cerrado, las caídas suman lo mismo que la fuente.</li>
+</ul>
+<h2>Experimenten</h2>
+<p>Antes de mover algo, digan qué creen que va a pasar.</p>
+<div class="simulador" id="sim-ohm">
+<noscript><p>El simulador necesita JavaScript. A 5 V con 1 kΩ, 4.7 kΩ y 39 kΩ: en paralelo la fuente entrega 6.19 mA; en serie, 0.112 mA.</p></noscript>
+<div class="sim-controles" hidden>
+<label class="campo">Voltaje de la fuente: <strong id="ohm-v-texto"></strong>
+<input type="range" id="ohm-v" min="0" max="12" step="0.5" value="5"></label>
+<div class="selectores"><label>R1 <select><option value="220">220 Ω</option><option value="330">330 Ω</option><option value="1000" selected>1 kΩ</option><option value="4700">4.7 kΩ</option><option value="10000">10 kΩ</option><option value="39000">39 kΩ</option></select></label><label>R2 <select><option value="220">220 Ω</option><option value="330">330 Ω</option><option value="1000">1 kΩ</option><option value="4700" selected>4.7 kΩ</option><option value="10000">10 kΩ</option><option value="39000">39 kΩ</option></select></label><label>R3 <select><option value="220">220 Ω</option><option value="330">330 Ω</option><option value="1000">1 kΩ</option><option value="4700">4.7 kΩ</option><option value="10000">10 kΩ</option><option value="39000" selected>39 kΩ</option></select></label></div>
+<fieldset><legend>Conexión</legend>
+<label><input type="radio" name="modo" value="paralelo" checked> Paralelo</label>
+<label><input type="radio" name="modo" value="serie"> Serie</label></fieldset>
+<p class="esquema" data-modo="paralelo"><svg viewBox="0 0 370 140" role="img"><title>Circuito en paralelo</title><path d="M30 52V20H290M30 88V120H290M110 20V120M200 20V120M290 20V120" class="e-cable"/><circle cx="30" cy="70" r="18" class="e-r"/><text x="30" y="75" text-anchor="middle">V</text><rect x="101" y="48" width="18" height="44" class="e-r"/><text x="124" y="75">R1</text><rect x="191" y="48" width="18" height="44" class="e-r"/><text x="214" y="75">R2</text><rect x="281" y="48" width="18" height="44" class="e-r"/><text x="304" y="75">R3</text></svg></p>
+<p class="esquema" data-modo="serie" hidden><svg viewBox="0 0 370 140" role="img"><title>Circuito en serie</title><path d="M30 52V30H340V110H30V88" class="e-cable"/><circle cx="30" cy="70" r="18" class="e-r"/><text x="30" y="75" text-anchor="middle">V</text><rect x="83" y="21" width="44" height="18" class="e-r"/><text x="97" y="15">R1</text><rect x="163" y="21" width="44" height="18" class="e-r"/><text x="177" y="15">R2</text><rect x="243" y="21" width="44" height="18" class="e-r"/><text x="257" y="15">R3</text></svg></p>
+<div class="tabla"><div class="tabla"><table><thead><tr><th>Pieza</th><th>Voltaje</th><th>Corriente</th><th>Potencia</th></tr></thead>
+<tbody id="ohm-tabla"></tbody></table></div></div>
+<div aria-live="polite"><p class="lectura" id="ohm-total"></p><p id="ohm-corrientes"></p><p id="ohm-voltajes"></p></div>
+</div></div><h2>Práctica A: en paralelo</h2>
+<p>Basada en la práctica de Ley de Ohm y Kirchhoff de un curso de Fundamentos de Electricidad, adaptada de 10 V a los 5 V del Arduino.</p>
+<ul class="piezas"><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="4" fill="#1d7a99" stroke="var(--tinta)" stroke-width="2"/><rect x="2" y="14" width="18" height="14" fill="#c4ccd0" stroke="var(--tinta)"/><rect x="30" y="32" width="34" height="9" fill="#1a1a1a"/><path d="M28 15h40M14 45h52" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="3 2"/></svg><strong>Arduino UNO (solo como fuente de 5 V)</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="6" y="6" width="68" height="48" rx="4" fill="var(--hoja)" stroke="var(--tinta)" stroke-width="2"/><path d="M10 12h60" stroke="var(--mas)" stroke-width="2"/><path d="M10 48h60" stroke="var(--menos)" stroke-width="2"/><circle cx="14.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="39.2" r="1.6" fill="var(--suave)"/></svg><strong>Protoboard</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 30h10M58 30h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="22" y="23" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="23" width="4" height="14" fill="#7a4a21"/><rect x="35" y="23" width="4" height="14" fill="#1a1a1a"/><rect x="42" y="23" width="4" height="14" fill="#d3342a"/><rect x="51" y="23" width="3" height="14" fill="#c9a227"/></svg><strong>Resistencia de 1 kΩ</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 30h10M58 30h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="22" y="23" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="23" width="4" height="14" fill="#f2cf1d"/><rect x="35" y="23" width="4" height="14" fill="#8a45b5"/><rect x="42" y="23" width="4" height="14" fill="#d3342a"/><rect x="51" y="23" width="3" height="14" fill="#c9a227"/></svg><strong>Resistencia de 4.7 kΩ</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 30h10M58 30h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="22" y="23" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="23" width="4" height="14" fill="#ef7d1a"/><rect x="35" y="23" width="4" height="14" fill="#ffffff"/><rect x="42" y="23" width="4" height="14" fill="#ef7d1a"/><rect x="51" y="23" width="3" height="14" fill="#c9a227"/></svg><strong>Resistencia de 39 kΩ</strong><small class="en-kit">en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="20" y="3" width="40" height="54" rx="5" fill="#f2b01d" stroke="var(--tinta)" stroke-width="2"/><rect x="25" y="9" width="30" height="14" fill="#cfe8c4" stroke="#1a1a1a"/><text x="28" y="20" font-size="10" fill="#10161a" font-family="monospace">5.00</text><circle cx="40" cy="36" r="9" fill="#232a30"/><path d="M40 36v-8" stroke="#fff" stroke-width="2"/><circle cx="31" cy="51" r="3" fill="#1a1a1a"/><circle cx="49" cy="51" r="3" fill="#d3342a"/></svg><strong>Multímetro</strong><small class="falta">no viene en el kit</small></li><li><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M10 44C20 0 45 60 70 16" fill="none" stroke="var(--mas)" stroke-width="4"/><path d="M10 16C35 0 45 70 70 44" fill="none" stroke="var(--menos)" stroke-width="4"/><path d="M10 44v10M70 16V6M10 16V6M70 44v10" stroke="#8a979e" stroke-width="3" fill="none"/></svg><strong>Cables jumper</strong><small class="en-kit">en el kit</small></li></ul><p>Si no tienen la de 39 kΩ, usen otra y calculen con su valor.</p>
+<div class="armado" data-armado><figure class="lienzo" tabindex="0" aria-label="Dibujo del armado"><svg class="circuito-dibujo" viewBox="0 0 780 384" role="img"><title>Tres resistencias en paralelo. Los números de los cables son los pasos.</title><g class="c-arduino"><rect x="60" y="30" width="180" height="320" rx="10" fill="#1d7a99" stroke="var(--tinta)" stroke-width="2"/><rect x="115" y="14" width="70" height="44" rx="3" fill="#c4ccd0" stroke="var(--tinta)" stroke-width="2"/><rect x="120" y="190" width="42" height="130" fill="#1a1a1a"/><text x="150" y="120" class="c-placa" text-anchor="middle">ARDUINO</text><text x="150" y="140" class="c-placa" text-anchor="middle">UNO</text><circle cx="240" cy="60" r="5" fill="#1a1a1a"/><text x="228" y="64" class="c-pin" text-anchor="end">GND</text><circle cx="240" cy="82" r="5" fill="#1a1a1a"/><text x="228" y="86" class="c-pin" text-anchor="end">13</text><circle cx="240" cy="104" r="5" fill="#1a1a1a"/><text x="228" y="108" class="c-pin" text-anchor="end">12</text><circle cx="240" cy="126" r="5" fill="#1a1a1a"/><text x="228" y="130" class="c-pin" text-anchor="end">11</text><circle cx="240" cy="148" r="5" fill="#1a1a1a"/><text x="228" y="152" class="c-pin" text-anchor="end">10</text><circle cx="240" cy="170" r="5" fill="#1a1a1a"/><text x="228" y="174" class="c-pin" text-anchor="end">9</text><circle cx="240" cy="192" r="5" fill="#1a1a1a"/><text x="228" y="196" class="c-pin" text-anchor="end">8</text><circle cx="240" cy="220" r="5" fill="#1a1a1a"/><text x="228" y="224" class="c-pin" text-anchor="end">7</text><circle cx="240" cy="242" r="5" fill="#1a1a1a"/><text x="228" y="246" class="c-pin" text-anchor="end">6</text><circle cx="240" cy="264" r="5" fill="#1a1a1a"/><text x="228" y="268" class="c-pin" text-anchor="end">5</text><circle cx="240" cy="286" r="5" fill="#1a1a1a"/><text x="228" y="290" class="c-pin" text-anchor="end">4</text><circle cx="240" cy="308" r="5" fill="#1a1a1a"/><text x="228" y="312" class="c-pin" text-anchor="end">3</text><circle cx="240" cy="330" r="5" fill="#1a1a1a"/><text x="228" y="334" class="c-pin" text-anchor="end">2</text><circle cx="60" cy="150" r="5" fill="#1a1a1a"/><text x="72" y="154" class="c-pin">5V</text></g><path d="M380 40V300" stroke="#e0392e" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="392" y="44" class="c-nota">riel +</text><path d="M660 40V300" stroke="#2f7ae0" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="672" y="44" class="c-nota">riel −</text><path d="M492 90h10M538 90h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="502" y="83" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="508" y="83" width="4" height="14" fill="#7a4a21"/><rect x="515" y="83" width="4" height="14" fill="#1a1a1a"/><rect x="522" y="83" width="4" height="14" fill="#d3342a"/><rect x="531" y="83" width="3" height="14" fill="#c9a227"/><text x="520" y="79" class="c-nota" text-anchor="middle">1 kΩ</text><path d="M492 170h10M538 170h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="502" y="163" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="508" y="163" width="4" height="14" fill="#f2cf1d"/><rect x="515" y="163" width="4" height="14" fill="#8a45b5"/><rect x="522" y="163" width="4" height="14" fill="#d3342a"/><rect x="531" y="163" width="3" height="14" fill="#c9a227"/><text x="520" y="159" class="c-nota" text-anchor="middle">4.7 kΩ</text><path d="M492 250h10M538 250h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="502" y="243" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="508" y="243" width="4" height="14" fill="#ef7d1a"/><rect x="515" y="243" width="4" height="14" fill="#ffffff"/><rect x="522" y="243" width="4" height="14" fill="#ef7d1a"/><rect x="531" y="243" width="3" height="14" fill="#c9a227"/><text x="520" y="239" class="c-nota" text-anchor="middle">39 kΩ</text><g class="cable" data-paso="1"><path d="M60 150H16V11H380V40" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="150" r="4" fill="#e0392e"/><circle cx="198.0" cy="11" r="9" class="c-marca" stroke="#e0392e"/><text x="198.0" y="15" class="c-num" text-anchor="middle">1</text></g><g class="cable" data-paso="1"><path d="M240 60H270V14H660V40" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="240" cy="60" r="4" fill="var(--tinta)"/><circle cx="465.0" cy="14" r="9" class="c-marca" stroke="var(--tinta)"/><text x="465.0" y="18" class="c-num" text-anchor="middle">1</text></g><g class="cable" data-paso="2"><path d="M380 90H492" fill="none" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="380" cy="90" r="4" fill="#d99a00"/><circle cx="436.0" cy="90" r="9" class="c-marca" stroke="#d99a00"/><text x="436.0" y="94" class="c-num" text-anchor="middle">2</text></g><g class="cable" data-paso="2"><path d="M548 90H660" fill="none" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="548" cy="90" r="4" fill="#d99a00"/><circle cx="604.0" cy="90" r="9" class="c-marca" stroke="#d99a00"/><text x="604.0" y="94" class="c-num" text-anchor="middle">2</text></g><g class="cable" data-paso="3"><path d="M380 170H492" fill="none" stroke="#1f9e52" stroke-width="4" stroke-linejoin="round"/><circle cx="380" cy="170" r="4" fill="#1f9e52"/><circle cx="436.0" cy="170" r="9" class="c-marca" stroke="#1f9e52"/><text x="436.0" y="174" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="3"><path d="M548 170H660" fill="none" stroke="#1f9e52" stroke-width="4" stroke-linejoin="round"/><circle cx="548" cy="170" r="4" fill="#1f9e52"/><circle cx="604.0" cy="170" r="9" class="c-marca" stroke="#1f9e52"/><text x="604.0" y="174" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="4"><path d="M380 250H492" fill="none" stroke="#8a45b5" stroke-width="4" stroke-linejoin="round"/><circle cx="380" cy="250" r="4" fill="#8a45b5"/><circle cx="436.0" cy="250" r="9" class="c-marca" stroke="#8a45b5"/><text x="436.0" y="254" class="c-num" text-anchor="middle">4</text></g><g class="cable" data-paso="4"><path d="M548 250H660" fill="none" stroke="#8a45b5" stroke-width="4" stroke-linejoin="round"/><circle cx="548" cy="250" r="4" fill="#8a45b5"/><circle cx="604.0" cy="250" r="9" class="c-marca" stroke="#8a45b5"/><text x="604.0" y="254" class="c-num" text-anchor="middle">4</text></g></svg></figure><ol class="armado-pasos"><li data-paso="1">Con el USB desconectado: <strong>5V</strong> al riel + (línea roja) y <strong>GND</strong> al riel − (línea azul).</li><li data-paso="2">Resistencia de <strong>1 kΩ</strong> (café, negro, rojo) entre el riel + y el riel −.</li><li data-paso="3">Resistencia de <strong>4.7 kΩ</strong> (amarillo, violeta, rojo) entre los mismos rieles.</li><li data-paso="4">Resistencia de <strong>39 kΩ</strong> (naranja, blanco, naranja) entre los mismos rieles.</li><li data-paso="5">Revisen que ningún cable una directamente el riel + con el riel − y conecten el USB. Midan el <strong>voltaje</strong> sobre cada resistencia con el multímetro en DC V.</li></ol></div><p><strong>Primero calculen y después midan.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resistencia</th>
+<th>Voltaje calculado</th>
+<th>Voltaje medido</th>
+<th>Corriente calculada</th>
+<th>Corriente medida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 kΩ</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4.7 kΩ</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>39 kΩ</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cómo medir sin romper nada</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Quiero medir</th>
+<th>Perilla</th>
+<th>Cómo se conecta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltaje</td>
+<td>V DC</td>
+<td><strong>En paralelo:</strong> las puntas tocan las dos patas de la pieza, sin desarmar nada</td>
+</tr>
+<tr>
+<td>Corriente</td>
+<td>mA DC</td>
+<td><strong>En serie:</strong> se abre el circuito y la corriente pasa <em>por dentro</em> del multímetro</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Cuidado:</strong> en modo corriente, el multímetro es casi un cable. Si lo ponen en paralelo (una punta al riel + y otra al riel −) hacen un <strong>corto</strong>. Desconecten el USB, cambien la conexión y vuelvan a encender.</p>
+</blockquote>
+<h2>Práctica B: en serie</h2>
+<div class="armado" data-armado><figure class="lienzo" tabindex="0" aria-label="Dibujo del armado"><svg class="circuito-dibujo" viewBox="0 0 780 384" role="img"><title>Tres resistencias en serie. Los números de los cables son los pasos.</title><g class="c-arduino"><rect x="60" y="30" width="180" height="320" rx="10" fill="#1d7a99" stroke="var(--tinta)" stroke-width="2"/><rect x="115" y="14" width="70" height="44" rx="3" fill="#c4ccd0" stroke="var(--tinta)" stroke-width="2"/><rect x="120" y="190" width="42" height="130" fill="#1a1a1a"/><text x="150" y="120" class="c-placa" text-anchor="middle">ARDUINO</text><text x="150" y="140" class="c-placa" text-anchor="middle">UNO</text><circle cx="240" cy="60" r="5" fill="#1a1a1a"/><text x="228" y="64" class="c-pin" text-anchor="end">GND</text><circle cx="240" cy="82" r="5" fill="#1a1a1a"/><text x="228" y="86" class="c-pin" text-anchor="end">13</text><circle cx="240" cy="104" r="5" fill="#1a1a1a"/><text x="228" y="108" class="c-pin" text-anchor="end">12</text><circle cx="240" cy="126" r="5" fill="#1a1a1a"/><text x="228" y="130" class="c-pin" text-anchor="end">11</text><circle cx="240" cy="148" r="5" fill="#1a1a1a"/><text x="228" y="152" class="c-pin" text-anchor="end">10</text><circle cx="240" cy="170" r="5" fill="#1a1a1a"/><text x="228" y="174" class="c-pin" text-anchor="end">9</text><circle cx="240" cy="192" r="5" fill="#1a1a1a"/><text x="228" y="196" class="c-pin" text-anchor="end">8</text><circle cx="240" cy="220" r="5" fill="#1a1a1a"/><text x="228" y="224" class="c-pin" text-anchor="end">7</text><circle cx="240" cy="242" r="5" fill="#1a1a1a"/><text x="228" y="246" class="c-pin" text-anchor="end">6</text><circle cx="240" cy="264" r="5" fill="#1a1a1a"/><text x="228" y="268" class="c-pin" text-anchor="end">5</text><circle cx="240" cy="286" r="5" fill="#1a1a1a"/><text x="228" y="290" class="c-pin" text-anchor="end">4</text><circle cx="240" cy="308" r="5" fill="#1a1a1a"/><text x="228" y="312" class="c-pin" text-anchor="end">3</text><circle cx="240" cy="330" r="5" fill="#1a1a1a"/><text x="228" y="334" class="c-pin" text-anchor="end">2</text><circle cx="60" cy="150" r="5" fill="#1a1a1a"/><text x="72" y="154" class="c-pin">5V</text><circle cx="60" cy="240" r="5" fill="#1a1a1a"/><text x="72" y="244" class="c-pin">A0</text></g><path d="M320 40V300" stroke="#e0392e" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="332" y="44" class="c-nota">riel +</text><path d="M720 40V300" stroke="#2f7ae0" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="732" y="44" class="c-nota">riel −</text><path d="M360 110h10M406 110h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="370" y="103" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="376" y="103" width="4" height="14" fill="#7a4a21"/><rect x="383" y="103" width="4" height="14" fill="#1a1a1a"/><rect x="390" y="103" width="4" height="14" fill="#d3342a"/><rect x="399" y="103" width="3" height="14" fill="#c9a227"/><text x="388" y="99" class="c-nota" text-anchor="middle">1 kΩ</text><path d="M480 110h10M526 110h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="490" y="103" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="496" y="103" width="4" height="14" fill="#f2cf1d"/><rect x="503" y="103" width="4" height="14" fill="#8a45b5"/><rect x="510" y="103" width="4" height="14" fill="#d3342a"/><rect x="519" y="103" width="3" height="14" fill="#c9a227"/><text x="508" y="99" class="c-nota" text-anchor="middle">4.7 kΩ</text><path d="M600 110h10M646 110h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="610" y="103" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="616" y="103" width="4" height="14" fill="#ef7d1a"/><rect x="623" y="103" width="4" height="14" fill="#ffffff"/><rect x="630" y="103" width="4" height="14" fill="#ef7d1a"/><rect x="639" y="103" width="3" height="14" fill="#c9a227"/><text x="628" y="99" class="c-nota" text-anchor="middle">39 kΩ</text><g class="cable" data-paso="1"><path d="M60 150H16V11H320V40" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="150" r="4" fill="#e0392e"/><circle cx="168.0" cy="11" r="9" class="c-marca" stroke="#e0392e"/><text x="168.0" y="15" class="c-num" text-anchor="middle">1</text></g><g class="cable" data-paso="1"><path d="M240 60H270V14H720V40" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="240" cy="60" r="4" fill="var(--tinta)"/><circle cx="495.0" cy="14" r="9" class="c-marca" stroke="var(--tinta)"/><text x="495.0" y="18" class="c-num" text-anchor="middle">1</text></g><g class="cable" data-paso="2"><path d="M320 110H360" fill="none" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="320" cy="110" r="4" fill="#d99a00"/><circle cx="340.0" cy="110" r="9" class="c-marca" stroke="#d99a00"/><text x="340.0" y="114" class="c-num" text-anchor="middle">2</text></g><g class="cable" data-paso="3"><path d="M416 110H480" fill="none" stroke="#1f9e52" stroke-width="4" stroke-linejoin="round"/><circle cx="416" cy="110" r="4" fill="#1f9e52"/><circle cx="448.0" cy="110" r="9" class="c-marca" stroke="#1f9e52"/><text x="448.0" y="114" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="4"><path d="M536 110H600" fill="none" stroke="#8a45b5" stroke-width="4" stroke-linejoin="round"/><circle cx="536" cy="110" r="4" fill="#8a45b5"/><circle cx="568.0" cy="110" r="9" class="c-marca" stroke="#8a45b5"/><text x="568.0" y="114" class="c-num" text-anchor="middle">4</text></g><g class="cable" data-paso="5"><path d="M656 110H720" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="656" cy="110" r="4" fill="var(--tinta)"/><circle cx="688.0" cy="110" r="9" class="c-marca" stroke="var(--tinta)"/><text x="688.0" y="114" class="c-num" text-anchor="middle">5</text></g><g class="cable" data-paso="6"><path d="M60 240H30V372H586V110H600" fill="none" stroke="#0f9aa8" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="240" r="4" fill="#0f9aa8"/><circle cx="200" cy="372" r="9" class="c-marca" stroke="#0f9aa8"/><text x="200" y="376" class="c-num" text-anchor="middle">6</text></g></svg></figure><ol class="armado-pasos"><li data-paso="1">Con el USB desconectado: <strong>5V</strong> al riel + y <strong>GND</strong> al riel −.</li><li data-paso="2">Del riel + a la resistencia de <strong>1 kΩ</strong>.</li><li data-paso="3">La otra pata de 1 kΩ va con la de <strong>4.7 kΩ</strong>: misma fila de la protoboard.</li><li data-paso="4">La otra pata de 4.7 kΩ va con la de <strong>39 kΩ</strong>.</li><li data-paso="5">La otra pata de 39 kΩ al riel −. Conecten el USB y midan el voltaje sobre cada resistencia.</li><li data-paso="6"><strong>Sin multímetro:</strong> un cable de <strong>A0</strong> a la unión entre 4.7 kΩ y 39 kΩ. El Arduino mide ese punto.</li></ol></div><div class="tabla"><table>
+<thead>
+<tr>
+<th>Resistencia</th>
+<th>Voltaje calculado</th>
+<th>Voltaje medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 kΩ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4.7 kΩ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>39 kΩ</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Suma</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Sin multímetro: el Arduino como voltímetro</h3>
+<p>Con el cable del último paso, suban este programa y abran el Monitor Serie a 115200:</p>
+<pre><code class="language-cpp">void setup() { Serial.begin(115200); }
+
+void loop() {
+  int lectura = analogRead(A0);              // 0 a 1023
+  Serial.println(lectura * 5.0 / 1023.0);    // voltios
+  delay(500);
+}
+</code></pre>
+<p>A0 mide contra GND, o sea, el voltaje que queda sobre la de 39 kΩ. <strong>Nunca</strong> le den más de 5 V ni menos de 0 V.</p>
+<h2>¿Y el LED de la alarma?</h2>
+<p>Un LED se queda con unos 2 V (cambia un poco según el color). Los 3 V restantes caen en la resistencia:</p>
+<p><code>I = (5 − 2) / 330 ≈ 0.009 A = 9 mA</code></p>
+<p>Es suficiente para verlo y seguro para el LED y el pin. Sin resistencia, nada limitaría la corriente.</p>
+<h2>Preguntas</h2>
+<p><strong>1.</strong> En paralelo, ¿por cuál resistencia pasa más corriente?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>Por la de <strong>1 kΩ</strong>, la más pequeña: 5 / 1000 = 5 mA. Por la de 39 kΩ pasan solo 0.13 mA.</p>
+</details>
+<p><strong>2.</strong> En serie, ¿sobre cuál cae más voltaje?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>Sobre la de <strong>39 kΩ</strong>: unos 4.36 V. La corriente es la misma en las tres, así que cae más donde hay más resistencia.</p>
+</details>
+<p><strong>3.</strong> Si agregan otra resistencia en paralelo, ¿la fuente entrega más o menos corriente? ¿Y en serie?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>En paralelo, <strong>más</strong>: se abre un camino nuevo. En serie, <strong>menos</strong>: el único camino se vuelve más difícil.</p>
+</details>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> lean los colores de cinco resistencias del kit y ordénenlas de menor a mayor.</li>
+<li><strong>Constructor:</strong> muestren en el Monitor Serie el voltaje y la corriente por la de 39 kΩ.</li>
+<li><strong>Mentor:</strong> combinen las tres para lograr una resistencia total cercana a 5 kΩ. Predigan cada voltaje antes de medir.</li>
+<li><strong>Detectives:</strong> alguien escribió &quot;la corriente de cada resistencia en paralelo depende de la corriente máxima que entrega la fuente&quot;. ¿Está bien? Diseñen una medición que lo demuestre.</li>
+</ul>
+<details class="profundizar"><summary>Para profundizar</summary><h3>Divisor de voltaje</h3>
+<p>En serie la corriente es una sola: <code>I = V / (R1 + R2 + R3)</code>. El voltaje en una resistencia es <code>I × Rk</code>, así que:</p>
+<p><code>Vk = V × Rk / (R1 + R2 + R3)</code></p>
+<h3>Divisor de corriente</h3>
+<p>En paralelo todas comparten <code>V</code>. Con dos resistencias, <code>V = I_total × (R1 × R2) / (R1 + R2)</code>, y dividiendo para <code>R1</code>:</p>
+<p><code>I1 = I_total × R2 / (R1 + R2)</code></p>
+<p>Arriba va la <strong>otra</strong> resistencia: por eso la pequeña se lleva más.</p>
+<h3>Thévenin</h3>
+<p>Cualquier red de fuentes y resistencias, vista desde dos puntos, se comporta como una fuente <code>Vth</code> en serie con una resistencia <code>Rth</code>.</p>
+<p><strong>Ejercicio resuelto.</strong> Un divisor de 5 V con 1 kΩ arriba y 4.7 kΩ abajo alimenta una carga de 39 kΩ conectada a la de abajo.</p>
+<ol>
+<li>Sin la carga: <code>Vth = 5 × 4.7 / 5.7 = 4.12 V</code>.</li>
+<li>Fuente reemplazada por un cable: <code>Rth = 1 ∥ 4.7 = 0.825 kΩ</code>.</li>
+<li>Con la carga: <code>V = 4.12 × 39 / (39 + 0.825) = 4.04 V</code>.</li>
+</ol>
+<p><strong>Para practicar:</strong> repitan el cálculo con una carga de 1 kΩ. ¿Por qué el voltaje cae tanto? (Respuesta: 2.26 V.)</p>
+</details>
+<h2>Lee en el libro</h2>
+<p>Hermosa Donate, A. (2013). <em>Electrónica aplicada</em>. Alfaomega / Marcombo.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25 a 33</td>
+<td>Medidas y uso del polímetro (multímetro)</td>
+<td>¿Qué pasa si eligen una escala menor que lo que van a medir?</td>
+</tr>
+<tr>
+<td>37 a 46</td>
+<td>Resistencias y código de colores</td>
+<td>¿Para qué sirve la cuarta banda?</td>
+</tr>
+<tr>
+<td>81 a 93</td>
+<td>Ley de Ohm, serie, paralelo y mixtos</td>
+<td>¿Por qué la resistencia total en paralelo es menor que la más pequeña?</td>
+</tr>
+<tr>
+<td>94 a 103</td>
+<td>Kirchhoff y Thévenin</td>
+<td>¿Qué es un nudo y qué es una malla?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>¿Cómo sé que lo aprendí?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-01-ohm:7f8af830"><span>Predije los tres voltajes en serie antes de medir y acerté dentro de 0.2 V.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-01-ohm:f28bdd8b"><span>Puedo explicar por qué medir corriente en paralelo es peligroso.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-01-ohm:e935d505"><span>Sé calcular la resistencia de un LED con otro voltaje.</span></label></li>
+</ul>
+
+<nav class="siguiente" aria-label="Lecciones"><a href="index.html">Plan de estudio</a><a href="../guias/01-alarma-ventana.html">Ir al proyecto</a></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

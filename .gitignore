@@ -21,6 +21,9 @@
 !/web/*.py
 !/web/*.html
 !/web/estatico/*
+!/web/pruebas/*.py
+!/web/pruebas/*.mjs
+!/estudio/**/*.md
 !/docs/**
 
 # Nunca, aunque coincidan con algo de arriba

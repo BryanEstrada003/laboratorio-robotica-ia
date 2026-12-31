@@ -42,13 +42,7 @@ footer { border-top: 1px solid var(--linea); color: var(--suave); font-size: .93
 .principal:hover:not(:disabled) { background: #ffe07a; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 
-.ruta { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linea); }
-.ruta li { border-bottom: 1px solid var(--linea); }
-.ruta a { display: grid; grid-template-columns: 6.5rem 1fr 10rem 8.5rem; gap: .25rem 1.25rem; align-items: baseline; padding: 1rem .5rem; color: inherit; text-decoration: none; }
-.ruta a:hover { background: var(--hoja); }
-.ruta .semana, .ruta .donde { color: var(--suave); font-size: .9375rem; }
-.ruta strong { display: block; font-size: 1.125rem; }
-.avance { font-size: .9375rem; font-variant-numeric: tabular-nums; text-align: right; }
+.avance { font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .avance.listo { color: var(--verde); font-weight: 600; }
 .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2rem; padding: 0; margin: 0; list-style: none; }
 .demos li { border-top: 3px solid var(--tinta); padding-top: .75rem; margin-top: 1rem; }
@@ -72,7 +66,7 @@ blockquote { margin: 1.5rem 0; padding: .1rem 1.1rem; background: color-mix(in s
 .casilla label { display: flex; gap: .65rem; align-items: baseline; cursor: pointer; padding-block: .2rem; }
 input[type=checkbox] { width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--verde); translate: 0 .15rem; }
 details { border-bottom: 1px solid var(--linea); padding-block: .5rem; }
-summary { cursor: pointer; font-family: var(--mono); font-size: .9375rem; }
+summary { cursor: pointer; font-family: var(--mono); font-size: .9375rem; overflow-wrap: anywhere; }
 details pre { max-height: 32rem; }
 .siguiente { margin-top: 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
@@ -113,10 +107,74 @@ input[type=range] { width: 100%; accent-color: var(--menos); }
 @media (max-width: 48rem) {
   .portada, .demo { grid-template-columns: 1fr; }
   .portada .robot svg { max-width: 14rem; }
-  .ruta a { grid-template-columns: 1fr auto; }
-  .ruta .nombre { grid-column: 1 / -1; grid-row: 2; }
-  .ruta .donde { grid-row: 3; }
   .gestos { gap: .5rem; }
   .gestos button { padding-inline: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Tarjetas de la ruta y del plan */
+.tarjetas, .plan { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 1.25rem; }
+.tarjetas > li, .plan > li { background: var(--hoja); border: 1px solid var(--linea); border-top: 4px solid var(--menos); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.tarjetas p, .plan p, .tarjetas h3, .plan h2 { margin: 0; }
+.plan h2 { font-size: 1.2rem; }
+.plan > li.futura { border-top-color: var(--linea); }
+.semana, .pronto { color: var(--suave); font-size: .9375rem; }
+.tarjetas .avance, .plan .avance, .pronto { margin-top: auto; padding-top: .5rem; }
+.escena-tarjeta { display: flex; justify-content: center; gap: .5rem; background: var(--fondo); border-radius: 6px; padding: .5rem; }
+.escena-tarjeta .icono { width: 5.5rem; }
+.chips { list-style: none; padding: 0; margin: 0; font-size: .875rem; }
+.chips li { border-left: 3px solid var(--led); padding-left: .5rem; margin-top: .35rem; color: var(--suave); }
+
+/* Piezas y armado */
+.icono { width: 4rem; flex: none; }
+.piezas { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .75rem; }
+.piezas li { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: .6rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; font-size: .9375rem; line-height: 1.35; }
+.piezas .icono { width: 5.5rem; }
+.en-kit { color: var(--verde); }
+.falta { color: var(--mas); }
+.pieza-fila { display: flex; gap: .6rem; align-items: center; }
+.pieza-fila .icono { width: 3.5rem; }
+.lienzo { margin: 0; overflow-x: auto; background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: .5rem; }
+.circuito-dibujo { display: block; width: 100%; min-width: 36rem; height: auto; }
+.c-pin, .c-placa { fill: #fff; font: 600 12px var(--mono); }
+.c-placa { font-size: 16px; }
+.c-nota { fill: var(--tinta); font-size: 13px; paint-order: stroke; stroke: var(--hoja); stroke-width: 3px; }
+.c-marca { fill: var(--hoja); stroke-width: 2.5; }
+.c-num { fill: var(--tinta); font: 700 11px var(--mono); }
+.cable { transition: opacity .2s; }
+.cable.pendiente { opacity: .08; }
+.cable.puesto { opacity: .4; }
+.cable.actual path { stroke-width: 7; }
+.armado-barra { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0; }
+.armado-barra p { margin: 0; min-width: 9rem; text-align: center; font-weight: 600; }
+.armado-pasos li { padding: .25rem .5rem; border-radius: 6px; }
+.armado-pasos li[aria-current] { background: color-mix(in srgb, var(--led) 28%, var(--hoja)); }
+
+/* Simuladores y lecciones */
+.simulador { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+.selectores, .simulador fieldset { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin: .75rem 0; }
+.simulador fieldset { border: 1px solid var(--linea); border-radius: 8px; }
+select { font: inherit; padding: .25rem; border-radius: 6px; background: var(--hoja); color: var(--tinta); border: 1px solid var(--tinta); }
+.esquema svg { display: block; width: 100%; max-width: 24rem; margin-inline: auto; fill: var(--tinta); }
+.e-cable { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.e-r { fill: var(--hoja); stroke: var(--tinta); stroke-width: 2; }
+.alarma-panel { display: flex; gap: 1.25rem; align-items: center; }
+.alarma-panel p { margin: .15rem 0; }
+.luz { width: 4.5rem; height: 4.5rem; flex: none; border-radius: 50%; background: var(--luz); border: 3px solid var(--tinta); }
+.luz.parpadea { animation: parpadeo .5s steps(2, start) infinite; }
+@keyframes parpadeo { to { visibility: hidden; } }
+.estados li { padding: .2rem .5rem; border-radius: 6px; }
+.estados li[aria-current] { background: color-mix(in srgb, var(--led) 28%, var(--hoja)); }
+details.respuesta summary, details.profundizar summary { font-family: inherit; font-weight: 600; }
+details.profundizar { border: 2px dashed var(--menos); border-radius: 8px; padding: .5rem 1rem; margin: 2rem 0; }
+.acompana { border-left: 4px solid var(--led); padding-left: .75rem; }
+
+@media (max-width: 48rem) {
+  .pieza-fila { flex-direction: column; align-items: flex-start; gap: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .luz.parpadea { animation: none; } }
+@media print {
+  header nav, footer, .armado-barra, .sim-controles, .siguiente, .copiar { display: none !important; }
+  .circuito-dibujo { min-width: 0; }
+  .cable { opacity: 1 !important; }
+}

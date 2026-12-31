@@ -21,6 +21,19 @@ Dos sesiones fijas de 60-90 minutos por semana y una de colchón, por si algo no
 
 ¿Quieren cambiar algo? Está el [banco de ideas](banco-de-ideas.md). Copien [la plantilla](bitacora.plantilla.md) como `bitacora.md` y anoten todo ahí.
 
+## Plan de estudio
+
+Cada proyecto tiene lecciones que lo acompañan, con simuladores y prácticas. Por ahora está la [lección 1](estudio/01-ohm/leccion.md); el plan completo está en la página web, en **Estudiar**.
+
+Para agregar una lección: creen `estudio/NN-tema/leccion.md` y pongan la carpeta en `LECCIONES`, en `web/construir.py`. Dentro del texto se pueden usar bloques `piezas`, `circuito` (definidos en `web/circuitos.py`), `simulador`, `respuesta` y `profundizar`.
+
+Pruebas de los dibujos y las cuentas:
+
+```bash
+python3 web/pruebas/probar_circuitos.py
+node web/pruebas/probar_calculos.mjs
+```
+
 ## Roles
 
 | Rol | Qué hace | Nivel sugerido para empezar |

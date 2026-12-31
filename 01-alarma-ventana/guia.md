@@ -13,6 +13,20 @@ Ya saben qué es un circuito cerrado. Peguen un pedazo de papel aluminio en el m
 
 Si el kit trae un sensor magnético (reed), reemplaza al aluminio sin cambiar el código.
 
+## Piezas
+
+```piezas
+01-alarma
+```
+
+## Armado paso a paso
+
+Los números del dibujo son los pasos. Para entender las resistencias, miren la [lección 1](../estudio/01-ohm/leccion.md).
+
+```circuito
+01-alarma
+```
+
 ## Conexiones (con el USB desconectado)
 
 | Pieza | Va a | Y también a |
@@ -39,10 +53,8 @@ El botón no lleva la resistencia de 10k: `INPUT_PULLUP` activa una que ya está
 
 ## Cómo piensa: una máquina de estados
 
-```
-DESARMADA --toque corto--> SALIENDO --10 s--> ARMADA --se abre--> AVISO --5 s--> SONANDO
-  verde                  azul parpadea         azul              amarillo         rojo
-     ^------------------- mantener el botón 2 segundos --------------------------------|
+```simulador
+alarma
 ```
 
 Cerrar la ventana durante el AVISO **no** detiene la alarma. ¿Por qué conviene así?
