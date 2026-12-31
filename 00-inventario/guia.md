@@ -13,15 +13,15 @@ La factura dice "kit starter Arduino R3", pero no qué trae. Hoy lo averiguan.
 
 | Pieza | Cantidad | Proyectos | ¿Tenemos? |
 |---|---|---|---|
-| Arduino UNO y cable USB | 1 | 1 al 6 | |
-| Protoboard y jumpers | 1 | 1 al 6 | |
-| LED RGB de cátodo común | 1 | 1 al 6 | |
-| Resistencias de 330 Ω (naranja-naranja-café) | 3 | 1 al 6 | |
-| Buzzer | 1 | 1 al 6 | |
-| Botón | 1 | 1 | |
-| Servomotor pequeño (SG90) | 1 | 2 al 6 | |
-| Joystick | 1 | 4 | |
-| ESP32-CAM y su base USB | 1 | 5 y 6 | |
+| Arduino UNO y cable USB | 1 | 1 al 6 |Sí, como 4 placas; revisar cables USB |
+| Protoboard y jumpers | 1 | 1 al 6 |Sí, varios tipos |
+| LED RGB de cátodo común | 1 | 1 al 6 |Sí; revisar que sea de cátodo común |
+| Resistencias de 330 Ω (naranja-naranja-café) | 3 | 1 al 6 |Sí |
+| Buzzer | 1 | 1 al 6 |Sí, 2 |
+| Botón | 1 | 1 |Sí, 5 |
+| Servomotor pequeño (SG90) | 1 | 2 al 6 |Sí, 4 |
+| Joystick | 1 | 4 |Sí, 3 |
+| ESP32-CAM y su base USB | 1 | 5 y 6 |ESP32-CAM sí; falta la base |
 | Cartón, cinta, papel aluminio, sorbetes | | todos | |
 
 ## Módulos que tal vez trae el kit
