@@ -21,3 +21,12 @@ Con Arduino: una pata a un pin digital y la de la **diagonal** a GND. En el prog
 ## ¿Está buena?
 
 Con el multímetro en continuidad, busquen dos patas que piten **solo** al apretar. Las que pitan siempre son el mismo par.
+
+## Pruébenlo
+
+```circuito
+p-boton
+```
+
+- **Si funciona:** el LED enciende solo mientras aprietan.
+- **Si no:** si nunca enciende, giren el botón un cuarto de vuelta.

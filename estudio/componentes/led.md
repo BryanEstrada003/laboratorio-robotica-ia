@@ -21,3 +21,12 @@ La pata larga hacia 5 V o el pin, la corta hacia GND, y **siempre** una resisten
 ## ¿Está buena?
 
 Prueben con 330 Ω y la fuente de 5 V. Si no enciende, denlo vuelta antes de pensar que está quemado.
+
+## Pruébenlo
+
+```circuito
+p-led
+```
+
+- **Si funciona:** enciende.
+- **Si no:** denlo vuelta y revisen que las patas estén en columnas distintas. Si tampoco así, está quemado.

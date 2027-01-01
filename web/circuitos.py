@@ -34,6 +34,12 @@ PATAS = {
     "capacitor": {"a": (0, 0), "b": (0, 64)},
     "diodo": {"a": (0, 0), "b": (0, 64)},
     "rele": {"b1": (0, 0), "b2": (0, 90), "com": (140, 0), "no": (140, 90)},
+    "rgb": {"r": (-30, 0), "g": (0, 0), "b": (30, 0), "catodo": (0, 90)},
+    "buzzer": {"mas": (0, 0), "menos": (0, 70)},
+    "motor": {"a": (0, 0), "b": (0, 70)},
+    "inclinacion": {"a": (0, 0), "b": (0, 64)},
+    # 5161AS de frente: 10 a 6 arriba y 1 a 5 abajo.
+    "display": {str(10 - i): (30 * i - 60, 0) for i in range(5)} | {str(i + 1): (30 * i - 60, 120) for i in range(5)},
 }
 
 
@@ -522,6 +528,95 @@ CIRCUITOS |= {
 }
 
 
+# ---------- Pruebas de cada pieza (fichas de componentes) ----------
+def _prueba(titulo, piezas, pasos, alto=440, ancho=660):
+    return {"titulo": titulo, "probado": False, "fuente": "5v", "ancho": ancho, "alto": alto,
+            "rieles_h": [("vcc", 40, 210, 620, "rojo", "riel +"), ("gnd", alto - 40, 210, 620, "negro", "riel −")],
+            "piezas": _5v(piezas), "pines": {}, "pasos": [_fuente_a_rieles(alto - 40), *pasos]}
+
+
+def _con_led(titulo, clave, nombre, al_final):
+    """La pieza deja pasar la corriente hacia un LED, con su resistencia."""
+    return _prueba(titulo, {"x": _p(clave, nombre, 380, 60), "r": _r("Resistencia de 330 Ω", 330, 380, 150),
+                            "led": _p("led", "LED rojo", 380, 240)},
+                   [(f"En serie: riel +, **{nombre.lower()}**, resistencia de **330 Ω** y la pata larga del LED.",
+                     [("vcc", "x.a", "rojo"), ("x.b", "r.a", "amarillo"), ("r.b", "led.mas", "verde")]),
+                    ("Pata corta del LED al riel −. Enciendan.", [("led.menos", "gnd", "negro")]),
+                    (al_final, [])])
+
+
+CIRCUITOS |= {
+    "p-led": _prueba("Probar un LED", {"r": _r("Resistencia de 330 Ω", 330, 380, 70), "led": _p("led", "LED rojo", 380, 170)},
+                     [("Del riel + a la resistencia de **330 Ω**, y de ahí a la **pata larga** del LED.",
+                       [("vcc", "r.a", "rojo"), ("r.b", "led.mas", "amarillo")]),
+                      ("**Pata corta** al riel −. Enciendan.", [("led.menos", "gnd", "negro")])]),
+    "p-rgb": _prueba("Probar un LED RGB", {"r": _r("Resistencia de 330 Ω", 330, 300, 70), "rgb": _p("rgb", "LED RGB", 420, 190)},
+                     [("La pata **más larga** al riel −.", [("rgb.catodo", "gnd", "negro")]),
+                      ("Del riel + a la resistencia de **330 Ω**. Con su otra punta, toquen una pata corta.",
+                       [("vcc", "r.a", "rojo"), ("r.b", "rgb.r", "amarillo", [(300, 160), (390, 160)])]),
+                      ("Pasen ese cable a las otras dos patas, **una a la vez**.", [])]),
+    "p-diodo": CIRCUITOS["l6-diodo"],
+    "p-buzzer": _prueba("Saber si un buzzer es activo o pasivo",
+                        {"r": _r("Resistencia de 100 Ω", 100, 300, 70), "z": _p("buzzer", "Buzzer", 440, 200)},
+                        [("La pata **−** del buzzer al riel −.", [("z.menos", "gnd", "negro")]),
+                         ("Del riel + a la resistencia de **100 Ω**. Con su otra punta toquen la pata **+**, **solo un segundo**.",
+                          [("vcc", "r.a", "rojo"), ("r.b", "z.mas", "amarillo", [(300, 165), (440, 165)])])]),
+    "p-boton": _con_led("Probar un botón", "boton", "Botón", "Aprieten y suelten. Si queda siempre encendido, usen las patas en **diagonal**."),
+    "p-ldr": _con_led("Probar una LDR", "ldr", "LDR", "Alúmbrenla de cerca con la linterna del celular y después tápenla."),
+    "p-inclinacion": _con_led("Probar el sensor de inclinación", "inclinacion", "Sensor de inclinación", "Déjenlo derecho y luego vuélquenlo."),
+    "p-potenciometro": _prueba("Probar un potenciómetro",
+                               {"pot": _p("potenciometro", "Potenciómetro de 10 kΩ", 340, 110),
+                                "r": _r("Resistencia de 330 Ω", 330, 440, 140), "led": _p("led", "LED rojo", 440, 240)},
+                               [("Un **extremo** del potenciómetro al riel +. El otro queda libre.", [("vcc", "pot.1", "rojo")]),
+                                ("Del **centro** a la resistencia de **330 Ω**, LED y riel −.",
+                                 [("pot.2", "r.a", "amarillo", [(440, 110)]), ("r.b", "led.mas", "verde"), ("led.menos", "gnd", "negro")]),
+                                ("Enciendan y giren la perilla despacio de un extremo al otro.", [])]),
+    "p-motor": _prueba("Probar un motor DC", {"m": _p("motor", "Motor DC", 380, 170)},
+                       [("Con la fuente apagada: un cable del motor al riel + y el otro al riel −.",
+                         [("vcc", "m.a", "rojo"), ("m.b", "gnd", "negro")]),
+                        ("Enciendan **unos segundos**, sin frenar el eje. Después crucen los dos cables.", [])]),
+    "p-rele": _prueba("Probar el relé", {"rele": _p("rele", "Relé SRD-05VDC (suelto)", 420, 130),
+                                         "r": _r("Resistencia de 330 Ω", 330, 620, 260), "led": _p("led", "LED rojo", 620, 340)},
+                      [("Bobina: una pata al riel + y la otra al riel −. Al encender debe sonar **clic**.",
+                        [("vcc", "rele.b1", "rojo", [(420, 40)], (420, 80)),
+                         ("rele.b2", "gnd", "negro", [(360, 220), (360, 440)], (360, 320))]),
+                       ("**COM** al riel +. **NO** a 330 Ω, LED y riel −.",
+                        [("rele.com", "vcc", "rojo", [(560, 40)], (560, 80)), ("rele.no", "r.a", "azul", [(620, 220)]),
+                         ("r.b", "led.mas", "azul"), ("led.menos", "gnd", "negro")]),
+                       ("Quiten y pongan el cable de la bobina: el LED debe seguir al clic.", [])], alto=480, ancho=720),
+    "p-display": _prueba("Probar un display de una cifra",
+                         {"r": _r("Resistencia de 330 Ω", 330, 280, 70),
+                          "d": _p("display", "Display de 7 segmentos (5161AS)", 400, 170)},
+                         [("La pata **3** (común) al riel −.", [("d.3", "gnd", "negro")]),
+                          ("Del riel + a la resistencia de **330 Ω**, y con su otra punta toquen la pata **7**.",
+                           [("vcc", "r.a", "rojo"), ("r.b", "d.7", "amarillo", [(280, 148), (430, 148)])]),
+                          ("Pasen a las patas **6, 4, 2, 1, 9, 10 y 5**, una a la vez.", [])]),
+    "p-ntc": {
+        "titulo": "Probar una NTC", "probado": False, "ancho": 780, "alto": 390,
+        "rieles": [("vcc", 320, 40, 320, "rojo", "riel +"), ("gnd", 720, 40, 320, "negro", "riel −")],
+        "piezas": _ard({"ntc": _p("ntc", "NTC de 10 kΩ", 390, 192), "r": _r("Resistencia de 4.7 kΩ", 4700, 530, 192)}),
+        "terminales": {"ntc.a": (390, 192), "ntc.b": (446, 192), "r.a": (530, 192), "r.b": (586, 192)},
+        "pines": {},
+        "pasos": [_ALIMENTAR,
+                  ("Riel + a la **NTC**, y de la NTC a la resistencia de **4.7 kΩ**, que va al riel −.",
+                   [("vcc", "ntc.a", "rojo"), ("ntc.b", "r.a", "verde"), ("r.b", "gnd", "negro")]),
+                  ("**A0** a la unión entre la NTC y la resistencia.", [("ard.A0", "r.a", "celeste", 30)]),
+                  (_REVISEN, [])],
+    },
+    "p-agua": {
+        "titulo": "Probar el sensor de agua", "probado": False, "ancho": 780, "alto": 390,
+        "rieles": [("vcc", 320, 40, 320, "rojo", "riel +"), ("gnd", 720, 40, 320, "negro", "riel −")],
+        "piezas": _ard({"m": _p("modulo", "Sensor de agua", 520, 150, ficha="agua", rotulo="sensor de agua", patas=["S", "+", "−"])}),
+        "terminales": {"m.s": (520, 150), "m.mas": (520, 190), "m.menos": (520, 230)},
+        "pines": {},
+        "pasos": [_ALIMENTAR,
+                  ("**+** al riel + y **−** al riel −.", [("vcc", "m.mas", "rojo"), ("m.menos", "gnd", "negro", [(500, 230), (500, 290)], (660, 290))]),
+                  ("**S** a **A0**.", [("ard.A0", "m.s", "celeste", 30)]),
+                  (_REVISEN, [])],
+    },
+}
+
+
 def punto(circuito, nombre):
     if nombre.startswith("ard."):
         pin = nombre[4:]
@@ -603,6 +698,12 @@ def _pieza(p):
     if tipo == "capacitor":
         return (patas + f'<rect x="{x + 12}" y="{y - 13}" width="32" height="26" rx="5" fill="#2463c2" {T}/><rect x="{x + 34}" y="{y - 12}" width="7" height="24" fill="#c4ccd0"/>'
                 + nombre(p.get("rotulo", "capacitor")) + nombre("+", -4, 22) + nombre("− franja", 60, 26))
+    if tipo == "modulo":  # patas a la izquierda, en (x, y), +40, +80…
+        cuantas = len(p["patas"])
+        return ("".join(f'<path d="M{x} {y + 40 * i}h30" stroke="#8a979e" stroke-width="3"/>' for i in range(cuantas))
+                + f'<rect x="{x + 30}" y="{y - 24}" width="100" height="{40 * cuantas + 8}" rx="8" fill="#b5362c" {T}/>'
+                + "".join(f'<text x="{x + 38}" y="{y + 40 * i + 4}" class="c-pin" style="fill:#fff">{t}</text>' for i, t in enumerate(p["patas"]))
+                + f'<text x="{x + 80}" y="{y + 40 * cuantas + 2}" class="c-nota" text-anchor="middle">{p["rotulo"]}</text>')
     if tipo == "joystick":  # patas a la izquierda, en (x, y), +50, +100, +140 y +180
         patas_j = "".join(f"M{x} {y + dy}L{x + 30} {y + max(dy, 30)}" for dy in (0, 50, 100, 140, 180))
         letras = "".join(f'<text x="{x + 36}" y="{y + max(dy, 30) + 4}" class="c-pin">{t}</text>'
@@ -641,8 +742,10 @@ def _cable(circuito, rieles, cable, paso):
     if a is None:  # sale de un riel
         a = (rieles[desde], b[1])
     if b is None:  # llega a un riel; si sale por la izquierda del Arduino, sube primero
-        b = (rieles[hasta], a[1])
-    if desde == "ard.5V":
+        b = (rieles[hasta], giro[-1][1] if isinstance(giro, list) else a[1])
+    if isinstance(giro, list):  # recorrido a mano, para rodear una pieza; el 5.º dato es el sitio del número
+        d = "M" + "L".join(f"{x} {y}" for x, y in [a, *giro, b])
+    elif desde == "ard.5V":
         d = f"M{a[0]} {a[1]}H{giro}V11H{rieles[hasta]}V40"
     elif desde in BAJADAS:
         d = f"M{a[0]} {a[1]}H{giro}V{BAJADAS[desde][0]}H{b[0] - BAJADAS[desde][2]}V{b[1]}H{b[0]}"
@@ -654,7 +757,9 @@ def _cable(circuito, rieles, cable, paso):
         medio = (a[0] + b[0]) / 2
         d = f"M{a[0]} {a[1]}H{medio}V{b[1]}H{b[0]}"
     # El número del paso va en el tramo horizontal que llega a una pieza.
-    if giro and desde not in BAJADAS:
+    if isinstance(giro, list):
+        nx, ny = cable[4]
+    elif giro and desde not in BAJADAS:
         nx, ny = (giro + rieles[hasta]) / 2, 11 if desde == "ard.5V" else 14
     elif desde in BAJADAS:
         ny, nx, _ = BAJADAS[desde]
@@ -728,6 +833,27 @@ def _pieza_5v(p):
                 f'<text x="{x + 70}" y="{y + 50}" class="c-placa" text-anchor="middle">RELÉ</text>'
                 + "".join(f'<text x="{x + dx}" y="{y + dy}" class="c-pin" text-anchor="{a}" style="fill:#fff">{t}</text>'
                           for dx, dy, t, a in ((24, 4, "bobina", "start"), (24, 94, "bobina", "start"), (116, 4, "COM", "end"), (116, 94, "NO", "end"))))
+    if tipo == "rgb":
+        return (f'<path d="M{x - 30} {y}v30M{x} {y}v30M{x + 30} {y}v30M{x} {y + 60}v30" stroke="#8a979e" stroke-width="3"/>'
+                f'<rect x="{x - 40}" y="{y + 25}" width="80" height="42" rx="18" fill="#eef3f5" {T}/>'
+                f'<circle cx="{x - 20}" cy="{y + 46}" r="7" fill="#ff4b3e"/><circle cx="{x}" cy="{y + 46}" r="7" fill="#2fd36b"/><circle cx="{x + 20}" cy="{y + 46}" r="7" fill="#3b8bff"/>'
+                + nota(-24, 14, "R") + nota(6, 14, "G") + nota(36, 14, "B") + nota(10, 84, "la más larga"))
+    if tipo == "buzzer":
+        return (f'<path d="M{x} {y}v70" stroke="#8a979e" stroke-width="3"/><circle cx="{x}" cy="{y + 35}" r="22" fill="#232a30" {T}/>'
+                f'<circle cx="{x}" cy="{y + 35}" r="5" fill="#8a979e"/>' + nota(14, 10, "+") + nota(30, 40, "buzzer"))
+    if tipo == "motor":
+        return (f'<path d="M{x} {y}v70" stroke="#8a979e" stroke-width="3"/><circle cx="{x}" cy="{y + 35}" r="24" fill="#c4ccd0" {T}/>'
+                f'<text x="{x}" y="{y + 41}" class="c-nota" text-anchor="middle" style="fill:#232a30">M</text>' + nota(32, 40, "motor DC"))
+    if tipo == "inclinacion":
+        return (f'<path d="M{x} {y}v64" stroke="#8a979e" stroke-width="3"/><rect x="{x - 11}" y="{y + 12}" width="22" height="40" rx="10" fill="#c99a3b" {T}/>'
+                + nota(18, 36, "SW-520D"))
+    if tipo == "display":
+        patas = "".join(f'<path d="M{x + dx} {y + dy}V{y + (15 if dy == 0 else 105)}" stroke="#8a979e" stroke-width="3"/>'
+                        f'<text x="{x + dx + 5}" y="{y + (11 if dy == 0 else 117)}" class="c-nota" style="font-size:11px">{pata}</text>'
+                        for pata, (dx, dy) in PATAS["display"].items())
+        segmentos = f"M{x - 14} {y + 32}h28v28h-28zM{x - 14} {y + 60}v28h28v-28"
+        return (patas + f'<rect x="{x - 72}" y="{y + 15}" width="144" height="90" rx="6" fill="#232a30" {T}/>'
+                f'<path d="{segmentos}" fill="none" stroke="#ff5a4d" stroke-width="6"/>')
     if tipo == "chip":
         alto = 30 * (p["cuantas"] // 2)
         partes = [f'<rect x="{x - 38}" y="{y - 15}" width="76" height="{alto}" rx="4" fill="#232a30" {T}/>',

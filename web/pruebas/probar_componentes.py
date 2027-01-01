@@ -31,10 +31,18 @@ for nombre, circuito in CIRCUITOS.items():
     for p in circuito["piezas"].values():
         clave = p.get("ficha", p["tipo"])
         # En los proyectos basta con que haya ficha; en lecciones y talleres debe ser completa.
-        proyecto = nombre in ("02-robot", "04-varita", "05-esp32cam")
+        proyecto = nombre in ("02-robot", "04-varita", "05-esp32cam") or nombre.startswith("p-")
         assert clave in SIN_FICHA or clave in COMPONENTES and (proyecto or COMPONENTES[clave]["completa"]), f"{nombre}: {clave} sin ficha completa"
         if clave in COMPONENTES:
             assert COMPONENTES[clave]["kit"].startswith("Sí") == p["kit"], f"{nombre}: {clave}, ¿está en el kit?"
+
+# Cada ficha dice cómo probar su pieza. Faltan los lotes B (con Arduino) y C (por comprar y herramientas).
+PENDIENTES = {"servo", "pasoapaso", "dht11", "lm35", "sonido", "infrarrojo", "joystick", "teclado", "rfid", "lcd", "esp32cam", "arduino",
+              "transistor", "lm358", "compuertas", "ne555", "capacitor", "ultrasonido", "pir", "reed", "acelerometro",
+              "resistencia", "protoboard", "jumpers", "fuente", "multimetro"}
+for clave in set(COMPONENTES) - PENDIENTES:
+    texto = (RAIZ / f"estudio/componentes/{clave}.md").read_text(encoding="utf-8")
+    assert "## Pruébenlo" in texto and f"```circuito\np-{clave}\n```" in texto and "**Si no:**" in texto, f"{clave}: sin prueba"
 
 # "Se usa en" debe coincidir con las páginas que enlazan la ficha.
 paginas = {f"{d}/{p.name}": p.read_text(encoding="utf-8") for d in ("estudio", "guias") for p in (RAIZ / "docs" / d).glob("*.html")}

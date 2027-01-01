@@ -21,3 +21,12 @@ Un extremo a 5 V, el otro a GND y el **centro** a donde quieran llevar el voltaj
 ## ¿Está buena?
 
 Midan en Ω entre el centro y un extremo, sin nada conectado. Al girar, el número debe cambiar suave de 0 a 10 kΩ, sin saltos.
+
+## Pruébenlo
+
+```circuito
+p-potenciometro
+```
+
+- **Si funciona:** el brillo cambia suave, sin saltos.
+- **Si no:** si no cambia, revisen que el cable amarillo salga de la pata **del centro**.

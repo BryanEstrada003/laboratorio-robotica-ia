@@ -21,3 +21,12 @@ El lado **sin franja** va hacia el +, y el de la **franja** hacia el −. Para p
 ## ¿Está buena?
 
 Con el multímetro en el modo diodo, marca cerca de 0.6 V en un sentido y nada en el otro. Si pita en los dos, está dañado.
+
+## Pruébenlo
+
+```circuito
+p-diodo
+```
+
+- **Si funciona:** el LED enciende en un sentido y no en el otro.
+- **Si no:** si enciende en los dos, el diodo está en corto; si no enciende en ninguno, prueben antes el LED solo.

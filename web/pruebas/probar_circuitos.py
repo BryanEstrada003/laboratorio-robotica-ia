@@ -58,6 +58,23 @@ for par in (("u1.8", "vcc"), ("u1.4", "vcc"), ("u1.1", "gnd"), ("r1.b", "u1.7"),
 rl = {frozenset(cable[:2]) for _, lista in CIRCUITOS["l7-rele"]["pasos"] for cable in lista}
 assert {frozenset(("d.a", "rele.b1")), frozenset(("d.b", "rele.b2")), frozenset(("rele.b1", "vcc"))} <= rl, "l7-rele: diodo o bobina mal puestos"
 
+# Ningún dibujo une los rieles entre sí, ni pone un LED sin resistencia en el camino.
+for nombre, c in CIRCUITOS.items():
+    grupo = {}
+
+    def raiz(e):
+        while grupo.setdefault(e, e) != e:
+            e = grupo[e]
+        return e
+
+    for _, lista in c["pasos"]:
+        for a, b, *_ in lista:
+            grupo[raiz(a)] = raiz(b)
+    assert raiz("vcc") != raiz("gnd"), f"{nombre}: corto entre los rieles"
+    for clave, p in c["piezas"].items():
+        if p["tipo"] == "led":
+            assert not (raiz(f"{clave}.mas") == raiz("vcc") and raiz(f"{clave}.menos") == raiz("gnd")), f"{nombre}: {clave} sin resistencia"
+
 # Cada rótulo de la ESP32-CAM queda a la altura del cable que le toca.
 dibujo = dibujar("05-esp32cam")
 for rotulo, terminal in (("U0T", "cam.u0t"), ("GND", "cam.gnd")):

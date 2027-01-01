@@ -22,7 +22,9 @@
 <link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estatico/estilos.css">
 <script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/pasos.js"></script>
 <script type="module" src="../estatico/piezas.js"></script>
+<script type="module" src="../estatico/componentes.js"></script>
 </head>
 <body>
 <header><div class="ancho">
@@ -47,13 +49,9 @@
 <p>La pata <strong>+</strong> al pin 6 y la otra a GND. Una resistencia de 100 Ω en el camino cuida el pin; a cambio, suena un poco más bajo. En el programa: <code>tone(6, 440)</code>.</p>
 <p><strong>El error más común:</strong> creer que está dañado porque no suena con 5 V fijos. Si es <strong>pasivo</strong>, es normal.</p>
 <h2>¿Está buena?</h2>
-<p><strong>¿Activo o pasivo?</strong> Un activo trae adentro un circuito que lo hace vibrar solo. Un pasivo necesita que el Arduino lo haga vibrar.</p>
-<ol>
-<li>Conecten la pata <strong>−</strong> del buzzer a <code>GND</code> del Arduino.</li>
-<li>En la pata <strong>+</strong> pongan una resistencia de 100 Ω.</li>
-<li>Con el Arduino encendido, toquen el pin <code>5V</code> con la otra punta de la resistencia, <strong>solo un segundo</strong>.</li>
-</ol>
-<div class="tabla"><table>
+<p><strong>¿Activo o pasivo?</strong> Un activo trae adentro un circuito que lo hace vibrar solo. Un pasivo necesita que el Arduino lo haga vibrar. La prueba de abajo lo dice.</p>
+<h2>Pruébenlo</h2>
+<blockquote><p><strong>Circuito aún sin probar en la mesa.</strong> Pasó nuestras revisiones, pero todavía no lo armamos con piezas reales. Si algo no coincide, desconecten la fuente y revisen.</p></blockquote><div class="armado" data-armado><figure class="lienzo" tabindex="0" aria-label="Dibujo del armado"><svg class="circuito-dibujo" viewBox="0 0 660 440" role="group"><title>Saber si un buzzer es activo o pasivo. Los números de los cables son los pasos.</title><path d="M210 40H620" stroke="#e0392e" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="620" y="28" class="c-nota" text-anchor="end">riel +</text><path d="M210 400H620" stroke="#2f7ae0" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="620" y="424" class="c-nota" text-anchor="end">riel −</text><g class="cable" data-paso="3"><path d="M300 40L300 70" class="c-halo"/><path d="M300 40L300 70" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="300" cy="40" r="4" fill="#e0392e"/><circle cx="300" cy="70" r="4" fill="#e0392e"/><circle cx="300.0" cy="55.0" r="9" class="c-marca" stroke="#e0392e"/><text x="300.0" y="59.0" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="3"><path d="M300 126L300 165L440 165L440 200" class="c-halo"/><path d="M300 126L300 165L440 165L440 200" fill="none" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="300" cy="126" r="4" fill="#d99a00"/><circle cx="440" cy="200" r="4" fill="#d99a00"/><circle cx="370.0" cy="165.0" r="9" class="c-marca" stroke="#d99a00"/><text x="370.0" y="169.0" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="2"><path d="M440 270L440 400" class="c-halo"/><path d="M440 270L440 400" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="440" cy="270" r="4" fill="var(--tinta)"/><circle cx="440" cy="400" r="4" fill="var(--tinta)"/><circle cx="440.0" cy="335.0" r="9" class="c-marca" stroke="var(--tinta)"/><text x="440.0" y="339.0" class="c-num" text-anchor="middle">2</text></g><g class="cable" data-paso="1"><path d="M150 190L180 190L180 40L210 40" class="c-halo"/><path d="M150 190L180 190L180 40L210 40" fill="none" stroke="#e0392e" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="190" r="4" fill="#e0392e"/><circle cx="210" cy="40" r="4" fill="#e0392e"/><circle cx="180.0" cy="115.0" r="9" class="c-marca" stroke="#e0392e"/><text x="180.0" y="119.0" class="c-num" text-anchor="middle">1</text></g><g class="cable" data-paso="1"><path d="M150 240L180 240L180 400L210 400" class="c-halo"/><path d="M150 240L180 240L180 400L210 400" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="240" r="4" fill="var(--tinta)"/><circle cx="210" cy="400" r="4" fill="var(--tinta)"/><circle cx="180.0" cy="320.0" r="9" class="c-marca" stroke="var(--tinta)"/><text x="180.0" y="324.0" class="c-num" text-anchor="middle">1</text></g><a href="../componentes/fuente.html" tabindex="-1" aria-label="Ficha: Fuente MB102 en 5 V"><rect x="20" y="155" width="130" height="120" rx="8" fill="#2b3a44" stroke="var(--tinta)" stroke-width="2"/><rect x="20" y="200" width="34" height="34" fill="#c4ccd0" stroke="var(--tinta)" stroke-width="2"/><text x="90" y="177" class="c-placa" text-anchor="middle">MB102</text><text x="139" y="194" class="c-pin" text-anchor="end">5V</text><text x="139" y="244" class="c-pin" text-anchor="end">GND</text><text x="85" y="295" class="c-nota" text-anchor="middle">fuente de 5 V</text></a><a href="../componentes/resistencia.html" tabindex="-1" aria-label="Ficha: Resistencia de 100 Ω"><g transform="rotate(90 300 70)"><path d="M300 70h10M346 70h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="310" y="63" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="316" y="63" width="4" height="14" fill="#7a4a21"/><rect x="323" y="63" width="4" height="14" fill="#1a1a1a"/><rect x="330" y="63" width="4" height="14" fill="#7a4a21"/><rect x="339" y="63" width="3" height="14" fill="#c9a227"/></g><text x="314" y="103" class="c-nota" text-anchor="start">100 Ω</text></a><a href="../componentes/buzzer.html" tabindex="-1" aria-label="Ficha: Buzzer"><path d="M440 200v70" stroke="#8a979e" stroke-width="3"/><circle cx="440" cy="235" r="22" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><circle cx="440" cy="235" r="5" fill="#8a979e"/><text x="454" y="210" class="c-nota" text-anchor="start">+</text><text x="470" y="240" class="c-nota" text-anchor="start">buzzer</text></a></svg></figure><ol class="armado-pasos"><li data-paso="1">Con la fuente apagada: su <strong>5V</strong> al riel + y su <strong>GND</strong> al riel −.</li><li data-paso="2">La pata <strong>−</strong> del buzzer al riel −.</li><li data-paso="3">Del riel + a la resistencia de <strong>100 Ω</strong>. Con su otra punta toquen la pata <strong>+</strong>, <strong>solo un segundo</strong>.</li></ol></div><div class="tabla"><table>
 <thead>
 <tr>
 <th>Escuchan</th>
@@ -72,8 +70,17 @@
 <td><strong>Pasivo</strong></td>
 <td>Necesita <code>tone(6, 440)</code>, y puede tocar melodías</td>
 </tr>
+<tr>
+<td>Nada</td>
+<td>Puede estar al revés o dañado</td>
+<td>Cambien las patas y repitan</td>
+</tr>
 </tbody>
 </table></div>
+<ul>
+<li><strong>Si funciona:</strong> pita o hace clic.</li>
+<li><strong>Si no:</strong> revisen la pata <strong>+</strong> y el riel −.</li>
+</ul>
 <p>No lo dejen conectado: un pasivo con 5 V fijos puede calentarse.</p>
 
 <h2>Se usa en</h2>

@@ -20,15 +20,21 @@ La pata **+** al pin 6 y la otra a GND. Una resistencia de 100 Ω en el camino c
 
 ## ¿Está buena?
 
-**¿Activo o pasivo?** Un activo trae adentro un circuito que lo hace vibrar solo. Un pasivo necesita que el Arduino lo haga vibrar.
+**¿Activo o pasivo?** Un activo trae adentro un circuito que lo hace vibrar solo. Un pasivo necesita que el Arduino lo haga vibrar. La prueba de abajo lo dice.
 
-1. Conecten la pata **−** del buzzer a `GND` del Arduino.
-2. En la pata **+** pongan una resistencia de 100 Ω.
-3. Con el Arduino encendido, toquen el pin `5V` con la otra punta de la resistencia, **solo un segundo**.
+## Pruébenlo
+
+```circuito
+p-buzzer
+```
 
 | Escuchan | Es | Qué significa |
 |---|---|---|
 | Un pitido mientras tocan | **Activo** | Suena con `digitalWrite(6, HIGH)` |
 | Solo un "clic" | **Pasivo** | Necesita `tone(6, 440)`, y puede tocar melodías |
+| Nada | Puede estar al revés o dañado | Cambien las patas y repitan |
+
+- **Si funciona:** pita o hace clic.
+- **Si no:** revisen la pata **+** y el riel −.
 
 No lo dejen conectado: un pasivo con 5 V fijos puede calentarse.
