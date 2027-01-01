@@ -139,3 +139,9 @@ export const compuerta = (tipo, a, b) => (tipo === "y" ? a && b : tipo === "o" ?
 
 /** 555 como parpadeo (astable): veces por segundo, según la hoja de datos. */
 export const parpadeo555 = (r1, r2, faradios) => 1.44 / ((r1 + 2 * r2) * faradios);
+
+/** Semáforo: después de n pulsos, el contador vale B A y de ahí sale la luz. */
+export const semaforo = (pulsos) => {
+  const a = pulsos % 2, b = Math.floor(pulsos / 2) % 2;
+  return { a, b, luz: !b ? "verde" : a ? "rojo" : "amarillo" };
+};

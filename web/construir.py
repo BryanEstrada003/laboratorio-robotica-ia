@@ -58,7 +58,7 @@ TALLERES = [
     (3, "t3-incendio", "Alarma de incendio en una maqueta", "03-piedra-papel-tijera", "Comparar con un límite", [("hermosa", "203-204, 340 y 354"), ("torrente", "423-428")]),
     (4, "t4-compuertas", "Sin falsas alarmas: compuertas", "04-varita-magica", "Y, O, NO y tabla de verdad", [("hermosa", "471-476"), ("platt", "186-195")]),
     (5, None, "Regadera autónoma", "05-reciclaje", "Mover una carga y esperar", [("hermosa", "323-325"), ("platt", "141-150")]),
-    (6, None, "Incubadora de maqueta: ¿compuertas o Arduino?", "06-robot-asistente", "Elegir y justificar", [("hermosa", "454-455 y 470-482")]),
+    (6, "t6-semaforo", "Semáforo: ¿compuertas o Arduino?", "06-robot-asistente", "Contar y decidir sin programa", [("hermosa", "317-321 y 471-476")]),
     (7, None, "Dos Arduinos que conversan", None, "Un mensaje y un acuerdo", [("hermosa", "465-468")]),
     (8, None, "La maqueta en el celular", None, "Red local con ESP32", []),
 ]
@@ -67,7 +67,7 @@ DIBUJOS = {
     "leccion": [("resistencia", "multimetro"), ("boton",), ("servo", "potenciometro"), ("ldr", "ntc"), ("chip",),
                 ("diodo", "led"), ("transistor", "rele"), ("capacitor",), ("chip", "capacitor")],
     "taller": [("aluminio", "led"), ("ldr", "transistor"), ("ntc", "potenciometro"), ("chip", "buzzer"), ("humedad", "bomba"),
-               ("ntc", "chip"), ("arduino", "jumpers"), ("esp32",)],
+               ("led", "chip"), ("arduino", "jumpers"), ("esp32",)],
 }
 # Los nueve escalones: nombre y dibujo.
 ESCALONES = [("Sin electrónica", "carton"), ("Interruptor y LED", "led"), ("Sensor y transistor", "transistor"),
@@ -91,7 +91,7 @@ INVENTARIO = {
     "Teclado": "teclado", "Caja azul": "rele",
 }
 COMPRAS = {
-    "Multímetro": "multimetro", "Transistor": "transistor", "LM358": "lm358", "Compuertas": "chip", "Temporizador": "chip", "Diodos": "diodo",
+    "Multímetro": "multimetro", "Transistor": "transistor", "LM358": "lm358", "Compuertas": "chip", "Temporizador": "chip", "Diodos": "diodo", "Chip 74HC74": "chip",
     "Capacitores": "capacitor", "Sensor de humedad": "humedad", "Bomba": "bomba", "ESP32 DevKit": "esp32", "Base USB": "esp32cam",
 }
 MODELOS = ("blaze_face_short_range.tflite", "hand_landmarker.task")

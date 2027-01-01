@@ -164,6 +164,7 @@ input[type=range] { width: 100%; accent-color: var(--menos); }
 .pieza-fila .icono { width: 3.5rem; }
 .lienzo { margin: 0; overflow-x: auto; background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: .5rem; }
 .circuito-dibujo { display: block; width: 100%; min-width: 36rem; height: auto; }
+.circuito-dibujo.ancho { min-width: 62rem; }
 .c-pin, .c-placa { fill: #fff; font: 600 12px var(--mono); }
 .c-placa { font-size: 16px; }
 .c-nota { fill: var(--tinta); font-size: 13px; paint-order: stroke; stroke: var(--hoja); stroke-width: 3px; }

@@ -36,11 +36,8 @@ for nombre, circuito in CIRCUITOS.items():
         if clave in COMPONENTES:
             assert COMPONENTES[clave]["kit"].startswith("Sí") == p["kit"], f"{nombre}: {clave}, ¿está en el kit?"
 
-# Cada ficha dice cómo probar su pieza. Faltan los lotes B (con Arduino) y C (por comprar y herramientas).
-PENDIENTES = {"servo", "pasoapaso", "dht11", "lm35", "sonido", "infrarrojo", "joystick", "teclado", "rfid", "lcd", "esp32cam", "arduino",
-              "transistor", "lm358", "compuertas", "ne555", "capacitor", "ultrasonido", "pir", "reed", "acelerometro",
-              "resistencia", "protoboard", "jumpers", "fuente", "multimetro"}
-for clave in set(COMPONENTES) - PENDIENTES:
+# Cada ficha dice cómo probar su pieza.
+for clave in COMPONENTES:
     texto = (RAIZ / f"estudio/componentes/{clave}.md").read_text(encoding="utf-8")
     assert "## Pruébenlo" in texto and f"```circuito\np-{clave}\n```" in texto and "**Si no:**" in texto, f"{clave}: sin prueba"
 

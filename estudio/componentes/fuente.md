@@ -23,3 +23,12 @@ Se encaja en una punta de la protoboard, con los + y − sobre los rieles que co
 Sin nada más conectado, midan con el multímetro entre los rieles: cerca de 5 V.
 
 > Si un circuito se calienta o huele raro, apáguenla primero y piensen después.
+
+## Pruébenlo
+
+```circuito
+p-fuente
+```
+
+- **Si funciona:** el LED enciende y el puente está en 5V.
+- **Si no:** revisen la entrada de energía, el botón de encendido y que el + caiga en el riel rojo.

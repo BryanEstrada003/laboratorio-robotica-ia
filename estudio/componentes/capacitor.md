@@ -21,3 +21,14 @@ El **cerámico** de 100 nF va pegado a cada chip, entre su alimentación y GND, 
 ## ¿Está buena?
 
 Con el multímetro en ohmios, sobre un electrolítico descargado, el número sube solo mientras se carga. Si marca 0 fijo, está en corto. Los de 100 nF cargan tan rápido que así no se nota.
+
+## Pruébenlo
+
+El electrolítico tiene polaridad: la franja al −.
+
+```circuito
+p-capacitor
+```
+
+- **Si funciona:** el LED da un destello que se apaga poco a poco.
+- **Si no:** si no brilla nada, revisen la franja y el LED. Si brilla muy débil, mírenlo con poca luz.

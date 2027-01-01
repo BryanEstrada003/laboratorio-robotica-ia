@@ -75,11 +75,66 @@ for nombre, c in CIRCUITOS.items():
         if p["tipo"] == "led":
             assert not (raiz(f"{clave}.mas") == raiz("vcc") and raiz(f"{clave}.menos") == raiz("gnd")), f"{nombre}: {clave} sin resistencia"
 
+# Semáforo sin Arduino: se simulan el 74HC74 y el 74HC08 siguiendo los cables dibujados.
+def simular(nombre, pulsos):
+    c = CIRCUITOS[nombre]
+    grupo = {}
+
+    def red(e):
+        while grupo.setdefault(e, e) != e:
+            e = grupo[e]
+        return e
+
+    for _, lista in c["pasos"]:
+        for a, b, *_ in lista:
+            grupo[red(a)] = red(b)
+    for pata in ("1", "4", "10", "13", "14"):
+        assert red(f"u1.{pata}") == red("vcc"), f"{nombre}: la pata {pata} del 74HC74 no va a 5 V"
+    assert red("u1.7") == red("gnd") and red("u1.3") == red("reloj.sal"), f"{nombre}: GND o reloj mal puestos"
+    q = [0, 0]
+
+    def valores(reloj):
+        v = {red("vcc"): 1, red("gnd"): 0, red("reloj.sal"): reloj}
+        for i, (directa, negada) in enumerate((("u1.5", "u1.6"), ("u1.9", "u1.8"))):
+            v[red(directa)], v[red(negada)] = q[i], 1 - q[i]
+        if "u2" in c["piezas"]:
+            for x, y, s in (("1", "2", "3"), ("4", "5", "6")):
+                v[red(f"u2.{s}")] = v[red(f"u2.{x}")] & v[red(f"u2.{y}")]
+        return v
+
+    antes, estados = valores(0), []
+    for _ in range(pulsos):
+        v = valores(0)
+        estados.append({led: v[red(f"{r}.a")] for led, r in (("verde", "rv"), ("amarillo", "ra"), ("rojo", "rr"))} if "u2" in c["piezas"]
+                       else {"a": v[red("r1.a")], "b": v[red("r2.a")]})
+        for reloj in (1, 0):
+            cambio = True
+            while cambio:
+                v, cambio = valores(reloj), False
+                for i, (clk, d) in enumerate((("u1.3", "u1.2"), ("u1.11", "u1.12"))):
+                    if antes[red(clk)] == 0 and v[red(clk)] == 1:
+                        q[i], cambio = antes[red(d)], True
+                antes = v
+    return estados
+
+
+assert [(e["b"], e["a"]) for e in simular("t6-contador", 5)] == [(0, 0), (0, 1), (1, 0), (1, 1), (0, 0)], "t6-contador no cuenta"
+luces = [[k for k, x in e.items() if x] for e in simular("t6-semaforo", 8)]
+assert luces == [["verde"], ["verde"], ["amarillo"], ["rojo"]] * 2, f"t6-semaforo: {luces}"
+for pata in ("9", "10", "12", "13"):
+    assert any({f"u2.{pata}", "gnd"} == set(c[:2]) for _, l in CIRCUITOS["t6-semaforo"]["pasos"] for c in l), f"entrada {pata} al aire"
+
 # Cada rótulo de la ESP32-CAM queda a la altura del cable que le toca.
 dibujo = dibujar("05-esp32cam")
 for rotulo, terminal in (("U0T", "cam.u0t"), ("GND", "cam.gnd")):
     altura = int(re.search(rf'y="(\d+)" class="c-pin">{rotulo}<', dibujo)[1]) - 4
     assert altura == CIRCUITOS["05-esp32cam"]["terminales"][terminal][1], f"05-esp32cam: el rótulo {rotulo} no está junto a su cable"
+
+# Los cables van en ángulo recto: una diagonal hacia una pata de chip delata una altura equivocada.
+for nombre in ("t4-compuertas", "l9-555", "t6-contador", "t6-semaforo", "p-flipflop", "p-lm358", "p-compuertas"):
+    for trazo in re.findall(r'<path d="M([0-9. L-]+)" class="c-halo"', dibujar(nombre)):
+        puntos = [tuple(map(float, q.split())) for q in trazo.split("L")]
+        assert all(a[0] == b[0] or a[1] == b[1] for a, b in zip(puntos, puntos[1:])), f"{nombre}: cable en diagonal {trazo}"
 
 # Las patas de un chip se cuentan dando la vuelta: la 1 y la última quedan frente a frente.
 assert patas_chip(8)["1"][1] == patas_chip(8)["8"][1] and patas_chip(14)["7"][1] == patas_chip(14)["8"][1]

@@ -10,13 +10,14 @@ Con el kit ya pueden hacer casi todos los proyectos, la lección 1 y el taller 1
 | Transistor 2N2222 (PN2222A o P2N2222A) | 5 | Taller 2 y más adelante el relé. Son delicados: conviene tener repuesto |
 | LM358, de 8 patas para protoboard (DIP) | 2 | Taller 3 |
 
-## Después: lógica y regadera
+## Después: lógica, semáforo y regadera
 
 | Pieza | Cuántas | Para qué |
 |---|---|---|
 | Compuertas 74HC08 (AND), 74HC32 (OR) y 74HC04 (NOT), DIP | 1 de cada una | Taller 4 y lección 5 |
-| Temporizador 555, DIP | 2 | Taller 5 y lección 9 |
-| Capacitores de 100 nF, 10 µF y 100 µF | 5 de cada uno | Talleres 4 y 5, lecciones 8 y 9 |
+| Temporizador 555, DIP | 2 | Talleres 5 y 6, lección 9 |
+| Chip 74HC74, DIP | 1 | Taller 6, el semáforo |
+| Capacitores de 100 nF, 10 µF y 100 µF | 5 de cada uno | Talleres 4 a 6, lecciones 8 y 9 |
 | Sensor de humedad de suelo | 1 | Taller 5 |
 | Bomba pequeña de 5 V, con manguera | 1 | Taller 5. Primero se prueba todo con un LED |
 

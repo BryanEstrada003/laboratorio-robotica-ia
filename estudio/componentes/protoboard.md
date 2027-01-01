@@ -21,3 +21,14 @@ Lleven 5 V al riel **+** y GND al riel **−**. Cada pata de una pieza va en una
 ## ¿Está buena?
 
 Con el multímetro en continuidad, toquen dos agujeros de la misma columna: debe pitar. Prueben también el riel de punta a punta, porque en algunas protoboards está cortado a la mitad.
+
+## Pruébenlo
+
+Armen el LED y muévanlo, con sus cables, a otras columnas y a la otra mitad de los rieles.
+
+```circuito
+p-protoboard
+```
+
+- **Si funciona:** enciende en todas partes.
+- **Si no:** si no enciende en una mitad del riel, está cortado a la mitad: unan las dos partes con un cable.

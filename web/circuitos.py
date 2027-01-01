@@ -15,7 +15,7 @@ from dibujos import T, icono, resistencia_en, valor
 # Patas del Arduino dibujado: alto de cada una.
 DIGITALES = {"GND": 60, "13": 82, "12": 104, "11": 126, "10": 148, "9": 170, "8": 192,
              "7": 220, "6": 242, "5": 264, "4": 286, "3": 308, "2": 330, "0": 346}
-IZQUIERDAS = {"5V": 150, "GND2": 176, "A0": 240, "A1": 262}
+IZQUIERDAS = {"3.3V": 128, "5V": 150, "GND2": 176, "A0": 240, "A1": 262, "A4": 304, "A5": 326}
 
 COLORES = {"negro": "var(--tinta)", "rojo": "#e0392e", "verde": "#1f9e52", "azul": "#2f7ae0",
            "amarillo": "#d99a00", "morado": "#8a45b5", "celeste": "#0f9aa8"}
@@ -38,6 +38,9 @@ PATAS = {
     "buzzer": {"mas": (0, 0), "menos": (0, 70)},
     "motor": {"a": (0, 0), "b": (0, 70)},
     "inclinacion": {"a": (0, 0), "b": (0, 64)},
+    "reed": {"a": (0, 0), "b": (0, 64)},
+    "multimetro": {"com": (-30, -60), "v": (30, -60)},
+    "reloj": {"sal": (40, 0)},
     # 5161AS de frente: 10 a 6 arriba y 1 a 5 abajo.
     "display": {str(10 - i): (30 * i - 60, 0) for i in range(5)} | {str(i + 1): (30 * i - 60, 120) for i in range(5)},
 }
@@ -535,9 +538,9 @@ def _prueba(titulo, piezas, pasos, alto=440, ancho=660):
             "piezas": _5v(piezas), "pines": {}, "pasos": [_fuente_a_rieles(alto - 40), *pasos]}
 
 
-def _con_led(titulo, clave, nombre, al_final):
+def _con_led(titulo, clave, nombre, al_final, kit=True):
     """La pieza deja pasar la corriente hacia un LED, con su resistencia."""
-    return _prueba(titulo, {"x": _p(clave, nombre, 380, 60), "r": _r("Resistencia de 330 Ω", 330, 380, 150),
+    return _prueba(titulo, {"x": _p(clave, nombre, 380, 60, kit), "r": _r("Resistencia de 330 Ω", 330, 380, 150),
                             "led": _p("led", "LED rojo", 380, 240)},
                    [(f"En serie: riel +, **{nombre.lower()}**, resistencia de **330 Ω** y la pata larga del LED.",
                      [("vcc", "x.a", "rojo"), ("x.b", "r.a", "amarillo"), ("r.b", "led.mas", "verde")]),
@@ -617,6 +620,275 @@ CIRCUITOS |= {
 }
 
 
+def _modulo(titulo, clave, nombre, patas, kit=True, ultimo=_REVISEN, antes=()):
+    """Prueba de un módulo con Arduino. patas: (rótulo, adónde): "vcc", "gnd", un pin del Arduino o None."""
+    y0, x = 70 if len(patas) > 6 else 130, 560
+    fondo = max(y0 + 40 * len(patas) + 34, 390)
+    terminales, energia, senales, libres = {}, [], [], 0
+    gnds = 0
+    for i, (_, destino) in enumerate(patas):
+        t, y = f"m.{i}", y0 + 40 * i
+        terminales[t] = (x, y)
+        if destino == "vcc":
+            energia.append(("vcc", t, "rojo"))
+        elif destino == "gnd":
+            gx, abajo = x - 14 - 10 * gnds, fondo + 14 * gnds
+            energia.append((t, "gnd", "negro", [(gx, y), (gx, abajo)], (700 - 30 * gnds, abajo)))
+            gnds += 1
+        elif destino:
+            n = len(senales)
+            vx, color = 352 + 15 * n, ("amarillo", "verde", "azul", "morado", "celeste")[n % 5]
+            ax, ay = (240, DIGITALES[destino]) if destino in DIGITALES else (60, IZQUIERDAS[destino])
+            if destino in DIGITALES:
+                via = [(vx, ay), (vx, y)]
+            else:  # los pines de la izquierda rodean la placa por debajo
+                izq, abajo = 44 - 8 * libres, fondo + 14 * (libres + 3)
+                via, libres = [(izq, ay), (izq, abajo), (vx, abajo), (vx, y)], libres + 1
+            senales.append((f"ard.{destino}", t, color, via, (500, y)))
+    pines = ", ".join(f"**{r}** a **{d}**" for r, d in patas if d and d not in ("vcc", "gnd"))
+    pasos = [_ALIMENTAR, *antes]
+    if energia:
+        pasos.append(("Energía del módulo: sus patas de **+** al riel + y las de **GND** al riel −.", energia))
+    if senales:
+        pasos.append((f"Señales: {pines}.", senales))
+    pasos.append((ultimo, []))
+    alto = fondo + 14 * (libres + 3) + 20
+    return {"titulo": titulo, "probado": False, "ancho": 820, "alto": alto,
+            "rieles": [("vcc", 320, 40, fondo - 20, "rojo", "riel +"), ("gnd", 760, 40, fondo + 40, "negro", "riel −")],
+            "piezas": _ard({"m": _p("modulo", nombre, x, y0, kit, ficha=clave, rotulo=nombre, patas=[r for r, _ in patas])}),
+            "terminales": terminales, "pines": {}, "pasos": pasos}
+
+
+def _como(nombre, titulo, piezas=()):
+    """El mismo circuito de otra prueba, para otra ficha."""
+    c = CIRCUITOS[nombre]
+    return {**c, "titulo": titulo, "piezas": {**c["piezas"], **dict(piezas)}}
+
+
+CIRCUITOS |= {
+    # Lote B: con Arduino.
+    "p-servo": _modulo("Probar un servo", "servo", "Servomotor SG90", [("Naranja", "7"), ("Rojo", "vcc"), ("Café", "gnd")]),
+    "p-pasoapaso": _modulo("Probar el motor paso a paso", "pasoapaso", "Placa ULN2003 con su motor",
+                           [("IN1", "8"), ("IN2", "9"), ("IN3", "10"), ("IN4", "11"), ("+", "vcc"), ("−", "gnd")]),
+    "p-dht11": _modulo("Probar el DHT11", "dht11", "DHT11", [("S", "2"), ("VCC +", "vcc"), ("GND −", "gnd")]),
+    "p-lm35": _modulo("Probar el LM35", "lm35", "LM35", [("5 V", "vcc"), ("Salida", "A0"), ("GND", "gnd")]),
+    "p-sonido": _modulo("Probar el sensor de sonido", "sonido", "Sensor KY-038", [("AO", None), ("G", "gnd"), ("+", "vcc"), ("DO", "2")]),
+    "p-infrarrojo": _modulo("Probar el receptor infrarrojo", "infrarrojo", "Receptor infrarrojo", [("S", "2"), ("+", "vcc"), ("−", "gnd")]),
+    "p-joystick": _modulo("Probar el joystick", "joystick", "Joystick",
+                          [("GND", "gnd"), ("+5V", "vcc"), ("VRx", "A0"), ("VRy", "A1"), ("SW", "2")]),
+    "p-teclado": _modulo("Probar el teclado", "teclado", "Teclado 4x4", [(str(i), str(10 - i)) for i in range(1, 9)]),
+    "p-rfid": _modulo("Probar el lector RFID", "rfid", "Lector RC522",
+                      [("3.3V", "3.3V"), ("RST", "9"), ("GND", "gnd"), ("IRQ", None), ("MISO", "12"), ("MOSI", "11"), ("SCK", "13"), ("SDA", "10")]),
+    "p-lcd": _modulo("Probar la pantalla", "lcd", "Pantalla LCD 16x2",
+                     [("VSS", "gnd"), ("VDD", "vcc"), ("V0", "gnd"), ("RS", "12"), ("RW", "gnd"), ("E", "11"),
+                      ("D4", "5"), ("D5", "4"), ("D6", "3"), ("D7", "2"), ("A", None), ("K", "gnd")]),
+    "p-ultrasonido": _modulo("Probar el ultrasonido", "ultrasonido", "Ultrasonido HC-SR04",
+                             [("VCC", "vcc"), ("Trig", "9"), ("Echo", "10"), ("GND", "gnd")]),
+    "p-arduino": {"titulo": "Probar el Arduino", "probado": False, "ancho": 780, "alto": 390, "rieles": [],
+                  "piezas": {"arduino": {"tipo": "arduino", "nombre": "Arduino UNO y cable USB", "kit": True}},
+                  "terminales": {}, "pines": {},
+                  "pasos": [("Sin nada conectado a sus pines, enchufen el **cable USB** a la computadora.", []),
+                            ("Suban el ejemplo **Blink**.", [])]},
+    "p-esp32cam": _como("05-esp32cam", "Conectar la ESP32-CAM"),
+    # Lote C: por comprar y herramientas.
+    "p-pir": _modulo("Probar el sensor PIR", "pir", "Sensor PIR", [("VCC", "vcc"), ("OUT", "2"), ("GND", "gnd")], kit=False),
+    "p-acelerometro": _modulo("Probar el acelerómetro", "acelerometro", "MPU6050",
+                              [("VCC", "vcc"), ("GND", "gnd"), ("SCL", "A5"), ("SDA", "A4")], kit=False),
+    "p-reed": _con_led("Probar un sensor magnético", "reed", "Sensor magnético", "Acerquen y alejen el imán.", kit=False),
+    "p-transistor": _prueba("Probar un transistor",
+                            {"boton": _p("boton", "Botón", 300, 70), "rb": _r("Resistencia de 1 kΩ", 1000, 300, 180),
+                             "q": _p("transistor", "Transistor 2N2222", 420, 330, False),
+                             "r": _r("Resistencia de 330 Ω", 330, 432, 70), "led": _p("led", "LED rojo", 432, 170)},
+                            [("**Emisor** al riel −. Del riel + al botón, **1 kΩ** y la **base**.",
+                              [("q.e", "gnd", "negro"), ("vcc", "boton.a", "rojo"), ("boton.b", "rb.a", "verde"), ("rb.b", "q.b", "verde", [(300, 330)])]),
+                             ("Del riel + a **330 Ω**, LED y **colector**.",
+                              [("vcc", "r.a", "rojo"), ("r.b", "led.mas", "amarillo"), ("led.menos", "q.c", "amarillo")]),
+                             ("Aprieten el botón.", [])]),
+    "p-lm358": _prueba("Probar el LM358",
+                       {"u1": _p("chip", "Chip LM358", 440, 150, False, ficha="lm358", rotulo="LM358", cuantas=8, vcc="8", gnd="4"),
+                        "ra": _r("Resistencia de 10 kΩ", 10000, 310, 70),
+                        "r": _r("Resistencia de 330 Ω", 330, 220, 200), "led": _p("led", "LED rojo", 220, 300)},
+                       [("Pata **8** al riel + y pata **4** al riel −.",
+                         [("u1.8", "vcc", "rojo", [(520, 150), (520, 40)], (520, 90)), ("u1.4", "gnd", "negro", [(370, 240), (370, 400)], (370, 370))]),
+                        ("Pata **3** al riel + a través de **10 kΩ**, y pata **2** al riel −.",
+                         [("vcc", "ra.a", "rojo"), ("ra.b", "u1.3", "verde", [(310, 210)], (310, 160)),
+                          ("u1.2", "gnd", "morado", [(355, 180), (355, 400)], (355, 340))]),
+                        ("Pata **1** a **330 Ω**, LED y riel −.",
+                         [("u1.1", "r.a", "amarillo", [(220, 150)], (260, 150)), ("r.b", "led.mas", "amarillo"), ("led.menos", "gnd", "negro")]),
+                        ("Enciendan. Después **intercambien** las conexiones de las patas 2 y 3.", [])]),
+    "p-compuertas": _prueba("Probar una compuerta Y",
+                            {"u1": _p("chip", "Compuertas 74HC08", 420, 150, False, ficha="compuertas", rotulo="74HC08", cuantas=14, vcc="14", gnd="7"),
+                             "r": _r("Resistencia de 330 Ω", 330, 250, 240), "led": _p("led", "LED rojo", 250, 320)},
+                            [("Pata **14** al riel + y pata **7** al riel −.",
+                              [("u1.14", "vcc", "rojo", [(505, 150), (505, 40)], (505, 90)), ("u1.7", "gnd", "negro", [(350, 330), (350, 440)], (350, 420))]),
+                             ("Las entradas que no usan, **4, 5, 9, 10, 12 y 13**, al riel −.",
+                              [("u1.4", "gnd", "negro", [(340, 240), (340, 440)], (340, 400)), ("u1.5", "gnd", "negro", [(330, 270), (330, 440)], (330, 380)),
+                               *[(f"u1.{p}", "gnd", "negro", [(vx, y), (vx, 440)], (vx, n)) for p, y, vx, n in
+                                 (("13", 180, 520, 420), ("12", 210, 535, 390), ("10", 270, 550, 360), ("9", 300, 565, 330))]]),
+                             ("Entradas **1 y 2**: al riel + con dos cables que van a mover.",
+                              [("u1.1", "vcc", "morado", [(365, 150), (365, 40)], (365, 90)), ("u1.2", "vcc", "celeste", [(380, 180), (380, 40)], (380, 70))]),
+                             ("Salida, pata **3**: **330 Ω**, LED y riel −.",
+                              [("u1.3", "r.a", "amarillo", [(250, 210)]), ("r.b", "led.mas", "amarillo"), ("led.menos", "gnd", "negro")]),
+                             ("Enciendan y pasen las entradas 1 y 2 entre el riel + y el riel −.", [])], alto=480),
+    "p-capacitor": _prueba("Probar un capacitor",
+                           {"c": _p("capacitor", "Capacitor de 100 µF", 300, 150, False, rotulo="100 µF"),
+                            "r": _r("Resistencia de 4.7 kΩ", 4700, 440, 150), "led": _p("led", "LED rojo", 440, 250)},
+                           [("Pata **−** (franja) del capacitor al riel −.", [("c.b", "gnd", "negro")]),
+                            ("De su pata **+** a **4.7 kΩ**, LED y riel −.",
+                             [("c.a", "r.a", "amarillo", [(300, 120), (440, 120)]), ("r.b", "led.mas", "verde"), ("led.menos", "gnd", "negro")]),
+                            ("Toquen con un cable del riel + la pata **+** un momento, y quítenlo.", [("vcc", "c.a", "rojo")])]),
+}
+CIRCUITOS |= {
+    "p-ne555": _como("l9-555", "Probar el 555"),
+    "p-resistencia": _como("p-led", "Probar una resistencia"),
+    "p-protoboard": _como("p-led", "Probar la protoboard"),
+    "p-jumpers": _como("p-led", "Probar un cable jumper"),
+    "p-fuente": _como("p-led", "Probar la fuente"),
+    "p-multimetro": _prueba("Probar el multímetro", {"multimetro": _p("multimetro", "Multímetro", 420, 220, False)}, [("Con la perilla en voltaje continuo (V⎓, 20): punta **negra** en el riel − y **roja** en el riel +.",
+                            [("multimetro.com", "gnd", "negro", [(390, 130), (320, 130), (320, 400)], (320, 320)), ("multimetro.v", "vcc", "rojo")])]),
+}
+
+
+# ---------- Taller 6: semáforo ----------
+VERDE, AMARILLO = "#2fd36b", "#ffd43b"
+
+
+def _luz(nombre, x, y, color=None):
+    return _p("led", nombre, x, y, **({"color": color} if color else {}), rotulo=nombre.split()[1])
+
+
+def _reloj():
+    return _p("reloj", "Reloj con el 555 (etapa 1)", 300, 200, False, ficha="ne555")
+
+
+def _chip74(clave, nombre, rotulo, x):
+    return _p("chip", nombre, x, 140, False, ficha=clave, rotulo=rotulo, cuantas=14, vcc="14", gnd="7")
+
+
+_u1 = lambda: _chip74("flipflop", "Chip 74HC74", "74HC74", 520)
+_CIEN = lambda x: _p("capacitor", "Capacitor de 100 nF", x, 150, False)
+# El contador: igual en las etapas 2 y 3.
+_CONTAR_DETALLE = [
+    ("74HC74 a caballo sobre la zanja, **muesca** arriba. Pata **14** al riel +, pata **7** al riel − y **100 nF** entre los rieles.",
+     [("u1.14", "vcc", "rojo", [(600, 140), (600, 40)], (600, 90)), ("u1.7", "gnd", "negro", [(440, 320), (440, 500)], (440, 470))]),
+    ("Patas **1, 4, 10 y 13** al riel + (así no se borran ni se fijan solas).",
+     [("u1.1", "vcc", "rojo", [(440, 140), (440, 40)], (440, 90)), ("u1.4", "vcc", "rojo", [(420, 230), (420, 40)], (420, 110)),
+      ("u1.10", "vcc", "rojo", [(625, 260), (625, 40)], (625, 130)), ("u1.13", "vcc", "rojo", [(612, 170), (612, 40)], (612, 70))]),
+    ("La pata **3** recibe el reloj: la pata 3 del 555.", [("reloj.sal", "u1.3", "amarillo")]),
+    ("Pata **2** con la **6**, y pata **12** con la **8**: así cada mitad cambia de 0 a 1 y de 1 a 0.",
+     [("u1.2", "u1.6", "verde", [(395, 170), (395, 290)], (395, 250)), ("u1.12", "u1.8", "verde", [(640, 200), (640, 320)], (640, 240))]),
+    ("Pata **11** con la **6**: la primera mitad le da el paso a la segunda.",
+     [("u1.6", "u1.11", "morado", [(452, 290), (452, 352), (590, 352), (590, 230)], (520, 352))]),
+]
+
+
+
+def _junto(texto, *cuales):
+    return (texto, [cable for i in cuales for cable in _CONTAR_DETALLE[i][1]])
+
+
+_CONTAR = [
+    _junto("74HC74 a caballo sobre la zanja, **muesca** arriba. Patas **14, 1, 4, 10 y 13** al riel + y pata **7** al riel −.", 0, 1),
+    _junto("La pata **3** recibe el reloj: la pata 3 del 555.", 2),
+    _junto("Pata **2** con la **6**, pata **12** con la **8**, y pata **11** con la **6**.", 3, 4),
+]
+
+
+def _sin_cambios(pasos, fondo):
+    """Baja el riel − hasta `fondo` en las esquinas que lo usan."""
+    return [(t, [tuple([*c[:3], *([[(x, fondo if y == 500 else y) for x, y in c[3]]] if len(c) > 3 else []),
+                        *([(c[4][0], c[4][1] - 500 + fondo if c[4][1] == 470 else c[4][1])] if len(c) > 4 else [])]) for c in cables])
+            for t, cables in pasos]
+
+
+_reloj555 = CIRCUITOS["l9-555"]
+CIRCUITOS |= {
+    "t6-arduino": {
+        "titulo": "El semáforo con Arduino", "probado": False, "ancho": 780, "alto": 390,
+        "rieles": [("gnd", 720, 40, 350, "negro", "riel −")],
+        "piezas": _ard({"rr": _r("Resistencia de 330 Ω", 330, 420, 90), "ra": _r("Resistencia de 330 Ω", 330, 420, 180),
+                        "rv": _r("Resistencia de 330 Ω", 330, 420, 270), "rojo": _luz("LED rojo", 560, 90),
+                        "amarillo": _luz("LED amarillo", 560, 180, AMARILLO), "verde": _luz("LED verde", 560, 270, VERDE)}),
+        "terminales": {f"{n}.{pata}": (x + dx, y) for n, x, y in (("rr", 420, 90), ("ra", 420, 180), ("rv", 420, 270))
+                       for pata, dx in (("a", 0), ("b", 56)) for x, y in ((x, y),)}
+                      | {f"{n}.{pata}": (560 + dx, y) for n, y in (("rojo", 90), ("amarillo", 180), ("verde", 270))
+                         for pata, dx in (("mas", 0), ("menos", 56))},
+        "pines": {},
+        "pasos": [_GND,
+                  ("Pin **11** a una **330 Ω**, de ahí a la pata larga del LED **rojo**, y la corta al riel −.",
+                   [("ard.11", "rr.a", "rojo", [(320, 126), (320, 90)], (370, 90)), ("rr.b", "rojo.mas", "rojo"), ("rojo.menos", "gnd", "negro")]),
+                  ("Igual con el pin **10** y el LED **amarillo**.",
+                   [("ard.10", "ra.a", "amarillo", [(340, 148), (340, 180)], (390, 180)), ("ra.b", "amarillo.mas", "amarillo"), ("amarillo.menos", "gnd", "negro")]),
+                  ("Igual con el pin **9** y el LED **verde**.",
+                   [("ard.9", "rv.a", "verde", [(300, 170), (300, 270)], (370, 270)), ("rv.b", "verde.mas", "verde"), ("verde.menos", "gnd", "negro")]),
+                  (_REVISEN, [])],
+    },
+    "t6-reloj": {
+        **_reloj555, "titulo": "Etapa 1: el reloj",
+        "piezas": {**_reloj555["piezas"], "r2": _r("Resistencia de 10 kΩ", 10000, 690, 215),
+                   "c": _p("capacitor", "Capacitor de 100 µF", 380, 345, False, rotulo="100 µF")},
+        "pasos": [(t.replace("47 kΩ", "10 kΩ").replace("10 µF", "100 µF"), cables) for t, cables in _reloj555["pasos"]],
+    },
+    "t6-contador": {
+        "titulo": "Etapa 2: contar de 0 a 3", "probado": False, "fuente": "5v", "ancho": 860, "alto": 540,
+        "rieles_h": [("vcc", 40, 210, 820, "rojo", "riel +"), ("gnd", 500, 210, 820, "negro", "riel −")],
+        "piezas": _5v({"reloj": _reloj(), "u1": _u1(), "c1": _CIEN(780),
+                       "r1": _r("Resistencia de 330 Ω", 330, 360, 365), "a": _luz("LED A", 360, 425),
+                       "r2": _r("Resistencia de 330 Ω", 330, 700, 330), "b": _luz("LED B", 700, 400)}),
+        "pines": {},
+        "pasos": [_fuente_a_rieles(500), *_sin_cambios(_CONTAR, 500),
+                  ("LED **A** en la pata **5** y LED **B** en la pata **9**, cada uno con **330 Ω**.",
+                   [("u1.5", "r1.a", "celeste", [(360, 260)], (385, 260)), ("r1.b", "a.mas", "celeste"), ("a.menos", "gnd", "negro"),
+                    ("u1.9", "r2.a", "azul", [(700, 290)], (665, 290)), ("r2.b", "b.mas", "azul"), ("b.menos", "gnd", "negro")]),
+                  ("Capacitor de 100 nF entre los rieles. Enciendan y miren los dos LED.", [("vcc", "c1.a", "rojo"), ("c1.b", "gnd", "negro")])],
+    },
+    "t6-semaforo": {
+        "titulo": "Etapa 3: el semáforo sin Arduino", "probado": False, "fuente": "5v", "ancho": 1260, "alto": 580,
+        "rieles_h": [("vcc", 40, 210, 1220, "rojo", "riel +"), ("gnd", 540, 210, 1220, "negro", "riel −")],
+        "piezas": _5v({"reloj": _reloj(), "u1": _u1(), "u2": _chip74("compuertas", "Compuertas 74HC08", "74HC08", 980),
+                       "c1": _CIEN(1150), "c2": {**_CIEN(1200), "rotulo": ""},
+                       "rv": _r("Resistencia de 330 Ω", 330, 640, 390), "verde": _luz("LED verde", 640, 450, VERDE),
+                       "ra": _r("Resistencia de 330 Ω", 330, 750, 390), "amarillo": _luz("LED amarillo", 750, 450, AMARILLO),
+                       "rr": _r("Resistencia de 330 Ω", 330, 850, 390), "rojo": _luz("LED rojo", 850, 450)}),
+        "pines": {},
+        "pasos": [_fuente_a_rieles(540),
+                  ("El contador de la etapa 2, sin los LED A y B.", [cable for _, lista in _sin_cambios(_CONTAR, 540) for cable in lista]),
+                  ("74HC08: **14** al riel +; **7** y las entradas que sobran (**9, 10, 12 y 13**) al riel −. Un **100 nF** junto a cada chip.",
+                   [("u2.14", "vcc", "rojo", [(1050, 140), (1050, 40)], (1050, 90)), ("u2.7", "gnd", "negro", [(925, 540)], (925, 520)),
+                    *[(f"u2.{p}", "gnd", "negro", [(x, y), (x, 540)], (x, n)) for p, x, y, n in
+                      (("13", 1065, 170, 500), ("12", 1080, 200, 470), ("10", 1095, 260, 440), ("9", 1110, 290, 410))],
+                    ("vcc", "c1.a", "rojo"), ("c1.b", "gnd", "negro"), ("vcc", "c2.a", "rojo"), ("c2.b", "gnd", "negro")]),
+                  ("**Verde**: pata **8** del 74HC74, 330 Ω, pata **larga** del LED verde, y la corta al riel −. Igual con los otros dos.",
+                   [("u1.8", "rv.a", "verde", [(640, 320)], (640, 355)), ("rv.b", "verde.mas", "verde"), ("verde.menos", "gnd", "negro")]),
+                  ("**Amarillo** = B **y** no A: patas **1** y **2** del 74HC08 a las patas **9** y **6** del 74HC74. La salida **3** va al LED amarillo.",
+                   [("u1.9", "u2.1", "azul", [(690, 290), (690, 100), (865, 100), (865, 140)], (785, 100)),
+                    ("u1.6", "u2.2", "morado", [(430, 290), (430, 80), (882, 80), (882, 170)], (530, 80)),
+                    ("u2.3", "ra.a", "amarillo", [(750, 200)], (750, 250)), ("ra.b", "amarillo.mas", "amarillo"), ("amarillo.menos", "gnd", "negro")]),
+                  ("**Rojo** = B **y** A: pata **4** junto a la **1**, y pata **5** a la pata **5** del 74HC74. La salida **6** va al LED rojo. Revisen y enciendan.",
+                   [("u2.1", "u2.4", "azul", [(916, 140), (916, 230)], (916, 210)),
+                    ("u1.5", "u2.5", "celeste", [(405, 260), (405, 60), (899, 60), (899, 260)], (580, 60)),
+                    ("u2.6", "rr.a", "rojo", [(850, 290)], (850, 345)), ("rr.b", "rojo.mas", "rojo"), ("rojo.menos", "gnd", "negro")]),
+                  ],
+    },
+    "p-flipflop": _prueba("Probar una mitad del 74HC74", {
+        "u1": _p("chip", "Chip 74HC74", 520, 140, False, ficha="flipflop", rotulo="74HC74", cuantas=14, vcc="14", gnd="7"),
+        "boton": _p("boton", "Botón", 300, 90), "rb": _r("Resistencia de 10 kΩ", 10000, 300, 300),
+        "r": _r("Resistencia de 330 Ω", 330, 390, 300), "led": _p("led", "LED rojo", 390, 370)},
+        [("Pata **14** al riel + y pata **7** al riel −. Patas **1, 4, 10 y 13** al riel +; **11 y 12** al riel −.",
+          [("u1.14", "vcc", "rojo", [(600, 140), (600, 40)], (600, 90)), ("u1.7", "gnd", "negro", [(440, 320), (440, 500)], (440, 470)),
+           ("u1.1", "vcc", "rojo", [(440, 140), (440, 40)], (440, 90)), ("u1.4", "vcc", "rojo", [(425, 230), (425, 40)], (425, 110)),
+           ("u1.10", "vcc", "rojo", [(625, 260), (625, 40)], (625, 130)), ("u1.13", "vcc", "rojo", [(612, 170), (612, 40)], (612, 70)),
+           ("u1.11", "gnd", "negro", [(598, 230), (598, 500)], (598, 440)), ("u1.12", "gnd", "negro", [(586, 200), (586, 500)], (586, 400))]),
+         ("Botón del riel + a la pata **3**, y **10 kΩ** de la pata 3 al riel −.",
+          [("vcc", "boton.a", "rojo"), ("boton.b", "u1.3", "amarillo", [(300, 200)], (360, 200)),
+           ("boton.b", "rb.a", "amarillo"), ("rb.b", "gnd", "negro")]),
+         ("Pata **5**: 330 Ω, LED y riel −.",
+          [("u1.5", "r.a", "celeste", [(390, 260)], (405, 260)), ("r.b", "led.mas", "celeste"), ("led.menos", "gnd", "negro")]),
+         ("Pata **2** (el dato): con un cable al riel +. Aprieten. Pásenlo al riel − y aprieten otra vez.",
+          [("u1.2", "vcc", "morado", [(455, 170), (455, 40)], (455, 140))])], alto=540, ancho=700),
+}
+
+
 def punto(circuito, nombre):
     if nombre.startswith("ard."):
         pin = nombre[4:]
@@ -681,8 +953,8 @@ def _pieza(p):
         return f'<text x="{x + dx}" y="{y + dy}" class="c-nota" text-anchor="middle">{texto}</text>'
 
     if tipo == "led":
-        return (patas + f'<circle cx="{x + 28}" cy="{y}" r="14" fill="#ff5a4d" {T}/>'
-                + nombre("LED") + nombre("+ larga", -4, 26))
+        return (patas + f'<circle cx="{x + 28}" cy="{y}" r="14" fill="{p.get("color", "#ff5a4d")}" {T}/>'
+                + nombre(p.get("rotulo", "LED")) + nombre("+ larga", -4, 26))
     if tipo in ("ldr", "ntc"):
         cuerpo = (f'<circle cx="{x + 28}" cy="{y}" r="15" fill="#f3e2c2" {T}/>'
                   f'<path d="M{x + 20} {y - 7}h16q4 4 0 4h-14q-4 4 0 4h14q4 4 0 4h-16" fill="none" stroke="#d3342a" stroke-width="2"/>'
@@ -794,8 +1066,8 @@ def _pieza_5v(p):
         return f'<g transform="rotate(90 {x} {y})">{resistencia_en(x, y, p["ohmios"])}</g>{texto}'
     if tipo == "led":
         return (f'<path d="M{x} {y}V{y + 64}" stroke="#8a979e" stroke-width="3"/>'
-                f'<path d="M{x - 17} {y + 46}V{y + 30}a17 17 0 0 1 34 0v16z" fill="#ff5a4d" {T}/><path d="M{x - 21} {y + 46}h42" {T}/>'
-                + nota(24, 14, "+ larga") + nota(24, 62, "− corta"))
+                f'<path d="M{x - 17} {y + 46}V{y + 30}a17 17 0 0 1 34 0v16z" fill="{p.get("color", "#ff5a4d")}" {T}/><path d="M{x - 21} {y + 46}h42" {T}/>'
+                + (nota(-26, 36, p["rotulo"], "end") if "rotulo" in p else nota(24, 14, "+ larga") + nota(24, 62, "− corta")))
     if tipo == "aluminio":
         return (f'<path d="M{x} {y}v70" stroke="#8a979e" stroke-width="3" stroke-dasharray="20 30 20"/>'
                 f'<rect x="{x - 30}" y="{y + 10}" width="60" height="20" fill="#c4ccd0" {T}/>'
@@ -847,6 +1119,18 @@ def _pieza_5v(p):
     if tipo == "inclinacion":
         return (f'<path d="M{x} {y}v64" stroke="#8a979e" stroke-width="3"/><rect x="{x - 11}" y="{y + 12}" width="22" height="40" rx="10" fill="#c99a3b" {T}/>'
                 + nota(18, 36, "SW-520D"))
+    if tipo == "reloj":  # lo armado en la etapa 1, resumido
+        return (f'<path d="M{x + 20} {y}h20" stroke="#8a979e" stroke-width="5"/><rect x="{x - 62}" y="{y - 30}" width="82" height="60" rx="6" fill="#232a30" {T}/>'
+                f'<text x="{x - 21}" y="{y - 4}" class="c-pin" text-anchor="middle">555</text>'
+                f'<text x="{x - 21}" y="{y + 14}" class="c-pin" text-anchor="middle">pata 3</text>' + nota(-21, 46, "el reloj", "middle"))
+    if tipo == "multimetro":
+        return (f'<path d="M{x - 30} {y - 60}v20M{x + 30} {y - 60}v20" stroke="#8a979e" stroke-width="5"/>'
+                f'<rect x="{x - 55}" y="{y - 40}" width="110" height="130" rx="10" fill="#d99a00" {T}/>'
+                f'<rect x="{x - 42}" y="{y - 28}" width="84" height="34" rx="4" fill="#d7ecf2"/><text x="{x}" y="{y - 5}" class="c-pin" text-anchor="middle" style="fill:#232a30">5.00 V</text>'
+                f'<circle cx="{x}" cy="{y + 45}" r="22" fill="#232a30"/>' + nota(-40, -46, "COM", "end") + nota(40, -46, "VΩmA"))
+    if tipo == "reed":
+        return (f'<path d="M{x} {y}v64" stroke="#8a979e" stroke-width="3"/><rect x="{x - 9}" y="{y + 10}" width="18" height="44" rx="9" fill="#d7ecf2" {T}/>'
+                f'<path d="M{x} {y + 14}v16M{x + 3} {y + 50}v-22" {T}/>' + nota(16, 36, "imán cerca: cierra"))
     if tipo == "display":
         patas = "".join(f'<path d="M{x + dx} {y + dy}V{y + (15 if dy == 0 else 105)}" stroke="#8a979e" stroke-width="3"/>'
                         f'<text x="{x + dx + 5}" y="{y + (11 if dy == 0 else 117)}" class="c-nota" style="font-size:11px">{pata}</text>'
@@ -908,7 +1192,8 @@ def _dibujar_5v(c):
 def dibujar(nombre):
     c = CIRCUITOS[nombre]
     if "fuente" in c:
-        return (f'<svg class="circuito-dibujo" viewBox="0 0 {c["ancho"]} {c["alto"]}" role="group">'
+        clase = "circuito-dibujo" + (" ancho" if c["ancho"] > 1000 else "")
+        return (f'<svg class="{clase}" viewBox="0 0 {c["ancho"]} {c["alto"]}" role="group">'
                 f'<title>{html.escape(c["titulo"])}. Los números de los cables son los pasos.</title>{_dibujar_5v(c)}</svg>')
     rieles = {r[0]: r[1] for r in c["rieles"]}
     usadas = {x for _, cables in c["pasos"] for cable in cables for x in cable[:2]}

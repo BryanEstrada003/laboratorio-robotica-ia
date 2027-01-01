@@ -268,6 +268,13 @@ COMPONENTES = {
          ("Pata 3 (1Y)", "La respuesta", 14, 23, 2, 32), ("Pata 7 (GND)", "Al riel −", 14, 55, 2, 54),
          ("Pata 14 (VCC)", "Al riel + de 5 V", 66, 7, 78, 7)], "No, hay que comprarlos",
         [("hermosa", "471-475"), ("platt", "186-195")], dibujo="dip14", completa=True),
+    "flipflop": pieza("Chip 74HC74 (dos flip-flops D)", "chips", "Recuerda un bit hasta el siguiente pulso", [
+        ("Por dentro", "Dos memorias de un bit"), ("Cuándo copia", "Solo cuando el reloj sube de 0 a 1"),
+        ("Voltaje", "De 2 a 6 V; usamos 5 V"), ("La muesca", "Marca el lado de las patas 1 y 14")],
+        [("Pata 2 (D)", "El dato que va a recordar", 14, 15, 2, 14), ("Pata 3 (CLK)", "El reloj: al subir, copia D", 14, 23, 2, 30),
+         ("Pata 5 (Q)", "Lo que recuerda", 14, 39, 2, 46), ("Pata 7 (GND)", "Al riel −", 14, 55, 2, 60),
+         ("Pata 14 (VCC)", "Al riel + de 5 V", 66, 7, 78, 7)], "No, hay que comprarlo",
+        [("hermosa", "471-476")], dibujo="dip14", completa=True),
     "ne555": pieza("Temporizador NE555", "chips", "Cuenta un tiempo, o parpadea solo", [
         ("Voltaje", "De 4.5 a 16 V; usamos 5 V"), ("El tiempo lo dan", "Resistencias y un capacitor de fuera"),
         ("Dos usos", "Esperar una vez, o encender y apagar sin parar"), ("La muesca", "Marca el lado de las patas 1 y 8")],

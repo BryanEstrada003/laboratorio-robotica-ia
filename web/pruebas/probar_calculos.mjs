@@ -1,6 +1,6 @@
 // Cuentas de los simuladores.   node web/pruebas/probar_calculos.mjs
 import assert from "node:assert/strict";
-import { parpadeo555, carga, compuerta, alarma, bandas, buzzer, comparador, corrienteLed, divisor, escalon, inicial, lectura, ldr, ntc, paseo, pinBoton, pulso, REQUISITOS, resolver, seguir, transistor } from "../estatico/circuitos-calculo.js";
+import { semaforo, parpadeo555, carga, compuerta, alarma, bandas, buzzer, comparador, corrienteLed, divisor, escalon, inicial, lectura, ldr, ntc, paseo, pinBoton, pulso, REQUISITOS, resolver, seguir, transistor } from "../estatico/circuitos-calculo.js";
 
 const R = [1000, 4700, 39000];
 const cerca = (a, b, tol = 0.0006) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b}`);
@@ -70,4 +70,6 @@ assert.equal(carga(0, 100000, 100e-6), 0);
 assert.deepEqual([[false, false], [false, true], [true, false], [true, true]].map(([a, b]) => [compuerta("y", a, b), compuerta("o", a, b), compuerta("no", a, b)]),
   [[false, false, true], [false, true, true], [false, true, false], [true, true, false]]);
 cerca(parpadeo555(10000, 47000, 10e-6), 1.38, 0.01);
+const luces = [0, 1, 2, 3, 4].map((n) => semaforo(n).luz).join();
+if (luces !== "verde,verde,amarillo,rojo,verde") throw new Error(`semáforo: ${luces}`);
 console.log("Cuentas y estados correctos");

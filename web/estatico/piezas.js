@@ -1,5 +1,5 @@
 // "Véanlo funcionar": un control por componente. Las cuentas están en circuitos-calculo.js.
-import { bandas, buzzer, carga, comparador, compuerta, parpadeo555, corrienteLed, divisor, lectura, ldr, ntc, pinBoton, pulso, transistor } from "./circuitos-calculo.js";
+import { bandas, buzzer, carga, comparador, compuerta, parpadeo555, semaforo, corrienteLed, divisor, lectura, ldr, ntc, pinBoton, pulso, transistor } from "./circuitos-calculo.js";
 
 const COLORES = [["negro", "#1a1a1a"], ["café", "#7a4a21"], ["rojo", "#d3342a"], ["naranja", "#ef7d1a"], ["amarillo", "#f2cf1d"],
   ["verde", "#2e9e4f"], ["azul", "#2463c2"], ["violeta", "#8a45b5"], ["gris", "#8b8b8b"], ["blanco", "#ffffff"]];
@@ -131,6 +131,13 @@ const PIEZAS = {
     pintar: ({ r, c }) => {
       const f = parpadeo555(10000, +r, c * 1e-6);
       return [`${f.toFixed(2)} veces por segundo`, `Con R1 de 10 kΩ. ${f > 25 ? "Tan rápido que se ve encendido fijo." : "Más resistencia o más capacitor: más lento."}`, barra(Math.log10(f * 100) / 4, "lento", "rápido")];
+    },
+  },
+  flipflop: {
+    controles: { n: rango("Pulsos del reloj", 0, 8, 1, 0, (x) => x) },
+    pintar: ({ n }) => {
+      const { a, b, luz } = semaforo(+n);
+      return [`B A = ${b} ${a}: luz ${luz}`, "Dos mitades del 74HC74 cuentan los pulsos. Después de 3 vuelve a 0.", foco({ verde: "#2fd36b", amarillo: "#ffd43b", rojo: "#ff4b3e" }[luz], 1)];
     },
   },
   capacitor: {

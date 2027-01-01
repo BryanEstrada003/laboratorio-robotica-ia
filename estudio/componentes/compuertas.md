@@ -21,3 +21,12 @@ Pata **14** a 5 V y pata **7** a GND, con un capacitor de 100 nF cerca. Las cuat
 ## ¿Está buena?
 
 Prueben una compuerta: pongan sus dos entradas en GND o en 5 V, en las cuatro combinaciones, y comparen la salida con la tabla de verdad.
+
+## Pruébenlo
+
+```circuito
+p-compuertas
+```
+
+- **Si funciona:** el LED enciende **solo** con las dos entradas en el riel +.
+- **Si no:** revisen las patas 14 y 7 y la muesca.

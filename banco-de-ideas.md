@@ -41,6 +41,9 @@ Primer paso: avanzar y girar sin cámara. Luego detectar una pelota por color en
 **11. Su propio mini LLM en español.** *PC con GPU o Google Colab. Nivel Mentor.*
 Primer paso: reunir cuentos infantiles cortos en español que se puedan usar libremente y seguir la guía de entrenamiento de [llama2.c](https://github.com/karpathy/llama2.c). Para la ESP32-CAM debe quedar cerca de 260 mil parámetros.
 
+**12. Incubadora de maqueta: ¿compuertas o Arduino?** *NTC, LM358, un LED como calefactor.*
+Primer paso: escribir en papel las reglas de temperatura y decidir cuáles se resuelven con un comparador y cuáles piden un Arduino.
+
 ## ¿Y los sensores del kit?
 
 | Si trae... | Se puede hacer |

@@ -21,3 +21,14 @@ Va **en el camino** de la pieza que protege, antes o después: da igual, porque 
 ## ¿Está buena?
 
 Con el multímetro en Ω y la resistencia **suelta**, debe marcar casi su valor. La banda dorada avisa que puede variar un 5 %: una de 330 Ω está bien entre 314 y 346 Ω.
+
+## Pruébenlo
+
+Pongan en ese lugar la resistencia que quieran probar, **desde 220 Ω**.
+
+```circuito
+p-resistencia
+```
+
+- **Si funciona:** el LED enciende: más débil cuantos más ohmios.
+- **Si no:** si no enciende ni débil, la resistencia está cortada o es muy grande para verlo.
