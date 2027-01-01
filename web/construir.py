@@ -46,10 +46,10 @@ LECCIONES = [
     (3, "03-potencia", "Potencia, PWM y servos", "02-robot-que-te-sigue", "Potenciómetro y brillo", [("hermosa", "54-55"), ("torrente", "277-279 y 320-324")]),
     (4, "04-sensores", "Sensores: del mundo a un número", "03-piedra-papel-tijera", "Divisor con LDR y NTC", [("hermosa", "203-205"), ("torrente", "392-395 y 423-425")]),
     (5, "05-logica", "Binario y compuertas", "04-varita-magica", "Marcha y paro con memoria", [("hermosa", "471-475"), ("platt", "186-195")]),
-    (6, None, "Diodos y LED", "05-reciclaje", "Diodo al derecho y al revés", [("hermosa", "199-202"), ("torrente", "34-36")]),
-    (7, None, "Transistor y relé", "05-reciclaje", "El Arduino mueve una carga", [("hermosa", "232-251"), ("torrente", "40-42"), ("platt", "61-65")]),
-    (8, None, "Capacitores y fuentes", "06-robot-asistente", "Carga RC y fuente simulada", [("hermosa", "104-112 y 208-217"), ("torrente", "36-39")]),
-    (9, None, "555, amplificador operacional y filtros", None, "Parpadeo y filtro", [("hermosa", "317-325 y 330-345"), ("platt", "141-150")]),
+    (6, "06-diodos", "Diodos y LED", "05-reciclaje", "Diodo al derecho y al revés", [("hermosa", "199-202"), ("torrente", "34-36")]),
+    (7, "07-transistor", "Transistor y relé", "05-reciclaje", "El Arduino mueve una carga", [("hermosa", "232-250"), ("torrente", "40-42"), ("platt", "61-65")]),
+    (8, "08-capacitores", "Capacitores y fuentes", "06-robot-asistente", "Carga RC y fuente simulada", [("hermosa", "104-112 y 208-211"), ("torrente", "36-39"), ("platt", "79-86")]),
+    (9, "09-555", "555, amplificador operacional y filtros", None, "Parpadeo y filtro", [("hermosa", "317-321"), ("platt", "141-150")]),
 ]
 # Talleres sin Arduino (o donde se decide si hace falta): número, carpeta, título, proyecto, idea nueva, páginas
 TALLERES = [
@@ -91,7 +91,7 @@ INVENTARIO = {
     "Teclado": "teclado", "Caja azul": "rele",
 }
 COMPRAS = {
-    "Multímetro": "multimetro", "Transistor": "transistor", "LM358": "lm358", "Compuertas": "chip", "Temporizador": "chip",
+    "Multímetro": "multimetro", "Transistor": "transistor", "LM358": "lm358", "Compuertas": "chip", "Temporizador": "chip", "Diodos": "diodo",
     "Capacitores": "capacitor", "Sensor de humedad": "humedad", "Bomba": "bomba", "ESP32 DevKit": "esp32", "Base USB": "esp32cam",
 }
 MODELOS = ("blaze_face_short_range.tflite", "hand_landmarker.task")
@@ -307,6 +307,10 @@ def armar_ruta():
                   for n, d, t, p, _, _ in TALLERES if p == carpeta]
         pasos.append(paso("Construye", f"Proyecto: {corto}", f"guias/{carpeta}.html", ESCENAS[carpeta], donde, carpeta))
         ruta.append({"id": f"semana-{i}", "nombre": f"{semana}: {corto}", "que": que_hace, "pasos": pasos})
+    extra = [paso("Aprende", f"Lección {n}: {t}", f"estudio/{d}.html", DIBUJOS["leccion"][n - 1], clave=d)
+             for n, d, t, p, _, _ in LECCIONES if d and not p]
+    if extra:
+        ruta.append({"id": "para-seguir", "nombre": "Para seguir: después de la semana 6", "que": "Lecciones sin proyecto propio", "pasos": extra})
     return ruta
 
 
@@ -355,7 +359,7 @@ def pie(url):
         cambio = f'{sem["nombre"].split(":")[0]}. ' if sem is not LISTOS[i][0] else ""
         boton = f'<a class="boton principal" href="../{sig["url"]}">Siguiente: {cambio}{sig["titulo"]}</a>'
     else:
-        boton = '<a class="boton principal" href="banco-de-ideas.html">Siguiente: más ideas</a>'
+        boton = '<a class="boton principal" href="../guias/banco-de-ideas.html">Siguiente: más ideas</a>'
     antes = f'<a href="../{urls[i - 1]}">Anterior: {LISTOS[i - 1][1]["titulo"]}</a>' if i else ""
     return f'<nav class="siguiente" aria-label="Continuar">{boton}<span>{antes}<a href="../index.html#{LISTOS[i][0]["id"]}">Ver la ruta</a></span></nav>'
 
@@ -498,7 +502,7 @@ def construir_portada(casillas, lecciones_casillas):
 
     ruta = "\n".join(semana(s) for s in RUTA)
     extras = "".join(f"<li>{tipo} {n}: {t}</li>" for tipo, lista in (("Taller", TALLERES), ("Lección", LECCIONES))
-                     for n, _, t, p, *_ in lista if not p)
+                     for n, d, t, p, *_ in lista if not p and not d)
     demos = "\n".join(f'<li><a href="demos/{d}.html">{t}</a><p>{p}</p></li>' for d, (t, p) in DEMOS.items())
     primero = LISTOS[0][1]
     escribir("index.html", NOMBRE, "Seis proyectos con Arduino, ESP32-CAM e inteligencia artificial", f"""
@@ -518,7 +522,7 @@ def construir_portada(casillas, lecciones_casillas):
 </ol>
 <p class="estado">Si un paso dice "en preparación", sigan con el que viene. El avance se guarda solo en este navegador, según las casillas que marquen al final de cada página.</p>
 {ruta}
-<section class="semana-ruta"><h3>Después de la semana 6</h3><p>En preparación:</p><ul>{extras}</ul>
+<section class="semana-ruta"><h3>Lo que falta escribir</h3><p>En preparación:</p><ul>{extras}</ul>
 <p>Mientras tanto, hay <a href="guias/banco-de-ideas.html">más ideas para construir</a>.</p></section>
 </section>
 <section id="demos"><h2>Demos para probar ahora</h2>

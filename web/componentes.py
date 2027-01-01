@@ -54,6 +54,12 @@ SIMBOLOS = {
 }
 
 
+def _rele_debajo():
+    """El relé suelto visto por debajo: tres patas de un lado y dos del otro."""
+    patas = "".join(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#c4ccd0"/>' for x, y in ((22, 12), (22, 30), (22, 48), (58, 12), (58, 48)))
+    return f'<rect x="10" y="3" width="60" height="54" rx="4" fill="#2463c2" {T}/>{patas}'
+
+
 def _dip14():
     """Chip de 14 patas visto desde arriba, con la muesca hacia arriba."""
     partes = [f'<rect x="24" y="1" width="32" height="58" rx="3" fill="#232a30" {T}/><path d="M35 1a5 5 0 0 0 10 0" fill="#8a979e"/>'
@@ -63,10 +69,10 @@ def _dip14():
     return "".join(partes)
 
 
-def _dip8():
-    """LM358 visto desde arriba, con la muesca hacia arriba."""
+def _dip8(rotulo="LM358"):
+    """Chip de 8 patas (LM358 o NE555) visto desde arriba, con la muesca hacia arriba."""
     partes = [f'<rect x="24" y="2" width="32" height="56" rx="3" fill="#232a30" {T}/><path d="M35 2a5 5 0 0 0 10 0" fill="#8a979e"/>'
-              '<text x="40" y="33" class="c-pin" text-anchor="middle" style="font-size:7px">LM358</text>']
+              '<text x="40" y="33" class="c-pin" text-anchor="middle" style="font-size:7px">' f'{rotulo}</text>']
     for i in range(4):
         y = 9 + i * 14
         partes.append(f'<path d="M24 {y}H14M56 {y}h10" {PATA}/>')
@@ -113,6 +119,11 @@ COMPONENTES = {
         ("Electrolítico (100 µF)", "Cilindro con polaridad: la franja marca el −"), ("Cuidado", "Al revés o con más voltaje del escrito, puede reventar")],
         [("+", "Pata larga del electrolítico. El cerámico no distingue", 34, 52, 20, 68), ("−", "Del lado de la franja", 46, 52, 60, 68)],
         "No, hay que comprarlo", [("hermosa", "104-112"), ("torrente", "36-39")], completa=True),
+    "diodo": pieza("Diodo 1N4007", "basicos", "Deja pasar en un solo sentido", [
+        ("Aguanta", "Hasta 1 A"), ("Al pasar se queda", "Unos 0.7 V"), ("La franja", "Marca el lado del cátodo, hacia el −"),
+        ("Para qué", "Proteger del golpe de voltaje de bobinas y motores")],
+        [("Ánodo", "El lado sin franja, hacia el +", 12, 30, 8, 52), ("Cátodo", "El lado de la franja, hacia el −", 68, 30, 72, 52)],
+        "Sí, 2", [("hermosa", "199-201"), ("torrente", "34-35")], completa=True),
     "boton": pieza("Botón", "basicos", "Une dos cables mientras lo aprietan", [
         ("Estado normal", "Abierto: no pasa corriente"), ("Patas", "Son 4, pero en realidad son 2 pares ya unidos"),
         ("El truco", "Usen dos patas en diagonal: siempre funciona"), ("Rebote", "Al apretarlo tiembla unos milisegundos")],
@@ -223,8 +234,10 @@ COMPONENTES = {
     "rele": pieza("Relé SRD-05VDC", "actuadores", "Un interruptor que mueve un imán", [
         ("Bobina", "5 V y unos 70 a 90 mA: un pin no alcanza"), ("Aísla", "La bobina y los contactos no se tocan"),
         ("Suelto necesita", "Transistor y diodo. En módulo ya los trae"), ("Regla de la casa", "Nunca a la corriente de la pared")],
-        [("Bobina (2 patas)", "Las que mueven el imán"), ("COM", "El común"), ("NO", "Abierto hasta que el relé se activa"),
-         ("NC", "Cerrado hasta que el relé se activa")], "Sí, 1", [("platt", "61-65")]),
+        [("Bobina", "Una de las dos patas que mueven el imán", 22, 12, 2, 6), ("COM", "El común, entre las dos de la bobina", 22, 30, 2, 30),
+         ("Bobina", "La otra. No tiene polaridad", 22, 48, 2, 54), ("NO o NC", "Una está abierta hasta que se activa", 58, 12, 78, 6),
+         ("NC o NO", "La otra, cerrada hasta entonces. Compruébenlo con el multímetro", 58, 48, 78, 54)],
+        "Sí, 1", [("platt", "61-65")], dibujo="rele5", completa=True),
     "lcd": pieza("Pantalla LCD 16x2", "actuadores", "Muestra dos líneas de texto", [
         ("Tamaño", "2 líneas de 16 letras"), ("Voltaje", "5 V"), ("Si no se ve nada", "Ajusten el contraste con un potenciómetro de 10 kΩ"),
         ("Cables", "Muchos: 6 pines del Arduino, o 2 si trae adaptador I2C")],
@@ -255,6 +268,13 @@ COMPONENTES = {
          ("Pata 3 (1Y)", "La respuesta", 14, 23, 2, 32), ("Pata 7 (GND)", "Al riel −", 14, 55, 2, 54),
          ("Pata 14 (VCC)", "Al riel + de 5 V", 66, 7, 78, 7)], "No, hay que comprarlos",
         [("hermosa", "471-475"), ("platt", "186-195")], dibujo="dip14", completa=True),
+    "ne555": pieza("Temporizador NE555", "chips", "Cuenta un tiempo, o parpadea solo", [
+        ("Voltaje", "De 4.5 a 16 V; usamos 5 V"), ("El tiempo lo dan", "Resistencias y un capacitor de fuera"),
+        ("Dos usos", "Esperar una vez, o encender y apagar sin parar"), ("La muesca", "Marca el lado de las patas 1 y 8")],
+        [(n, q, *DIP8[i]) for i, (n, q) in enumerate([
+            ("GND", "Al riel −"), ("TRIG", "Dispara cuando baja"), ("OUT", "La salida"), ("RESET", "Al riel + si no se usa"),
+            ("CONT", "100 nF a GND"), ("THRES", "Corta cuando sube"), ("DISCH", "Vacía el capacitor"), ("VCC", "Al riel + de 5 V")])],
+        "No, hay que comprarlo", [("hermosa", "317-321"), ("platt", "141-150")], dibujo="ne555", completa=True),
     # --- Placas ---
     "arduino": pieza("Arduino UNO", "placas", "Una computadora pequeña que obedece su programa", [
         ("Trabaja a", "5 V"), ("Pines digitales", "14: leen o entregan 0 o 5 V"), ("Con ~ (PWM)", "3, 5, 6, 9, 10 y 11: también dan brillo a medias"),
@@ -293,7 +313,7 @@ def enlace(clave, contenido, attrs=""):
 
 def dibujo_de(clave):
     c = COMPONENTES[clave]
-    propios = {"dip8": _dip8, "dip14": _dip14}
+    propios = {"dip8": _dip8, "dip14": _dip14, "ne555": lambda: _dip8("NE555"), "rele5": _rele_debajo}
     return propios[c["dibujo"]]() if c["dibujo"] in propios else ICONOS[c["dibujo"] or clave]
 
 

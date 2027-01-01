@@ -1,5 +1,5 @@
 // "Véanlo funcionar": un control por componente. Las cuentas están en circuitos-calculo.js.
-import { bandas, buzzer, carga, comparador, compuerta, corrienteLed, divisor, lectura, ldr, ntc, pinBoton, pulso, transistor } from "./circuitos-calculo.js";
+import { bandas, buzzer, carga, comparador, compuerta, parpadeo555, corrienteLed, divisor, lectura, ldr, ntc, pinBoton, pulso, transistor } from "./circuitos-calculo.js";
 
 const COLORES = [["negro", "#1a1a1a"], ["café", "#7a4a21"], ["rojo", "#d3342a"], ["naranja", "#ef7d1a"], ["amarillo", "#f2cf1d"],
   ["verde", "#2e9e4f"], ["azul", "#2463c2"], ["violeta", "#8a45b5"], ["gris", "#8b8b8b"], ["blanco", "#ffffff"]];
@@ -115,6 +115,22 @@ const PIEZAS = {
     pintar: ({ i }) => {
       const { colector, modo } = transistor(+i);
       return [`Por el LED pasan ${colector.toFixed(1)} mA`, { corte: "Cerrado: sin corriente en la base, no pasa nada.", activo: "A medias: pasa unas 100 veces la corriente de la base.", saturado: "Abierto del todo: ahora la que limita es la resistencia del LED." }[modo], foco("#ff4b3e", colector / 8.5)];
+    },
+  },
+  diodo: {
+    controles: { s: lista("Cómo está puesto", [["d", "Franja hacia el −"], ["i", "Franja hacia el +"]], "d") },
+    pintar: ({ s }) => [s === "d" ? "Pasa la corriente" : "No pasa nada", s === "d" ? "Directa: el LED enciende, un poco menos porque el diodo se queda con 0.7 V." : "Inversa: es como un interruptor abierto.", foco("#ff4b3e", s === "d" ? 0.8 : 0)],
+  },
+  rele: {
+    controles: { a: casilla("Corriente en la bobina") },
+    pintar: ({ a }) => [a ? "Clic: COM toca NO" : "COM toca NC", a ? "El imán jala la lámina. Los contactos pueden encender otro circuito." : "Sin corriente, un resorte la mantiene en su sitio.",
+      `<path d="M20 60h60" class="p-pata"/><path d="M80 60L150 ${a ? 30 : 66}" class="p-linea"/><circle cx="80" cy="60" r="5"/><circle cx="154" cy="28" r="5"/><circle cx="154" cy="68" r="5"/><text x="166" y="33">NO</text><text x="166" y="74">NC</text><text x="8" y="82">COM</text>`],
+  },
+  ne555: {
+    controles: { r: lista("R2", [[4700, "4.7 kΩ"], [10000, "10 kΩ"], [47000, "47 kΩ"], [100000, "100 kΩ"]], 47000), c: lista("Capacitor", [[1, "1 µF"], [10, "10 µF"], [100, "100 µF"]], 10) },
+    pintar: ({ r, c }) => {
+      const f = parpadeo555(10000, +r, c * 1e-6);
+      return [`${f.toFixed(2)} veces por segundo`, `Con R1 de 10 kΩ. ${f > 25 ? "Tan rápido que se ve encendido fijo." : "Más resistencia o más capacitor: más lento."}`, barra(Math.log10(f * 100) / 4, "lento", "rápido")];
     },
   },
   capacitor: {

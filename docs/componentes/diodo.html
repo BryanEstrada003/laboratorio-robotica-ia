@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diodo 1N4007 | Laboratorio de robótica + IA</title>
+<meta name="description" content="Diodo 1N4007: deja pasar en un solo sentido">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Diodo 1N4007 | Laboratorio de robótica + IA">
+<meta property="og:description" content="Diodo 1N4007: deja pasar en un solo sentido">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/diodo.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Básicos</p>
+<div data-resumen><h1>Diodo</h1>
+<p>Es una calle de un solo sentido para la corriente. El LED es un diodo que además da luz.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Diodo 1N4007, con sus partes numeradas</title><path d="M6 30h18M56 30h18" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="24" y="21" width="32" height="18" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><rect x="47" y="21" width="5" height="18" fill="#c4ccd0"/><path d="M12 30L8 52" stroke="var(--mas)" stroke-width="1.2"/><circle cx="12" cy="30" r="1.6" fill="var(--mas)"/><circle cx="8" cy="52" r="6.5" class="f-marca"/><text x="8" y="55" class="f-num" text-anchor="middle">1</text><path d="M68 30L72 52" stroke="var(--mas)" stroke-width="1.2"/><circle cx="68" cy="30" r="1.6" fill="var(--mas)"/><circle cx="72" cy="52" r="6.5" class="f-marca"/><text x="72" y="55" class="f-num" text-anchor="middle">2</text></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Ánodo</th><td>El lado sin franja, hacia el +</td></tr><tr><th scope="row"><span class="f-n">2</span> Cátodo</th><td>El lado de la franja, hacia el −</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Aguanta</dt><dd>Hasta 1 A</dd></div><div><dt>Al pasar se queda</dt><dd>Unos 0.7 V</dd></div><div><dt>La franja</dt><dd>Marca el lado del cátodo, hacia el −</dd></div><div><dt>Para qué</dt><dd>Proteger del golpe de voltaje de bobinas y motores</dd></div><div><dt>¿La tenemos?</dt><dd>Sí, 2</dd></div></dl></div></div>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="diodo"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>El lado <strong>sin franja</strong> va hacia el +, y el de la <strong>franja</strong> hacia el −. Para proteger una bobina va al revés a propósito: la franja hacia el +.</p>
+<p><strong>El error más común:</strong> ponerlo al revés en la bobina del relé. Queda como un cable: corto circuito.</p>
+<h2>¿Está buena?</h2>
+<p>Con el multímetro en el modo diodo, marca cerca de 0.6 V en un sentido y nada en el otro. Si pita en los dos, está dañado.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../estudio/06-diodos.html">Lección 6: Diodos y LED</a></li><li><a href="../estudio/07-transistor.html">Lección 7: Transistor y relé</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Hermosa</strong>, p. 199-201<br><strong>Torrente</strong>, p. 34-35</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

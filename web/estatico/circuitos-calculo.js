@@ -136,3 +136,6 @@ export const carga = (segundos, ohmios, faradios, fuente = 5) => fuente * (1 - M
 
 /** Compuertas: Y, O y NO. */
 export const compuerta = (tipo, a, b) => (tipo === "y" ? a && b : tipo === "o" ? a || b : !a);
+
+/** 555 como parpadeo (astable): veces por segundo, según la hoja de datos. */
+export const parpadeo555 = (r1, r2, faradios) => 1.44 / ((r1 + 2 * r2) * faradios);

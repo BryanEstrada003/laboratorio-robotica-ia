@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitores y fuentes | Laboratorio de robótica + IA</title>
+<meta name="description" content="Lección 8: Capacitores y fuentes">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Capacitores y fuentes | Laboratorio de robótica + IA">
+<meta property="og:description" content="Lección 8: Capacitores y fuentes">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estudio/08-capacitores.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/pasos.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+<script type="module" src="../estatico/componentes.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia leccion">
+<nav class="camino" aria-label="Pasos de la semana"><a href="../index.html#semana-6">Semana 6: Robot asistente</a><ol><li class="aprende" aria-current="step"><span class="n">1</span> Aprende</li><li class="futura"><span class="n">2</span> Practica (pronto)</li><li class="construye"><a href="../guias/06-robot-asistente.html"><span class="n">3</span> Construye</a></li></ol></nav>
+<h1>Lección 8. Capacitores y fuentes</h1>
+<p>Al terminar sabrán cómo se &quot;guarda tiempo&quot; con una resistencia y un capacitor.</p>
+<h2>Pregunta para empezar</h2>
+<p>Si llenan un vaso con un chorro cada vez más débil, ¿cuándo se llena? Anoten su idea.</p>
+<h2>Armen primero</h2>
+<p>El capacitor de 100 µF tiene <strong>polaridad</strong>: la franja al −.</p>
+<ul class="piezas"><li><a href="../componentes/arduino.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="10" width="64" height="40" rx="4" fill="#1d7a99" stroke="var(--tinta)" stroke-width="2"/><rect x="2" y="14" width="18" height="14" fill="#c4ccd0" stroke="var(--tinta)"/><rect x="30" y="32" width="34" height="9" fill="#1a1a1a"/><path d="M28 15h40M14 45h52" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="3 2"/></svg><strong>Arduino UNO y cable USB</strong></a><small class="en-kit">en el kit</small></li><li><a href="../componentes/protoboard.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><rect x="6" y="6" width="68" height="48" rx="4" fill="var(--hoja)" stroke="var(--tinta)" stroke-width="2"/><path d="M10 12h60" stroke="var(--mas)" stroke-width="2"/><path d="M10 48h60" stroke="var(--menos)" stroke-width="2"/><circle cx="14.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="20.0" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="25.2" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="14.0" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="19.2" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="24.4" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="29.6" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="34.8" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="40.0" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="45.2" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="50.4" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="55.6" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="60.800000000000004" cy="39.2" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="34.0" r="1.6" fill="var(--suave)"/><circle cx="66.0" cy="39.2" r="1.6" fill="var(--suave)"/></svg><strong>Protoboard</strong></a><small class="en-kit">en el kit</small></li><li><a href="../componentes/resistencia.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M12 30h10M58 30h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="22" y="23" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="28" y="23" width="4" height="14" fill="#7a4a21"/><rect x="35" y="23" width="4" height="14" fill="#1a1a1a"/><rect x="42" y="23" width="4" height="14" fill="#ef7d1a"/><rect x="51" y="23" width="3" height="14" fill="#c9a227"/></svg><strong>Resistencia de 10 kΩ</strong></a><small class="en-kit">en el kit</small></li><li><a href="../componentes/capacitor.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M34 46v12M46 46v10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="26" y="8" width="28" height="38" rx="5" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><rect x="44" y="10" width="7" height="34" fill="#c4ccd0"/></svg><strong>Capacitor de 100 µF</strong></a><small class="falta">no viene en el kit</small></li><li><a href="../componentes/jumpers.html"><svg class="icono" viewBox="0 0 80 60" aria-hidden="true"><path d="M10 44C20 0 45 60 70 16" fill="none" stroke="var(--mas)" stroke-width="4"/><path d="M10 16C35 0 45 70 70 44" fill="none" stroke="var(--menos)" stroke-width="4"/><path d="M10 44v10M70 16V6M10 16V6M70 44v10" stroke="#8a979e" stroke-width="3" fill="none"/></svg><strong>Cables jumper</strong></a><small class="en-kit">en el kit</small></li></ul><blockquote><p><strong>Circuito aún sin probar en la mesa.</strong> Pasó nuestras revisiones, pero todavía no lo armamos con piezas reales. Si algo no coincide, desconecten la fuente y revisen.</p></blockquote><div class="armado" data-armado><figure class="lienzo" tabindex="0" aria-label="Dibujo del armado"><svg class="circuito-dibujo" viewBox="0 0 780 390" role="group"><title>Cargar y descargar un capacitor. Los números de los cables son los pasos.</title><a href="../componentes/arduino.html" tabindex="-1" aria-label="Ficha: Arduino UNO y cable USB"><g class="c-arduino"><rect x="60" y="30" width="180" height="320" rx="10" fill="#1d7a99" stroke="var(--tinta)" stroke-width="2"/><rect x="115" y="14" width="70" height="44" rx="3" fill="#c4ccd0" stroke="var(--tinta)" stroke-width="2"/><rect x="120" y="190" width="42" height="130" fill="#1a1a1a"/><text x="150" y="120" class="c-placa" text-anchor="middle">ARDUINO</text><text x="150" y="140" class="c-placa" text-anchor="middle">UNO</text><circle cx="240" cy="60" r="5" fill="#1a1a1a"/><text x="228" y="64" class="c-pin" text-anchor="end">GND</text><circle cx="240" cy="82" r="5" fill="#1a1a1a"/><text x="228" y="86" class="c-pin" text-anchor="end">13</text><circle cx="240" cy="104" r="5" fill="#1a1a1a"/><text x="228" y="108" class="c-pin" text-anchor="end">12</text><circle cx="240" cy="126" r="5" fill="#1a1a1a"/><text x="228" y="130" class="c-pin" text-anchor="end">11</text><circle cx="240" cy="148" r="5" fill="#1a1a1a"/><text x="228" y="152" class="c-pin" text-anchor="end">10</text><circle cx="240" cy="170" r="5" fill="#1a1a1a"/><text x="228" y="174" class="c-pin" text-anchor="end">9</text><circle cx="240" cy="192" r="5" fill="#1a1a1a"/><text x="228" y="196" class="c-pin" text-anchor="end">8</text><circle cx="240" cy="220" r="5" fill="#1a1a1a"/><text x="228" y="224" class="c-pin" text-anchor="end">7</text><circle cx="240" cy="242" r="5" fill="#1a1a1a"/><text x="228" y="246" class="c-pin" text-anchor="end">6</text><circle cx="240" cy="264" r="5" fill="#1a1a1a"/><text x="228" y="268" class="c-pin" text-anchor="end">5</text><circle cx="240" cy="286" r="5" fill="#1a1a1a"/><text x="228" y="290" class="c-pin" text-anchor="end">4</text><circle cx="240" cy="308" r="5" fill="#1a1a1a"/><text x="228" y="312" class="c-pin" text-anchor="end">3</text><circle cx="240" cy="330" r="5" fill="#1a1a1a"/><text x="228" y="334" class="c-pin" text-anchor="end">2</text><circle cx="60" cy="240" r="5" fill="#1a1a1a"/><text x="72" y="244" class="c-pin">A0</text></g></a><path d="M720 40V320" stroke="#2f7ae0" stroke-width="10" stroke-linecap="round" opacity=".55"/><text x="732" y="44" class="c-nota">riel −</text><a href="../componentes/resistencia.html" tabindex="-1" aria-label="Ficha: Resistencia de 10 kΩ"><path d="M390 192h10M436 192h10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="400" y="185" width="36" height="14" rx="6" fill="#d9bd8b" stroke="var(--tinta)" stroke-width="2"/><rect x="406" y="185" width="4" height="14" fill="#7a4a21"/><rect x="413" y="185" width="4" height="14" fill="#1a1a1a"/><rect x="420" y="185" width="4" height="14" fill="#ef7d1a"/><rect x="429" y="185" width="3" height="14" fill="#c9a227"/><text x="418" y="181" class="c-nota" text-anchor="middle">10 kΩ</text></a><a href="../componentes/capacitor.html" tabindex="-1" aria-label="Ficha: Capacitor de 100 µF"><path d="M520 192h56" stroke="#8a979e" stroke-width="3"/><rect x="532" y="179" width="32" height="26" rx="5" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><rect x="554" y="180" width="7" height="24" fill="#c4ccd0"/><text x="548" y="174" class="c-nota" text-anchor="middle">100 µF</text><text x="516" y="214" class="c-nota" text-anchor="middle">+</text><text x="580" y="218" class="c-nota" text-anchor="middle">− franja</text></a><g class="cable" data-paso="1"><path d="M240 60H270V14H720V40" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="240" cy="60" r="4" fill="var(--tinta)"/><circle cx="495.0" cy="14" r="9" class="c-marca" stroke="var(--tinta)"/><text x="495.0" y="18" class="c-num" text-anchor="middle">1</text></g><g class="cable" data-paso="2"><path d="M240 192H390" fill="none" stroke="#d99a00" stroke-width="4" stroke-linejoin="round"/><circle cx="240" cy="192" r="4" fill="#d99a00"/><circle cx="315.0" cy="192" r="9" class="c-marca" stroke="#d99a00"/><text x="315.0" y="196" class="c-num" text-anchor="middle">2</text></g><g class="cable" data-paso="3"><path d="M446 192H520" fill="none" stroke="#1f9e52" stroke-width="4" stroke-linejoin="round"/><circle cx="446" cy="192" r="4" fill="#1f9e52"/><circle cx="483.0" cy="192" r="9" class="c-marca" stroke="#1f9e52"/><text x="483.0" y="196" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="3"><path d="M576 192H720" fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linejoin="round"/><circle cx="576" cy="192" r="4" fill="var(--tinta)"/><circle cx="648.0" cy="192" r="9" class="c-marca" stroke="var(--tinta)"/><text x="648.0" y="196" class="c-num" text-anchor="middle">3</text></g><g class="cable" data-paso="4"><path d="M60 240H30V372H506V192H520" fill="none" stroke="#0f9aa8" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="240" r="4" fill="#0f9aa8"/><circle cx="200" cy="372" r="9" class="c-marca" stroke="#0f9aa8"/><text x="200" y="376" class="c-num" text-anchor="middle">4</text></g></svg></figure><ol class="armado-pasos"><li data-paso="1">Con el USB desconectado: <strong>GND</strong> del Arduino al <strong>riel −</strong> (línea azul).</li><li data-paso="2">Del pin <strong>8</strong> a la resistencia de <strong>10 kΩ</strong>.</li><li data-paso="3">De la resistencia a la <strong>pata larga</strong> del capacitor; el lado de la <strong>franja</strong> va al riel −.</li><li data-paso="4">Un cable de <strong>A0</strong> a la unión entre la resistencia y el capacitor.</li><li data-paso="5">Otra persona revisa cable por cable. Recién entonces conecten el USB y suban el programa.</li></ol></div><pre><code class="language-cpp">const int PIN_CARGA = 8;
+const int PIN_MEDIR = A0;
+
+void setup() {
+  pinMode(PIN_CARGA, OUTPUT);
+  Serial.begin(115200);
+}
+
+void loop() {
+  digitalWrite(PIN_CARGA, (millis() / 5000) % 2);   // 5 s carga, 5 s descarga
+  Serial.println(analogRead(PIN_MEDIR));
+  delay(100);
+}
+</code></pre>
+<p>Abran <strong>Herramientas &gt; Serial Plotter</strong>. Antes de mirar, dibujen en papel la forma que esperan.</p>
+<h2>La idea clave</h2>
+<p>El <a href="../componentes/capacitor.html">capacitor</a> se llena rápido al principio y cada vez más despacio. El ritmo lo da <code>t = R × C</code>, la <strong>constante de tiempo</strong>:</p>
+<p><code>10 000 Ω × 0.0001 F = 1 segundo</code></p>
+<p>En ese tiempo llega al <strong>63 %</strong> (unos 3.2 V). En cinco tiempos, está casi lleno.</p>
+<div class="simulador" data-pieza="capacitor"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Para qué sirve</h2>
+<ul>
+<li><strong>Esperar:</strong> el <a href="../componentes/ne555.html">temporizador 555</a> mide cuánto tarda en llenarse (lección 9).</li>
+<li><strong>Alisar:</strong> junto a un chip entrega corriente de golpe y quita los bajones (taller 4).</li>
+<li><strong>Fuentes:</strong> después de los diodos, rellena los huecos de la corriente.</li>
+</ul>
+<h2>Preguntas</h2>
+<p><strong>1.</strong> Con 100 kΩ en lugar de 10 kΩ, ¿qué cambia?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>Tarda diez veces más: la constante pasa a 10 segundos. Con 5 segundos de carga ya no se llena.</p>
+</details>
+<p><strong>2.</strong> ¿Qué lee A0 tras una constante de tiempo?</p>
+<details class="respuesta"><summary>Ver respuesta</summary><p>El 63 % de 1023: cerca de <strong>645</strong>.</p>
+</details>
+<h2>Retos</h2>
+<ul>
+<li><strong>Explorador:</strong> cambien los 5 segundos por 2 y miren cómo cambia el dibujo.</li>
+<li><strong>Constructor:</strong> midan con <code>millis()</code> cuánto tarda en llegar a 645 y comparen con <code>R × C</code>.</li>
+<li><strong>Mentor:</strong> calculen la capacidad real de su capacitor a partir del tiempo medido. ¿Cuánto se aleja de 100 µF?</li>
+</ul>
+<details class="profundizar"><summary>Para profundizar</summary><h3>La curva</h3>
+<p><code>V = 5 × (1 − e^(−t / RC))</code>. Al descargar, <code>V = V₀ × e^(−t / RC)</code>.</p>
+<p>Los capacitores reales pueden diferir bastante de lo que dicen, y más los electrolíticos.</p>
+</details>
+<h2>Lean en el libro</h2>
+<p>Hermosa Donate, A. (2013). <em>Electrónica aplicada</em>. Alfaomega / Marcombo.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>104 a 112</td>
+<td>Condensadores</td>
+<td>¿En qué unidad se mide la capacidad?</td>
+</tr>
+<tr>
+<td>208 a 211</td>
+<td>Fuentes de alimentación</td>
+<td>¿Qué bloques tiene una fuente?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Torrente, Ó. (2013). <em>Arduino. Curso práctico de formación</em>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Páginas</th>
+<th>Busquen</th>
+<th>Pregunta para responder al leer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36 a 39</td>
+<td>Condensadores</td>
+<td>¿Qué es un condensador de filtro?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Para Mentor, en inglés:</strong> Platt, <em>Make: Electronics</em> (2021), experimento 9, p. 79 a 86.</p>
+<h2>¿Cómo sé que lo aprendí?</h2>
+<ul>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-08-capacitores:943c2d4c"><span>Dibujé la curva antes de verla.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-08-capacitores:929b1184"><span>Sé calcular una constante de tiempo.</span></label></li>
+<li class="casilla"><label><input type="checkbox" data-casilla="estudio-08-capacitores:2a3f0fac"><span>Puse el electrolítico con la franja al lado correcto.</span></label></li>
+</ul>
+
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="../guias/06-robot-asistente.html">Siguiente: Proyecto: Robot asistente</a><span><a href="../guias/05-reciclaje.html">Anterior: Proyecto: Clasificador de reciclaje</a><a href="../index.html#semana-6">Ver la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

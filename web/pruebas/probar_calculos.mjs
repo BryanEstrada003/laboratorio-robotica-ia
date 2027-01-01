@@ -1,6 +1,6 @@
 // Cuentas de los simuladores.   node web/pruebas/probar_calculos.mjs
 import assert from "node:assert/strict";
-import { carga, compuerta, alarma, bandas, buzzer, comparador, corrienteLed, divisor, escalon, inicial, lectura, ldr, ntc, paseo, pinBoton, pulso, REQUISITOS, resolver, seguir, transistor } from "../estatico/circuitos-calculo.js";
+import { parpadeo555, carga, compuerta, alarma, bandas, buzzer, comparador, corrienteLed, divisor, escalon, inicial, lectura, ldr, ntc, paseo, pinBoton, pulso, REQUISITOS, resolver, seguir, transistor } from "../estatico/circuitos-calculo.js";
 
 const R = [1000, 4700, 39000];
 const cerca = (a, b, tol = 0.0006) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b}`);
@@ -69,4 +69,5 @@ cerca(carga(10, 100000, 100e-6), 3.16, 0.01);
 assert.equal(carga(0, 100000, 100e-6), 0);
 assert.deepEqual([[false, false], [false, true], [true, false], [true, true]].map(([a, b]) => [compuerta("y", a, b), compuerta("o", a, b), compuerta("no", a, b)]),
   [[false, false, true], [false, true, true], [false, true, false], [true, true, false]]);
+cerca(parpadeo555(10000, 47000, 10e-6), 1.38, 0.01);
 console.log("Cuentas y estados correctos");

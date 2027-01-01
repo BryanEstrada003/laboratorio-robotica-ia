@@ -50,6 +50,14 @@ for chip in ("u1", "u2"):
     for pata in (1, 2, 4, 5, 9, 10, 12, 13):
         assert f"{chip}.{pata}" in extremos, f"t4-compuertas: {chip}.{pata} al aire"
 
+# NE555 según la hoja de datos de TI: 1 GND, 2 TRIG, 3 OUT, 4 RESET, 6 THRES, 7 DISCH, 8 VCC.
+ne = {frozenset(cable[:2]) for _, lista in CIRCUITOS["l9-555"]["pasos"] for cable in lista}
+for par in (("u1.8", "vcc"), ("u1.4", "vcc"), ("u1.1", "gnd"), ("r1.b", "u1.7"), ("r2.b", "u1.6"), ("r2.b", "u1.2"), ("u1.2", "c.a"), ("u1.3", "r3.a"), ("u1.5", "c2.a")):
+    assert frozenset(par) in ne, f"l9-555: falta {par}"
+# El diodo de protección va en paralelo con la bobina.
+rl = {frozenset(cable[:2]) for _, lista in CIRCUITOS["l7-rele"]["pasos"] for cable in lista}
+assert {frozenset(("d.a", "rele.b1")), frozenset(("d.b", "rele.b2")), frozenset(("rele.b1", "vcc"))} <= rl, "l7-rele: diodo o bobina mal puestos"
+
 # Cada rótulo de la ESP32-CAM queda a la altura del cable que le toca.
 dibujo = dibujar("05-esp32cam")
 for rotulo, terminal in (("U0T", "cam.u0t"), ("GND", "cam.gnd")):

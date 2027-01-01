@@ -16,11 +16,9 @@ Con el kit ya pueden hacer casi todos los proyectos, la lección 1 y el taller 1
 |---|---|---|
 | Compuertas 74HC08 (AND), 74HC32 (OR) y 74HC04 (NOT), DIP | 1 de cada una | Taller 4 y lección 5 |
 | Temporizador 555, DIP | 2 | Taller 5 y lección 9 |
-| Capacitores de 100 nF y 100 µF | 5 de cada uno | Talleres 4 y 5, lección 8 |
+| Capacitores de 100 nF, 10 µF y 100 µF | 5 de cada uno | Talleres 4 y 5, lecciones 8 y 9 |
 | Sensor de humedad de suelo | 1 | Taller 5 |
 | Bomba pequeña de 5 V, con manguera | 1 | Taller 5. Primero se prueba todo con un LED |
-
-Para el relé, que viene suelto, hace falta además un **diodo 1N4007** (compren 2). Lo usarán en el taller 5.
 
 ## Al final: comunicación y red
 
