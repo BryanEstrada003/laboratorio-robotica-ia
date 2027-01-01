@@ -30,6 +30,18 @@ Reutilicen la cabeza de robot del curso (semana 4 de *Robótica con movimiento*)
 | [RGB](../estudio/componentes/rgb.md) rojo, verde, azul (cada uno con 330 Ω) | Pines 11, 10, 9 |
 | RGB, pata larga | GND |
 
+## Armado paso a paso
+
+Los números del dibujo son los pasos.
+
+```piezas
+02-robot
+```
+
+```circuito
+02-robot
+```
+
 ## Pasos
 
 1. Suban `comun/robot_base/robot_base.ino` al [Arduino](../estudio/componentes/arduino.md).

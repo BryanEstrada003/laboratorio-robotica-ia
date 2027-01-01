@@ -27,6 +27,16 @@ Las del robot del proyecto 2, más:
 
 Para que parezca varita, peguen un sorbete largo a la palanca.
 
+## Armado paso a paso
+
+```piezas
+04-varita
+```
+
+```circuito
+04-varita
+```
+
 ## Paso 1: grabar gestos
 
 Suban `captura/captura.ino`, cierren el Monitor Serie y ejecuten:

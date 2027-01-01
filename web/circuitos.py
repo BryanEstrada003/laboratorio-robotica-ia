@@ -14,7 +14,7 @@ from dibujos import T, icono, resistencia_en, valor
 
 # Patas del Arduino dibujado: alto de cada una.
 DIGITALES = {"GND": 60, "13": 82, "12": 104, "11": 126, "10": 148, "9": 170, "8": 192,
-             "7": 220, "6": 242, "5": 264, "4": 286, "3": 308, "2": 330}
+             "7": 220, "6": 242, "5": 264, "4": 286, "3": 308, "2": 330, "0": 346}
 IZQUIERDAS = {"5V": 150, "GND2": 176, "A0": 240, "A1": 262}
 
 COLORES = {"negro": "var(--tinta)", "rojo": "#e0392e", "verde": "#1f9e52", "azul": "#2f7ae0",
@@ -376,6 +376,64 @@ CIRCUITOS |= {
 }
 
 
+CIRCUITOS |= {
+    "02-robot": {
+        "titulo": "Armado del robot", "probado": False, "ancho": 780, "alto": 420,
+        "rieles": [("vcc", 320, 40, 390, "rojo", "riel +"), ("gnd", 720, 40, 390, "negro", "riel −")],
+        "piezas": _ard({"r_rojo": {**_r("Resistencia de 330 Ω", 330, 390, 126), "rotulo": "3 × 330 Ω"},
+                        "r_verde": {**_r("Resistencia de 330 Ω", 330, 390, 148), "rotulo": ""},
+                        "r_azul": {**_r("Resistencia de 330 Ω", 330, 390, 170), "rotulo": ""},
+                        "rgb": _p("rgb", "LED RGB de cátodo común", 540, 148), "buzzer": _p("buzzer", "Buzzer", 560, 242),
+                        "servo": _p("servo", "Servomotor SG90", 500, 296)}),
+        "terminales": {"r_rojo.a": (390, 126), "r_rojo.b": (446, 126), "r_verde.a": (390, 148), "r_verde.b": (446, 148),
+                       "r_azul.a": (390, 170), "r_azul.b": (446, 170),
+                       "rgb.r": (520, 126), "rgb.g": (520, 148), "rgb.b": (520, 170), "rgb.catodo": (600, 148),
+                       "buzzer.mas": (536, 242), "buzzer.menos": (584, 242),
+                       "servo.orden": (500, 296), "servo.vcc": (500, 328), "servo.gnd": (500, 368)},
+        "pines": {"PIN_ROJO": "r_rojo.a", "PIN_VERDE": "r_verde.a", "PIN_AZUL": "r_azul.a",
+                  "PIN_BUZZER": "buzzer.mas", "PIN_SERVO": "servo.orden"},
+        "pasos": [_ALIMENTAR,
+                  ("LED RGB: su **pata más larga** al riel −.", [("rgb.catodo", "gnd", "negro")]),
+                  ("Colores: pines **11** (rojo), **10** (verde) y **9** (azul), cada uno con su resistencia de **330 Ω** antes de la pata del RGB.",
+                   [("ard.11", "r_rojo.a", "rojo"), ("r_rojo.b", "rgb.r", "rojo"), ("ard.10", "r_verde.a", "verde"),
+                    ("r_verde.b", "rgb.g", "verde"), ("ard.9", "r_azul.a", "azul"), ("r_azul.b", "rgb.b", "azul")]),
+                  ("Buzzer: la pata **+** al pin **6** y la otra al riel −.",
+                   [("ard.6", "buzzer.mas", "amarillo"), ("buzzer.menos", "gnd", "negro")]),
+                  ("Servo: naranja al pin **7**, rojo al riel + y café al riel −.",
+                   [("ard.7", "servo.orden", "morado"), ("vcc", "servo.vcc", "rojo"), ("servo.gnd", "gnd", "negro")]),
+                  (_REVISEN, [])],
+    },
+    "04-varita": {
+        "titulo": "El joystick que se agrega al robot", "probado": False, "ancho": 780, "alto": 390,
+        "rieles": [("vcc", 340, 40, 340, "rojo", "riel +"), ("gnd", 720, 40, 340, "negro", "riel −")],
+        "piezas": _ard({"joy": _p("joystick", "Joystick", 500, 150)}),
+        "terminales": {"joy.gnd": (500, 150), "joy.vcc": (500, 200), "joy.x": (500, 250), "joy.y": (500, 290), "joy.sw": (500, 330)},
+        "pines": {"PIN_X": "joy.x", "PIN_Y": "joy.y", "PIN_BOTON": "joy.sw"},
+        "pasos": [("Dejen armado el robot del proyecto 2: **5V** sigue en el riel + y **GND** en el riel −.",
+                   [("ard.5V", "vcc", "rojo", 16), ("ard.GND", "gnd", "negro", 270)]),
+                  ("Joystick: **GND** al riel − y **+5V** al riel +.", [("joy.gnd", "gnd", "negro"), ("vcc", "joy.vcc", "rojo")]),
+                  ("**VRx** a **A0** y **VRy** a **A1**.", [("ard.A0", "joy.x", "celeste", 30), ("ard.A1", "joy.y", "morado", 44)]),
+                  ("**SW**, el botón de la palanca, al pin **2**.", [("ard.2", "joy.sw", "verde")]),
+                  (_REVISEN, [])],
+    },
+    "05-esp32cam": {
+        "titulo": "La ESP32-CAM le habla al Arduino", "probado": False, "ancho": 780, "alto": 390,
+        "rieles": [],
+        "piezas": _ard({"cam": _p("esp32cam", "ESP32-CAM", 490, 130),
+                        "fuente": _p("fuente", "Fuente de 5 V estable (ideal, 2 A)", 520, 300)}),
+        "terminales": {"cam.u0t": (490, 200), "cam.gnd": (490, 130), "cam.v5": (520, 230), "cam.gnd2": (580, 230),
+                       "fuente.mas": (520, 300), "fuente.menos": (580, 300)},
+        "pines": {},
+        "pasos": [("Con **todo desconectado**: el **GND** de la ESP32-CAM con un **GND** del Arduino.", [("ard.GND", "cam.gnd", "negro")]),
+                  ("La fuente de 5 V alimenta solo a la cámara: **+** a su pata **5V** y **−** a otro **GND** de la cámara.",
+                   [("cam.v5", "fuente.mas", "rojo"), ("cam.gnd2", "fuente.menos", "negro")]),
+                  ("**U0T** (GPIO1) de la cámara al pin **0** del Arduino. Desconéctenlo cada vez que suban un programa al Arduino.",
+                   [("ard.0", "cam.u0t", "verde")]),
+                  ("**Nunca** unan el pin 1 del Arduino con la cámara: da 5 V y ella trabaja a 3.3 V. Revisen y enciendan.", [])],
+    },
+}
+
+
 def punto(circuito, nombre):
     if nombre.startswith("ard."):
         pin = nombre[4:]
@@ -397,6 +455,8 @@ def _arduino(circuito, usadas):
               '<text x="150" y="120" class="c-placa" text-anchor="middle">ARDUINO</text>',
               '<text x="150" y="140" class="c-placa" text-anchor="middle">UNO</text>']
     for pin, y in DIGITALES.items():
+        if pin == "0" and "ard.0" not in usadas:
+            continue
         partes.append(f'<circle cx="240" cy="{y}" r="5" fill="#1a1a1a"/>'
                       f'<text x="228" y="{y + 4}" class="c-pin" text-anchor="end">{pin}</text>')
     for pin, y in IZQUIERDAS.items():
@@ -452,6 +512,25 @@ def _pieza(p):
         return (f'<path d="M{x} {y}h112M{x + 56} {y}v50" stroke="#8a979e" stroke-width="3"/>'
                 f'<circle cx="{x + 56}" cy="{y}" r="25" fill="#4a555c" {T}/><circle cx="{x + 56}" cy="{y}" r="11" fill="#c4ccd0"/>'
                 + nombre("potenciómetro", 56, -32))
+    if tipo == "joystick":  # patas a la izquierda, en (x, y), +50, +100, +140 y +180
+        patas_j = "".join(f"M{x} {y + dy}L{x + 30} {y + max(dy, 30)}" for dy in (0, 50, 100, 140, 180))
+        letras = "".join(f'<text x="{x + 36}" y="{y + max(dy, 30) + 4}" class="c-pin">{t}</text>'
+                         for dy, t in ((0, "GND"), (50, "+5V"), (100, "VRx"), (140, "VRy"), (180, "SW")))
+        return (f'<path d="{patas_j}" stroke="#8a979e" stroke-width="3" fill="none"/>'
+                f'<rect x="{x + 30}" y="{y + 20}" width="110" height="180" rx="10" fill="#232a30" {T}/>'
+                f'<circle cx="{x + 102}" cy="{y + 105}" r="30" fill="#4a555c"/><circle cx="{x + 102}" cy="{y + 105}" r="16" fill="#10161a"/>'
+                + letras + f'<text x="{x + 85}" y="{y + 218}" class="c-nota" text-anchor="middle">joystick</text>')
+    if tipo == "esp32cam":  # GND arriba y U0T abajo a la izquierda; 5V y GND por debajo
+        return (f'<path d="M{x} {y}h20M{x} {y + 70}h20M{x + 30} {y + 80}v20M{x + 90} {y + 80}v20" stroke="#8a979e" stroke-width="3" fill="none"/>'
+                f'<rect x="{x + 20}" y="{y - 40}" width="100" height="120" rx="6" fill="#1a1a1a" {T}/>'
+                f'<rect x="{x + 45}" y="{y - 20}" width="50" height="50" rx="5" fill="#4a555c"/><circle cx="{x + 70}" cy="{y + 5}" r="15" fill="#10161a"/>'
+                f'<text x="{x + 27}" y="{y + 4}" class="c-pin">GND</text><text x="{x + 27}" y="{y + 74}" class="c-pin">U0T</text>'
+                f'<text x="{x + 30}" y="{y + 52}" class="c-pin" text-anchor="middle">5V</text><text x="{x + 90}" y="{y + 52}" class="c-pin" text-anchor="middle">GND</text>'
+                + nombre("ESP32-CAM", 70, -48))
+    if tipo == "fuente":  # + en (x, y) y − en (x+60, y)
+        return (f'<rect x="{x - 25}" y="{y}" width="110" height="56" rx="8" fill="#2b3a44" {T}/>'
+                f'<text x="{x}" y="{y + 20}" class="c-placa" text-anchor="middle">+</text><text x="{x + 60}" y="{y + 20}" class="c-placa" text-anchor="middle">−</text>'
+                f'<text x="{x + 30}" y="{y + 44}" class="c-pin" text-anchor="middle">fuente 5 V</text>')
     if tipo == "servo":  # cables en (x, y) orden, (x, y+32) rojo y (x, y+72) café
         return (f'<path d="M{x} {y}h30M{x} {y + 32}h30M{x} {y + 72}l30-18" stroke="#8a979e" stroke-width="3" fill="none"/>'
                 f'<rect x="{x + 30}" y="{y - 14}" width="66" height="72" rx="6" fill="#2463c2" {T}/>'

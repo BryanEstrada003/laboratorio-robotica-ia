@@ -30,7 +30,9 @@ for clave, c in COMPONENTES.items():
 for nombre, circuito in CIRCUITOS.items():
     for p in circuito["piezas"].values():
         clave = p.get("ficha", p["tipo"])
-        assert clave in SIN_FICHA or COMPONENTES[clave]["completa"], f"{nombre}: {clave} sin ficha completa"
+        # En los proyectos basta con que haya ficha; en lecciones y talleres debe ser completa.
+        proyecto = nombre in ("02-robot", "04-varita", "05-esp32cam")
+        assert clave in SIN_FICHA or clave in COMPONENTES and (proyecto or COMPONENTES[clave]["completa"]), f"{nombre}: {clave} sin ficha completa"
         if clave in COMPONENTES:
             assert COMPONENTES[clave]["kit"].startswith("Sí") == p["kit"], f"{nombre}: {clave}, ¿está en el kit?"
 

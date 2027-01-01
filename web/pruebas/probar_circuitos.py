@@ -8,7 +8,9 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "web"))
 from circuitos import CIRCUITOS, dibujar, patas_chip, punto  # noqa: E402
 
-SKETCH = {"01-alarma": "01-alarma-ventana/alarma_ventana/alarma_ventana.ino"}
+SKETCH = {"01-alarma": ["01-alarma-ventana/alarma_ventana/alarma_ventana.ino"], "02-robot": ["comun/robot_base/robot_base.ino"],
+          "04-varita": ["04-varita-magica/varita/varita.ino", "04-varita-magica/captura/captura.ino"]}
+BASE = {"04-varita": "02-robot"}  # se arma encima de otro
 
 for nombre, c in CIRCUITOS.items():
     cables = [cable for _, lista in c["pasos"] for cable in lista]
@@ -48,6 +50,12 @@ for chip in ("u1", "u2"):
     for pata in (1, 2, 4, 5, 9, 10, 12, 13):
         assert f"{chip}.{pata}" in extremos, f"t4-compuertas: {chip}.{pata} al aire"
 
+# Cada rótulo de la ESP32-CAM queda a la altura del cable que le toca.
+dibujo = dibujar("05-esp32cam")
+for rotulo, terminal in (("U0T", "cam.u0t"), ("GND", "cam.gnd")):
+    altura = int(re.search(rf'y="(\d+)" class="c-pin">{rotulo}<', dibujo)[1]) - 4
+    assert altura == CIRCUITOS["05-esp32cam"]["terminales"][terminal][1], f"05-esp32cam: el rótulo {rotulo} no está junto a su cable"
+
 # Las patas de un chip se cuentan dando la vuelta: la 1 y la última quedan frente a frente.
 assert patas_chip(8)["1"][1] == patas_chip(8)["8"][1] and patas_chip(14)["7"][1] == patas_chip(14)["8"][1]
 # LM358 según la hoja de datos de TI: 1 salida, 2 entrada −, 3 entrada +, 4 GND, 8 V+.
@@ -55,13 +63,19 @@ lm = {frozenset(cable[:2]) for _, lista in CIRCUITOS["t3-incendio"]["pasos"] for
 for par in (("u1.8", "vcc"), ("u1.4", "gnd"), ("r1.a", "u1.3"), ("pot.2", "u1.2"), ("u1.1", "r2.a"), ("u1.1", "rf.a"), ("rf.b", "u1.3")):
     assert frozenset(par) in lm, f"t3-incendio: falta {par}"
 
-for nombre, ruta in SKETCH.items():
-    codigo = dict(re.findall(r"const int (PIN_\w+) = (\w+);", (RAIZ / ruta).read_text(encoding="utf-8")))
-    c = CIRCUITOS[nombre]
-    assert set(codigo) == set(c["pines"]), f"{nombre}: el programa usa {set(codigo)}"
-    cables = {(a, b) for _, lista in c["pasos"] for a, b, *_ in lista}
-    for constante, terminal in c["pines"].items():
-        assert (f"ard.{codigo[constante]}", terminal) in cables, f"{nombre}: {constante} no va a {terminal}"
+for nombre, rutas in SKETCH.items():
+    circuitos = [CIRCUITOS[nombre]] + ([CIRCUITOS[BASE[nombre]]] if nombre in BASE else [])
+    pines = {k: v for c in circuitos for k, v in c["pines"].items()}
+    cables = {(a, b) for c in circuitos for _, lista in c["pasos"] for a, b, *_ in lista}
+    for ruta in rutas:
+        codigo = dict(re.findall(r"const int (PIN_\w+) = (\w+);", (RAIZ / ruta).read_text(encoding="utf-8")))
+        for constante, pin in codigo.items():
+            if constante == "PIN_LUZ":  # captura.ino usa el verde del RGB como luz de grabación
+                constante = "PIN_VERDE"
+            assert constante in pines, f"{nombre}: el programa usa {constante} y no se dibuja"
+            assert (f"ard.{pin}", pines[constante]) in cables, f"{nombre}: {constante} no va a {pines[constante]}"
+    if len(rutas) == 1:
+        assert set(codigo) == set(pines), f"{nombre}: el programa usa {set(codigo)}"
 
 # La tabla de la guía 1 dice lo mismo.
 guia = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", (RAIZ / "01-alarma-ventana/guia.md").read_text(encoding="utf-8"))  # sin los enlaces

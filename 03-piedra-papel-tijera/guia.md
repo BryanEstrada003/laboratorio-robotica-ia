@@ -15,7 +15,7 @@ Con los 21 puntos ya marcados se podría intentar una regla: "si hay dos dedos e
 
 ## Preparación
 
-El mismo robot del proyecto 2. En un cartón, dibujen un tablero en semicírculo y peguen una flecha al [servo](../estudio/componentes/servo.md): **piedra a 30°, papel a 90° y tijera a 150°**.
+El mismo robot del proyecto 2: si lo desarmaron, sigan [su armado paso a paso](../02-robot-que-te-sigue/guia.md). En un cartón, dibujen un tablero en semicírculo y peguen una flecha al [servo](../estudio/componentes/servo.md): **piedra a 30°, papel a 90° y tijera a 150°**.
 
 ## Paso 1: crear los datos
 

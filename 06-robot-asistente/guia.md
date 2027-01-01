@@ -3,7 +3,7 @@
 **Meta:** escribirle al robot "ponte azul y saluda" y que lo haga.
 **Nuevo:** qué es un LLM, por qué se equivoca y cómo ponerle límites.
 
-Usa el robot del proyecto 2, sin cambios.
+Usa el robot del proyecto 2, sin cambios: si lo desarmaron, sigan [su armado paso a paso](../02-robot-que-te-sigue/guia.md).
 
 ## ¿Necesito IA para esto?
 

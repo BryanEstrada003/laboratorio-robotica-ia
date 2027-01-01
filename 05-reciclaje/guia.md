@@ -15,7 +15,7 @@ Pero cambien la pregunta: si solo quisieran separar **metal** de papel, alcanzar
 
 ## Preparación
 
-El robot del proyecto 2, con una rampa de cartón y el servo moviendo una compuerta: **tapa a 40°, reposo a 90° y papel a 140°**. La cámara mira desde arriba, fija, siempre al mismo lugar.
+El [robot del proyecto 2](../02-robot-que-te-sigue/guia.md), con una rampa de cartón y el servo moviendo una compuerta: **tapa a 40°, reposo a 90° y papel a 140°**. La cámara mira desde arriba, fija, siempre al mismo lugar.
 
 ## Paso 1: tomar fotos
 
@@ -74,6 +74,10 @@ Lo dirige quien tenga el rol de Mentor. Antes, miren la ficha de la [ESP32-CAM](
 | U0T (GPIO1) | Pin 0 (RX) del UNO |
 | GND | GND del UNO |
 | 5V | Fuente de 5 V estable (ideal, 2 A) |
+
+```circuito
+05-esp32cam
+```
 
 - La ESP32-CAM envía las mismas órdenes que la PC, así que `robot_base.ino` no cambia.
 - **Desconecten el pin 0** cada vez que suban un programa al UNO.
