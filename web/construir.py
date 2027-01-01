@@ -42,10 +42,10 @@ DEMOS = {
 # número, carpeta (None = todavía no escrita), título, proyecto, práctica, qué leer en Hermosa (página impresa)
 LECCIONES = [
     (1, "01-ohm", "Voltaje, corriente y resistencia", "01-alarma-ventana", "Ohm y Kirchhoff", [("hermosa", "25-46 y 81-103"), ("torrente", "1-17 y 57-60")]),
-    (2, None, "Entradas digitales y pull-up", "01-alarma-ventana", "Botón con y sin resistencia", [("hermosa", "448"), ("torrente", "16-17 y 303-310")]),
-    (3, None, "Potencia, PWM y servos", "02-robot-que-te-sigue", "Potenciómetro y brillo", [("hermosa", "54-62"), ("torrente", "277-279 y 322-328")]),
-    (4, None, "Sensores: del mundo a un número", "03-piedra-papel-tijera", "Divisor con LDR y NTC", [("hermosa", "203-204"), ("torrente", "392-396 y 423-428")]),
-    (5, None, "Binario y compuertas", "04-varita-magica", "Marcha y paro con memoria", [("hermosa", "455 y 471-480"), ("platt", "186-195")]),
+    (2, "02-entradas", "Entradas digitales y pull-up", "01-alarma-ventana", "Botón con y sin resistencia", [("hermosa", "448"), ("torrente", "16-17 y 303-310")]),
+    (3, "03-potencia", "Potencia, PWM y servos", "02-robot-que-te-sigue", "Potenciómetro y brillo", [("hermosa", "54-55"), ("torrente", "277-279 y 320-324")]),
+    (4, "04-sensores", "Sensores: del mundo a un número", "03-piedra-papel-tijera", "Divisor con LDR y NTC", [("hermosa", "203-205"), ("torrente", "392-395 y 423-425")]),
+    (5, "05-logica", "Binario y compuertas", "04-varita-magica", "Marcha y paro con memoria", [("hermosa", "471-475"), ("platt", "186-195")]),
     (6, None, "Diodos y LED", "05-reciclaje", "Diodo al derecho y al revés", [("hermosa", "199-202"), ("torrente", "34-36")]),
     (7, None, "Transistor y relé", "05-reciclaje", "El Arduino mueve una carga", [("hermosa", "232-251"), ("torrente", "40-42"), ("platt", "61-65")]),
     (8, None, "Capacitores y fuentes", "06-robot-asistente", "Carga RC y fuente simulada", [("hermosa", "104-112 y 208-217"), ("torrente", "36-39")]),
@@ -56,7 +56,7 @@ TALLERES = [
     (1, "t1-ventana", "La ventana que avisa, sin programar", "01-alarma-ventana", "Circuito abierto y cerrado", [("hermosa", "454-455"), ("torrente", "42-44")]),
     (2, "t2-luz-noche", "Luz de noche", "02-robot-que-te-sigue", "El transistor como botón eléctrico", [("hermosa", "204-205 y 249-250"), ("torrente", "33 y 40-42")]),
     (3, "t3-incendio", "Alarma de incendio en una maqueta", "03-piedra-papel-tijera", "Comparar con un límite", [("hermosa", "203-204, 340 y 354"), ("torrente", "423-428")]),
-    (4, None, "Sin falsas alarmas: compuertas", "04-varita-magica", "Y, O, NO y tabla de verdad", [("hermosa", "470-476"), ("platt", "186-195")]),
+    (4, "t4-compuertas", "Sin falsas alarmas: compuertas", "04-varita-magica", "Y, O, NO y tabla de verdad", [("hermosa", "471-476"), ("platt", "186-195")]),
     (5, None, "Regadera autónoma", "05-reciclaje", "Mover una carga y esperar", [("hermosa", "323-325"), ("platt", "141-150")]),
     (6, None, "Incubadora de maqueta: ¿compuertas o Arduino?", "06-robot-asistente", "Elegir y justificar", [("hermosa", "454-455 y 470-482")]),
     (7, None, "Dos Arduinos que conversan", None, "Un mensaje y un acuerdo", [("hermosa", "465-468")]),

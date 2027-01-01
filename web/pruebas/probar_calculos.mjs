@@ -1,6 +1,6 @@
 // Cuentas de los simuladores.   node web/pruebas/probar_calculos.mjs
 import assert from "node:assert/strict";
-import { alarma, bandas, buzzer, comparador, corrienteLed, divisor, escalon, inicial, lectura, ldr, ntc, paseo, pinBoton, pulso, REQUISITOS, resolver, seguir, transistor } from "../estatico/circuitos-calculo.js";
+import { carga, compuerta, alarma, bandas, buzzer, comparador, corrienteLed, divisor, escalon, inicial, lectura, ldr, ntc, paseo, pinBoton, pulso, REQUISITOS, resolver, seguir, transistor } from "../estatico/circuitos-calculo.js";
 
 const R = [1000, 4700, 39000];
 const cerca = (a, b, tol = 0.0006) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b}`);
@@ -65,4 +65,8 @@ assert.deepEqual([0, 90, 180, 500].map(pulso), [1, 1.5, 2, 2]);
 assert.deepEqual([pinBoton(true, false), pinBoton(true, true), pinBoton(false, true), pinBoton(false, false)], ["HIGH", "LOW", "LOW", "?"]);
 assert.deepEqual([["activo", "fija"], ["activo", "tone"], ["pasivo", "fija"], ["pasivo", "tone"]].map(([t, q]) => buzzer(t, q)), ["suena", "raro", "clic", "nota"]);
 
+cerca(carga(10, 100000, 100e-6), 3.16, 0.01);
+assert.equal(carga(0, 100000, 100e-6), 0);
+assert.deepEqual([[false, false], [false, true], [true, false], [true, true]].map(([a, b]) => [compuerta("y", a, b), compuerta("o", a, b), compuerta("no", a, b)]),
+  [[false, false, true], [false, true, true], [false, true, false], [true, true, false]]);
 console.log("Cuentas y estados correctos");

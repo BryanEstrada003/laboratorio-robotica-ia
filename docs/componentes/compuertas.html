@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compuertas 74HC08 y 74HC32 | Laboratorio de robótica + IA</title>
+<meta name="description" content="Compuertas 74HC08 y 74HC32: deciden con sí o no">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Compuertas 74HC08 y 74HC32 | Laboratorio de robótica + IA">
+<meta property="og:description" content="Compuertas 74HC08 y 74HC32: deciden con sí o no">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/compuertas.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Chips</p>
+<div data-resumen><h1>Compuertas 74HC08 y 74HC32</h1>
+<p>Cada una mira dos entradas y responde con una salida: sí (5 V) o no (0 V). No tienen programa.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Compuertas 74HC08 y 74HC32, con sus partes numeradas</title><rect x="24" y="1" width="32" height="58" rx="3" fill="#232a30" stroke="var(--tinta)" stroke-width="2"/><path d="M35 1a5 5 0 0 0 10 0" fill="#8a979e"/><text x="40" y="33" class="c-pin" text-anchor="middle" style="font-size:7px">74HC</text><path d="M24 7H14M56 7h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 15H14M56 15h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 23H14M56 23h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 31H14M56 31h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 39H14M56 39h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 47H14M56 47h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M24 55H14M56 55h10" stroke="#8a979e" stroke-width="3" fill="none"/><path d="M14 7L2 4" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="7" r="1.6" fill="var(--mas)"/><circle cx="2" cy="4" r="6.5" class="f-marca"/><text x="2" y="7" class="f-num" text-anchor="middle">1</text><path d="M14 15L2 18" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="15" r="1.6" fill="var(--mas)"/><circle cx="2" cy="18" r="6.5" class="f-marca"/><text x="2" y="21" class="f-num" text-anchor="middle">2</text><path d="M14 23L2 32" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="23" r="1.6" fill="var(--mas)"/><circle cx="2" cy="32" r="6.5" class="f-marca"/><text x="2" y="35" class="f-num" text-anchor="middle">3</text><path d="M14 55L2 54" stroke="var(--mas)" stroke-width="1.2"/><circle cx="14" cy="55" r="1.6" fill="var(--mas)"/><circle cx="2" cy="54" r="6.5" class="f-marca"/><text x="2" y="57" class="f-num" text-anchor="middle">4</text><path d="M66 7L78 7" stroke="var(--mas)" stroke-width="1.2"/><circle cx="66" cy="7" r="1.6" fill="var(--mas)"/><circle cx="78" cy="7" r="6.5" class="f-marca"/><text x="78" y="10" class="f-num" text-anchor="middle">5</text></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> Pata 1 (1A)</th><td>Primera entrada</td></tr><tr><th scope="row"><span class="f-n">2</span> Pata 2 (1B)</th><td>Segunda entrada</td></tr><tr><th scope="row"><span class="f-n">3</span> Pata 3 (1Y)</th><td>La respuesta</td></tr><tr><th scope="row"><span class="f-n">4</span> Pata 7 (GND)</th><td>Al riel −</td></tr><tr><th scope="row"><span class="f-n">5</span> Pata 14 (VCC)</th><td>Al riel + de 5 V</td></tr></tbody></table></div><dl class="rasgos"><div><dt>74HC08</dt><dd>Trae 4 compuertas Y (AND)</dd></div><div><dt>74HC32</dt><dd>Trae 4 compuertas O (OR)</dd></div><div><dt>Voltaje</dt><dd>De 2 a 6 V; usamos 5 V</dd></div><div><dt>Regla de oro</dt><dd>Ninguna entrada al aire</dd></div><div><dt>La muesca</dt><dd>Marca el lado de las patas 1 y 14</dd></div><div><dt>¿La tenemos?</dt><dd>No, hay que comprarlos</dd></div></dl></div></div><p><a href="../estudio/compras.html">Ver la lista de compras</a></p>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="compuertas"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>Pata <strong>14</strong> a 5 V y pata <strong>7</strong> a GND, con un capacitor de 100 nF cerca. Las cuatro compuertas del chip: entradas <strong>1 y 2</strong> → salida <strong>3</strong>; <strong>4 y 5</strong> → <strong>6</strong>; <strong>9 y 10</strong> → <strong>8</strong>; <strong>12 y 13</strong> → <strong>11</strong>.</p>
+<p><strong>El error más común:</strong> dejar una entrada sin conectar. Capta ruido y la salida cambia sola.</p>
+<h2>¿Está buena?</h2>
+<p>Prueben una compuerta: pongan sus dos entradas en GND o en 5 V, en las cuatro combinaciones, y comparen la salida con la tabla de verdad.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../estudio/05-logica.html">Lección 5: Binario y compuertas</a></li><li><a href="../estudio/t4-compuertas.html">Taller 4: Sin falsas alarmas: compuertas</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Hermosa</strong>, p. 471-475<br><strong>Platt</strong>, p. 186-195 (en inglés, Mentor)</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

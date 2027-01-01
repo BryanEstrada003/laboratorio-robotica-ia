@@ -20,6 +20,8 @@ Con el kit ya pueden hacer casi todos los proyectos, la lección 1 y el taller 1
 | Sensor de humedad de suelo | 1 | Taller 5 |
 | Bomba pequeña de 5 V, con manguera | 1 | Taller 5. Primero se prueba todo con un LED |
 
+Para el relé, que viene suelto, hace falta además un **diodo 1N4007** (compren 2). Lo usarán en el taller 5.
+
 ## Al final: comunicación y red
 
 | Pieza | Cuántas | Para qué |

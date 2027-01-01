@@ -42,6 +42,12 @@ for nombre, c in CIRCUITOS.items():
     assert frozenset(("vcc", "gnd")) not in pares, f"{nombre}: cortocircuito"
     dibujar(nombre)
 
+# Compuertas: ninguna entrada al aire (hojas de datos de TI: entradas 1, 2, 4, 5, 9, 10, 12 y 13).
+extremos = {e for _, lista in CIRCUITOS["t4-compuertas"]["pasos"] for cable in lista for e in cable[:2]}
+for chip in ("u1", "u2"):
+    for pata in (1, 2, 4, 5, 9, 10, 12, 13):
+        assert f"{chip}.{pata}" in extremos, f"t4-compuertas: {chip}.{pata} al aire"
+
 # Las patas de un chip se cuentan dando la vuelta: la 1 y la última quedan frente a frente.
 assert patas_chip(8)["1"][1] == patas_chip(8)["8"][1] and patas_chip(14)["7"][1] == patas_chip(14)["8"][1]
 # LM358 según la hoja de datos de TI: 1 salida, 2 entrada −, 3 entrada +, 4 GND, 8 V+.

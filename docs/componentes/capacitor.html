@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitor | Laboratorio de robótica + IA</title>
+<meta name="description" content="Capacitor: guarda un poco de carga y la devuelve">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes, correo) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Laboratorio de robótica + IA">
+<meta property="og:title" content="Capacitor | Laboratorio de robótica + IA">
+<meta property="og:description" content="Capacitor: guarda un poco de carga y la devuelve">
+<meta property="og:url" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/componentes/capacitor.html">
+<meta property="og:image" content="https://bryanestrada003.github.io/laboratorio-robotica-ia/estatico/vista.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un robot junto al texto: Construye un robot y enséñale a pensar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Solo permite conectarse a esta página y a la biblioteca de visión: el video no puede enviarse a otro sitio. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estatico/estilos.css">
+<script type="module" src="../estatico/sitio.js"></script>
+<script type="module" src="../estatico/piezas.js"></script>
+</head>
+<body>
+<header><div class="ancho">
+<a class="marca" href="../index.html">Laboratorio de robótica + IA</a>
+<nav aria-label="Principal">
+<a href="../index.html#ruta">Ruta</a>
+<a href="../estudio/index.html">Índice</a>
+<a href="../componentes/index.html">Componentes</a>
+<a href="../index.html#demos">Demos</a>
+<a href="../guias/banco-de-ideas.html">Más ideas</a>
+<a href="https://github.com/BryanEstrada003/laboratorio-robotica-ia">Código</a>
+</nav>
+</div></header>
+<main class="ancho">
+<article class="guia componente">
+<p class="migas"><a href="index.html">Componentes</a> / Básicos</p>
+<div data-resumen><h1>Capacitor</h1>
+<p>Es como un vaso pequeño de electricidad: se llena poco a poco y después se vacía.</p>
+<div class="ficha"><div class="f-dibujos"><figure><svg viewBox="-20 -14 120 94" role="img"><title>Capacitor, con sus partes numeradas</title><path d="M34 46v12M46 46v10" stroke="#8a979e" stroke-width="3" fill="none"/><rect x="26" y="8" width="28" height="38" rx="5" fill="#2463c2" stroke="var(--tinta)" stroke-width="2"/><rect x="44" y="10" width="7" height="34" fill="#c4ccd0"/><path d="M34 52L20 68" stroke="var(--mas)" stroke-width="1.2"/><circle cx="34" cy="52" r="1.6" fill="var(--mas)"/><circle cx="20" cy="68" r="6.5" class="f-marca"/><text x="20" y="71" class="f-num" text-anchor="middle">1</text><path d="M46 52L60 68" stroke="var(--mas)" stroke-width="1.2"/><circle cx="46" cy="52" r="1.6" fill="var(--mas)"/><circle cx="60" cy="68" r="6.5" class="f-marca"/><text x="60" y="71" class="f-num" text-anchor="middle">2</text></svg></figure></div><table class="f-patas"><tbody><tr><th scope="row"><span class="f-n">1</span> +</th><td>Pata larga del electrolítico. El cerámico no distingue</td></tr><tr><th scope="row"><span class="f-n">2</span> −</th><td>Del lado de la franja</td></tr></tbody></table></div><dl class="rasgos"><div><dt>Se mide en</dt><dd>Faradios; los nuestros, en nF y µF</dd></div><div><dt>Cerámico (100 nF)</dt><dd>Pequeño, sin polaridad</dd></div><div><dt>Electrolítico (100 µF)</dt><dd>Cilindro con polaridad: la franja marca el −</dd></div><div><dt>Cuidado</dt><dd>Al revés o con más voltaje del escrito, puede reventar</dd></div><div><dt>¿La tenemos?</dt><dd>No, hay que comprarlo</dd></div></dl></div></div><p><a href="../estudio/compras.html">Ver la lista de compras</a></p>
+<h2>Véanlo funcionar</h2>
+<div class="simulador" data-pieza="capacitor"><p>Este control necesita JavaScript. Las características de arriba dicen lo mismo con palabras.</p></div><h2>Cómo se conecta</h2>
+<p>El <strong>cerámico</strong> de 100 nF va pegado a cada chip, entre su alimentación y GND, para que no lo alteren los pequeños bajones de voltaje. El <strong>electrolítico</strong> tiene polaridad: la franja y la pata corta van al −.</p>
+<p><strong>El error más común:</strong> poner el electrolítico al revés. Puede hincharse o reventar.</p>
+<h2>¿Está buena?</h2>
+<p>Con el multímetro en ohmios, sobre un electrolítico descargado, el número sube solo mientras se carga. Si marca 0 fijo, está en corto. Los de 100 nF cargan tan rápido que así no se nota.</p>
+
+<h2>Se usa en</h2>
+<ul><li><a href="../estudio/t4-compuertas.html">Taller 4: Sin falsas alarmas: compuertas</a></li></ul>
+<h2>Lean en los libros</h2>
+<p><strong>Hermosa</strong>, p. 104-112<br><strong>Torrente</strong>, p. 36-39</p>
+<nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>
+</article>
+</main>
+<footer><div class="ancho">Proyectos educativos con 5 V: nunca conectes nada de esto a la corriente de la pared.</div></footer>
+</body>
+</html>

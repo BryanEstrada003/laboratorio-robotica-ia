@@ -1,5 +1,5 @@
 // "Véanlo funcionar": un control por componente. Las cuentas están en circuitos-calculo.js.
-import { bandas, buzzer, comparador, corrienteLed, divisor, lectura, ldr, ntc, pinBoton, pulso, transistor } from "./circuitos-calculo.js";
+import { bandas, buzzer, carga, comparador, compuerta, corrienteLed, divisor, lectura, ldr, ntc, pinBoton, pulso, transistor } from "./circuitos-calculo.js";
 
 const COLORES = [["negro", "#1a1a1a"], ["café", "#7a4a21"], ["rojo", "#d3342a"], ["naranja", "#ef7d1a"], ["amarillo", "#f2cf1d"],
   ["verde", "#2e9e4f"], ["azul", "#2463c2"], ["violeta", "#8a45b5"], ["gris", "#8b8b8b"], ["blanco", "#ffffff"]];
@@ -115,6 +115,20 @@ const PIEZAS = {
     pintar: ({ i }) => {
       const { colector, modo } = transistor(+i);
       return [`Por el LED pasan ${colector.toFixed(1)} mA`, { corte: "Cerrado: sin corriente en la base, no pasa nada.", activo: "A medias: pasa unas 100 veces la corriente de la base.", saturado: "Abierto del todo: ahora la que limita es la resistencia del LED." }[modo], foco("#ff4b3e", colector / 8.5)];
+    },
+  },
+  capacitor: {
+    controles: { r: lista("Resistencia", [[10000, "10 kΩ"], [100000, "100 kΩ"]], 100000), c: lista("Capacitor", [[10, "10 µF"], [100, "100 µF"]], 100), t: rango("Tiempo desde que se conectó", 0, 30, 0.5, 5, (x) => `${x} s`) },
+    pintar: ({ r, c, t }) => {
+      const x = carga(+t, +r, c * 1e-6);
+      return [`El capacitor tiene ${v(x)}`, `R × C = ${+(r * c * 1e-6).toFixed(1)} s. Al pasar ese tiempo lleva cerca de dos tercios de la carga.`, barra(x / 5, "0 V", "5 V")];
+    },
+  },
+  compuertas: {
+    controles: { g: lista("Compuerta", [["y", "Y (74HC08)"], ["o", "O (74HC32)"], ["no", "NO (74HC04)"]], "y"), a: casilla("Entrada A en 1"), b: casilla("Entrada B en 1") },
+    pintar: ({ g, a, b }) => {
+      const s = compuerta(g, a, b);
+      return [`La salida es ${s ? 1 : 0}`, g === "no" ? "NO da lo contrario de A. No mira a B." : g === "y" ? "Y pide las dos a la vez." : "O se conforma con una.", foco("#ff4b3e", s ? 1 : 0)];
     },
   },
   lm358: {

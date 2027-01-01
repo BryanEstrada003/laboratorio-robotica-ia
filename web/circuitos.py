@@ -30,6 +30,8 @@ PATAS = {
     "ntc": {"a": (0, 0), "b": (0, 64)},
     "potenciometro": {"1": (0, -40), "2": (40, 0), "3": (0, 40)},
     "transistor": {"b": (-40, 0), "c": (12, -38), "e": (12, 38)},
+    "boton": {"a": (0, 0), "b": (0, 60)},
+    "capacitor": {"a": (0, 0), "b": (0, 64)},
 }
 
 
@@ -239,6 +241,141 @@ CIRCUITOS = {
 }
 
 
+def _ard(piezas):
+    return {"arduino": {"tipo": "arduino", "nombre": "Arduino UNO y cable USB", "kit": True},
+            "protoboard": {"tipo": "protoboard", "nombre": "Protoboard", "kit": True}, **piezas}
+
+
+def _p(tipo, nombre, x, y, kit=True, **extra):
+    return {"tipo": tipo, "nombre": nombre, "x": x, "y": y, "kit": kit, **extra}
+
+
+_REVISEN = "Otra persona revisa cable por cable. Recién entonces conecten el USB y suban el programa."
+_GND = ("Con el USB desconectado: **GND** del Arduino al **riel −** (línea azul).", [("ard.GND", "gnd", "negro", 270)])
+_ALIMENTAR = ("Con el USB desconectado: **5V** al **riel +** (línea roja) y **GND** al **riel −** (línea azul).",
+              [("ard.5V", "vcc", "rojo", 16), ("ard.GND", "gnd", "negro", 270)])
+
+CIRCUITOS |= {
+    "l2-boton": {
+        "titulo": "Un botón y un LED", "probado": False, "ancho": 780, "alto": 360,
+        "rieles": [("gnd", 720, 40, 320, "negro", "riel −")],
+        "piezas": _ard({"r": _r("Resistencia de 330 Ω", 330, 390, 126), "led": _p("led", "LED rojo", 520, 126),
+                        "boton": _p("boton", "Botón", 500, 220)}),
+        "terminales": {"r.a": (390, 126), "r.b": (446, 126), "led.mas": (520, 126), "led.menos": (576, 126),
+                       "boton.a": (500, 220), "boton.b": (556, 220)},
+        "pines": {"PIN_LED": "r.a", "PIN_BOTON": "boton.a"},
+        "pasos": [_GND,
+                  ("Del pin **11** a la resistencia de **330 Ω**.", [("ard.11", "r.a", "rojo")]),
+                  ("De la resistencia a la **pata larga** del LED, y la corta al riel −.",
+                   [("r.b", "led.mas", "amarillo"), ("led.menos", "gnd", "negro")]),
+                  ("Botón: una pata al pin **7** y la que está en **diagonal** al riel −. No lleva resistencia.",
+                   [("ard.7", "boton.a", "morado"), ("boton.b", "gnd", "negro")]),
+                  (_REVISEN, [])],
+    },
+    "l3-servo": {
+        "titulo": "Una perilla que manda un LED y un servo", "probado": False, "ancho": 780, "alto": 400,
+        "rieles": [("vcc", 340, 40, 340, "rojo", "riel +"), ("gnd", 720, 40, 340, "negro", "riel −")],
+        "piezas": _ard({"r": _r("Resistencia de 330 Ω", 330, 390, 126), "led": _p("led", "LED rojo", 520, 126),
+                        "servo": _p("servo", "Servomotor SG90", 500, 196),
+                        "pot": _p("potenciometro", "Potenciómetro de 10 kΩ", 440, 318)}),
+        "terminales": {"r.a": (390, 126), "r.b": (446, 126), "led.mas": (520, 126), "led.menos": (576, 126),
+                       "servo.orden": (500, 196), "servo.vcc": (500, 228), "servo.gnd": (500, 268),
+                       "pot.1": (440, 318), "pot.3": (552, 318), "pot.2": (496, 368)},
+        "pines": {"PIN_LED": "r.a", "PIN_SERVO": "servo.orden", "PIN_PERILLA": "pot.2"},
+        "pasos": [_ALIMENTAR,
+                  ("Potenciómetro: una **orilla** al riel +, la otra al riel − y la pata del **centro** a **A0**.",
+                   [("vcc", "pot.1", "rojo"), ("pot.3", "gnd", "negro"), ("ard.A0", "pot.2", "celeste", 30)]),
+                  ("LED: pin **11**, resistencia de **330 Ω**, pata larga; la corta al riel −.",
+                   [("ard.11", "r.a", "amarillo"), ("r.b", "led.mas", "amarillo"), ("led.menos", "gnd", "negro")]),
+                  ("Servo: naranja al pin **7**, rojo al riel + y café al riel −.",
+                   [("ard.7", "servo.orden", "morado"), ("vcc", "servo.vcc", "rojo"), ("servo.gnd", "gnd", "negro")]),
+                  (_REVISEN, [])],
+    },
+    "l4-sensores": {
+        "titulo": "Dos sensores que hablan en voltaje", "probado": False, "ancho": 780, "alto": 390,
+        "rieles": [("vcc", 320, 40, 320, "rojo", "riel +"), ("gnd", 720, 40, 320, "negro", "riel −")],
+        "piezas": _ard({"ldr": _p("ldr", "LDR (sensor de luz)", 390, 110), "r1": _r("Resistencia de 10 kΩ", 10000, 530, 110),
+                        "ntc": _p("ntc", "NTC de 10 kΩ (sensor de calor)", 390, 240),
+                        "r2": _r("Resistencia de 4.7 kΩ", 4700, 530, 240)}),
+        "terminales": {"ldr.a": (390, 110), "ldr.b": (446, 110), "r1.a": (530, 110), "r1.b": (586, 110),
+                       "ntc.a": (390, 240), "ntc.b": (446, 240), "r2.a": (530, 240), "r2.b": (586, 240)},
+        "pines": {"PIN_LUZ": "r1.a", "PIN_CALOR": "r2.a"},
+        "pasos": [_ALIMENTAR,
+                  ("Luz: riel +, **LDR**, resistencia de **10 kΩ** y riel −.",
+                   [("vcc", "ldr.a", "rojo"), ("ldr.b", "r1.a", "verde"), ("r1.b", "gnd", "negro")]),
+                  ("Un cable de **A0** a la unión entre la LDR y la de 10 kΩ.", [("ard.A0", "r1.a", "celeste", 30)]),
+                  ("Calor: riel +, **NTC**, resistencia de **4.7 kΩ** y riel −.",
+                   [("vcc", "ntc.a", "rojo"), ("ntc.b", "r2.a", "amarillo"), ("r2.b", "gnd", "negro")]),
+                  ("Un cable de **A1** a la unión entre la NTC y la de 4.7 kΩ.", [("ard.A1", "r2.a", "morado", 44)]),
+                  (_REVISEN, [])],
+    },
+    "l5-memoria": {
+        "titulo": "Marcha y paro", "probado": False, "ancho": 780, "alto": 360,
+        "rieles": [("gnd", 720, 40, 320, "negro", "riel −")],
+        "piezas": _ard({"r": _r("Resistencia de 330 Ω", 330, 390, 126), "led": _p("led", "LED rojo", 520, 126),
+                        "marcha": _p("boton", "Botón", 500, 220, rotulo="marcha"),
+                        "paro": _p("boton", "Botón", 500, 308, rotulo="paro")}),
+        "terminales": {"r.a": (390, 126), "r.b": (446, 126), "led.mas": (520, 126), "led.menos": (576, 126),
+                       "marcha.a": (500, 220), "marcha.b": (556, 220), "paro.a": (500, 308), "paro.b": (556, 308)},
+        "pines": {"PIN_LED": "r.a", "PIN_MARCHA": "marcha.a", "PIN_PARO": "paro.a"},
+        "pasos": [_GND,
+                  ("Del pin **11** a la resistencia de **330 Ω**, de ahí a la pata larga del LED, y la corta al riel −.",
+                   [("ard.11", "r.a", "rojo"), ("r.b", "led.mas", "amarillo"), ("led.menos", "gnd", "negro")]),
+                  ("Botón de **marcha**: pin **7** y, en diagonal, riel −.",
+                   [("ard.7", "marcha.a", "verde"), ("marcha.b", "gnd", "negro")]),
+                  ("Botón de **paro**: pin **4** y, en diagonal, riel −.",
+                   [("ard.4", "paro.a", "morado"), ("paro.b", "gnd", "negro")]),
+                  (_REVISEN, [])],
+    },
+    "t4-compuertas": {
+        "titulo": "Alarma que junta condiciones, con compuertas", "probado": False,
+        "fuente": "5v", "ancho": 980, "alto": 520,
+        "rieles_h": [("vcc", 40, 210, 930, "rojo", "riel +"), ("gnd", 480, 210, 930, "negro", "riel −")],
+        "piezas": {
+            "fuente": {**_fuente(), "y": 260},
+            "protoboard": {"tipo": "protoboard", "nombre": "Protoboard", "kit": True},
+            "armada": _p("boton", "Botón", 250, 100, rotulo="armada"),
+            "calor": _p("boton", "Botón", 340, 70, rotulo="calor"),
+            "prueba": _p("boton", "Botón", 615, 70, rotulo="prueba", derecha=True),
+            "ra": _r("Resistencia de 10 kΩ", 10000, 250, 380),
+            "rc": _r("Resistencia de 10 kΩ", 10000, 340, 380),
+            "rp": _r("Resistencia de 10 kΩ", 10000, 615, 380),
+            "u1": _p("chip", "Chip 74HC08 (compuertas Y)", 480, 130, False, ficha="compuertas", rotulo="74HC08", cuantas=14, vcc="14", gnd="7"),
+            "u2": _p("chip", "Chip 74HC32 (compuertas O)", 720, 130, False, ficha="compuertas", rotulo="74HC32", cuantas=14, vcc="14", gnd="7"),
+            "c1": _p("capacitor", "Capacitor de 100 nF", 570, 50, False),
+            "c2": _p("capacitor", "Capacitor de 100 nF", 840, 50, False),
+            "rl": _r("Resistencia de 1 kΩ", 1000, 895, 170),
+            "led": _p("led", "LED rojo", 895, 270),
+        },
+        "pines": {},
+        "pasos": [
+            ("Con la fuente apagada: su **5V** al riel + y su **GND** al riel −.",
+             [("fuente.mas", "vcc", "rojo", [(180, 235), (180, 40)]), ("fuente.menos", "gnd", "negro", [(180, 285), (180, 480)])]),
+            ("Los dos chips a caballo sobre la zanja, **muesca** hacia arriba. En cada uno: pata **14** al riel +, pata **7** al riel − y un capacitor de **100 nF** entre los dos rieles, cerca.",
+             [("u1.14", "vcc", "rojo", [(545, 130), (545, 40)]), ("u1.7", "gnd", "negro", [(425, 310), (425, 480)]),
+              ("u2.14", "vcc", "rojo", [(785, 130), (785, 40)]), ("u2.7", "gnd", "negro", [(665, 310), (665, 480)]),
+              ("vcc", "c1.a", "rojo"), ("c1.b", "gnd", "negro"), ("vcc", "c2.a", "rojo"), ("c2.b", "gnd", "negro")]),
+            ("Botones **armada** y **calor**: del riel + al botón; su otra pata va a una resistencia de **10 kΩ** al riel −. De esa unión, armada a la pata **1** y calor a la **2** del 74HC08.",
+             [("vcc", "armada.a", "rojo"), ("armada.b", "ra.a", "verde"), ("ra.b", "gnd", "negro"),
+              ("vcc", "calor.a", "rojo"), ("calor.b", "rc.a", "amarillo"), ("rc.b", "gnd", "negro"),
+              ("armada.b", "u1.2", "verde", [], (300, 160)), ("calor.b", "u1.1", "amarillo", [], (390, 130))]),
+            ("De la pata **3** del 74HC08 a la pata **1** del 74HC32. El botón **prueba**, igual que los otros, va a la pata **2** del 74HC32.",
+             [("u1.3", "u2.1", "morado", [(400, 190), (400, 345), (595, 345), (595, 130)], (500, 345)),
+              ("vcc", "prueba.a", "rojo"), ("prueba.b", "rp.a", "celeste"), ("rp.b", "gnd", "negro"),
+              ("prueba.b", "u2.2", "celeste", [(615, 160)], (640, 160))]),
+            ("Salida: pata **3** del 74HC32, resistencia de **1 kΩ**, pata larga del LED; la corta al riel −.",
+             [("u2.3", "rl.a", "azul", [(640, 190), (640, 362), (868, 362), (868, 170)], (735, 362)),
+              ("rl.b", "led.mas", "azul"), ("led.menos", "gnd", "negro")]),
+            ("Las entradas que sobran (patas **4, 5, 9, 10, 12 y 13** de los dos chips) van al riel −. Revisen y enciendan.",
+             [(f"u1.{p}", "gnd", "negro", [(410, y), (410, 480)], (410, 450)) for p, y in (("4", 220), ("5", 250))]
+             + [(f"u1.{p}", "gnd", "negro", [(550, y), (550, 480)], (550, 450)) for p, y in (("13", 160), ("12", 190), ("10", 250), ("9", 280))]
+             + [(f"u2.{p}", "gnd", "negro", [(650, y), (650, 480)], (650, 450)) for p, y in (("4", 220), ("5", 250))]
+             + [(f"u2.{p}", "gnd", "negro", [(795, y), (795, 480)], (795, 450)) for p, y in (("13", 160), ("12", 190), ("10", 250), ("9", 280))]),
+        ],
+    },
+}
+
+
 def punto(circuito, nombre):
     if nombre.startswith("ard."):
         pin = nombre[4:]
@@ -286,7 +423,7 @@ def _pieza(p):
         return (f'<path d="M536 242h12M572 242h12" stroke="#8a979e" stroke-width="3"/>'
                 f'<circle cx="560" cy="242" r="17" fill="#232a30" {T}/><text x="530" y="230" class="c-nota">+</text>'
                 '<text x="640" y="232" class="c-nota">buzzer</text>')
-    if tipo == "boton":
+    if tipo == "boton" and (x, y) == (560, 286):
         return (f'<path d="M536 286h10M574 286h10" stroke="#8a979e" stroke-width="3"/>'
                 f'<rect x="545" y="272" width="30" height="28" rx="4" fill="#c4ccd0" {T}/>'
                 '<circle cx="560" cy="286" r="8" fill="#232a30"/><text x="640" y="276" class="c-nota">botón</text>')
@@ -295,7 +432,36 @@ def _pieza(p):
                 f'<rect x="572" y="326" width="28" height="28" fill="#dde3e6" {T}/>'
                 '<text x="550" y="370" class="c-nota" text-anchor="middle">marco</text>'
                 '<text x="592" y="370" class="c-nota" text-anchor="middle">hoja</text>')
+    patas = '<path d="M{0} {1}h56" stroke="#8a979e" stroke-width="3"/>'.format(x, y)
+
+    def nombre(texto, dx=28, dy=-18):
+        return f'<text x="{x + dx}" y="{y + dy}" class="c-nota" text-anchor="middle">{texto}</text>'
+
+    if tipo == "led":
+        return (patas + f'<circle cx="{x + 28}" cy="{y}" r="14" fill="#ff5a4d" {T}/>'
+                + nombre("LED") + nombre("+ larga", -4, 26))
+    if tipo in ("ldr", "ntc"):
+        cuerpo = (f'<circle cx="{x + 28}" cy="{y}" r="15" fill="#f3e2c2" {T}/>'
+                  f'<path d="M{x + 20} {y - 7}h16q4 4 0 4h-14q-4 4 0 4h14q4 4 0 4h-16" fill="none" stroke="#d3342a" stroke-width="2"/>'
+                  if tipo == "ldr" else f'<ellipse cx="{x + 28}" cy="{y}" rx="15" ry="13" fill="#232a30" {T}/>')
+        return patas + cuerpo + nombre(tipo.upper(), 28, -22)
+    if tipo == "boton":
+        return (patas + f'<rect x="{x + 13}" y="{y - 14}" width="30" height="28" rx="4" fill="#c4ccd0" {T}/>'
+                f'<circle cx="{x + 28}" cy="{y}" r="8" fill="#232a30"/>' + nombre(p.get("rotulo", "botón"), 28, -20))
+    if tipo == "potenciometro":  # orillas en (x, y) y (x+112, y); centro 50 más abajo
+        return (f'<path d="M{x} {y}h112M{x + 56} {y}v50" stroke="#8a979e" stroke-width="3"/>'
+                f'<circle cx="{x + 56}" cy="{y}" r="25" fill="#4a555c" {T}/><circle cx="{x + 56}" cy="{y}" r="11" fill="#c4ccd0"/>'
+                + nombre("potenciómetro", 56, -32))
+    if tipo == "servo":  # cables en (x, y) orden, (x, y+32) rojo y (x, y+72) café
+        return (f'<path d="M{x} {y}h30M{x} {y + 32}h30M{x} {y + 72}l30-18" stroke="#8a979e" stroke-width="3" fill="none"/>'
+                f'<rect x="{x + 30}" y="{y - 14}" width="66" height="72" rx="6" fill="#2463c2" {T}/>'
+                f'<circle cx="{x + 63}" cy="{y + 8}" r="12" fill="#eef3f5" {T}/><path d="M{x + 63} {y + 8}h38" stroke="#eef3f5" stroke-width="8" stroke-linecap="round"/>'
+                + nombre("servo", 63, -22))
     return ""
+
+
+# Pin analógico: altura por la que pasa su cable, dónde va el número y a qué distancia de la pieza sube.
+BAJADAS = {"ard.A0": (372, 200, 14), "ard.A1": (358, 160, 40)}
 
 
 def _cable(circuito, rieles, cable, paso):
@@ -308,8 +474,8 @@ def _cable(circuito, rieles, cable, paso):
         b = (rieles[hasta], a[1])
     if desde == "ard.5V":
         d = f"M{a[0]} {a[1]}H{giro}V11H{rieles[hasta]}V40"
-    elif desde == "ard.A0":
-        d = f"M{a[0]} {a[1]}H{giro}V372H{(circuito['terminales'][hasta][0]) - 14}V{b[1]}H{b[0]}"
+    elif desde in BAJADAS:
+        d = f"M{a[0]} {a[1]}H{giro}V{BAJADAS[desde][0]}H{b[0] - BAJADAS[desde][2]}V{b[1]}H{b[0]}"
     elif giro:
         d = f"M{a[0]} {a[1]}H{giro}V14H{b[0]}V40"
     elif a[1] == b[1]:
@@ -318,10 +484,10 @@ def _cable(circuito, rieles, cable, paso):
         medio = (a[0] + b[0]) / 2
         d = f"M{a[0]} {a[1]}H{medio}V{b[1]}H{b[0]}"
     # El número del paso va en el tramo horizontal que llega a una pieza.
-    if giro and desde != "ard.A0":
+    if giro and desde not in BAJADAS:
         nx, ny = (giro + rieles[hasta]) / 2, 11 if desde == "ard.5V" else 14
-    elif desde == "ard.A0":
-        nx, ny = 200, 372
+    elif desde in BAJADAS:
+        ny, nx, _ = BAJADAS[desde]
     else:
         nx, ny = (a[0] + b[0]) / 2, b[1] if a[1] != b[1] else a[1]
         if a[1] != b[1]:
@@ -373,6 +539,13 @@ def _pieza_5v(p):
         return (f'<path d="M{x - 40} {y}h28M{x + 12} {y - 38}v24M{x + 12} {y + 14}v24" stroke="#8a979e" stroke-width="3"/>'
                 f'<path d="M{x - 14} {y - 22}h22a22 22 0 0 1 0 44h-22z" fill="#232a30" {T}/>'
                 + nota(-26, -8, "B", "middle") + nota(22, -26, "C") + nota(22, 36, "E") + nota(38, 5, "2N2222"))
+    if tipo == "boton":
+        return (f'<path d="M{x} {y}v60" stroke="#8a979e" stroke-width="3"/>'
+                f'<rect x="{x - 15}" y="{y + 15}" width="30" height="30" rx="4" fill="#c4ccd0" {T}/>'
+                f'<circle cx="{x}" cy="{y + 30}" r="8" fill="#232a30"/>' + (nota(20, 34, p["rotulo"]) if p.get("derecha") else nota(-20, 34, p.get("rotulo", "botón"), "end")))
+    if tipo == "capacitor":
+        return (f'<path d="M{x} {y}v64" stroke="#8a979e" stroke-width="3"/>'
+                f'<ellipse cx="{x}" cy="{y + 32}" rx="14" ry="11" fill="#e8a33d" {T}/>' + nota(18, 22, "100 nF"))
     if tipo == "chip":
         alto = 30 * (p["cuantas"] // 2)
         partes = [f'<rect x="{x - 38}" y="{y - 15}" width="76" height="{alto}" rx="4" fill="#232a30" {T}/>',

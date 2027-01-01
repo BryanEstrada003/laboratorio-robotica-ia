@@ -130,3 +130,9 @@ export const pinBoton = (pullup, apretado) => (apretado ? "LOW" : pullup ? "HIGH
 export const buzzer = (tipo, senal) => ({
   "activo fija": "suena", "activo tone": "raro", "pasivo fija": "clic", "pasivo tone": "nota",
 })[`${tipo} ${senal}`];
+
+/** Voltaje de un capacitor que se carga desde 0 a través de una resistencia. */
+export const carga = (segundos, ohmios, faradios, fuente = 5) => fuente * (1 - Math.exp(-segundos / (ohmios * faradios)));
+
+/** Compuertas: Y, O y NO. */
+export const compuerta = (tipo, a, b) => (tipo === "y" ? a && b : tipo === "o" ? a || b : !a);

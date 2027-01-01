@@ -54,6 +54,15 @@ SIMBOLOS = {
 }
 
 
+def _dip14():
+    """Chip de 14 patas visto desde arriba, con la muesca hacia arriba."""
+    partes = [f'<rect x="24" y="1" width="32" height="58" rx="3" fill="#232a30" {T}/><path d="M35 1a5 5 0 0 0 10 0" fill="#8a979e"/>'
+              '<text x="40" y="33" class="c-pin" text-anchor="middle" style="font-size:7px">74HC</text>']
+    for i in range(7):
+        partes.append(f'<path d="M24 {7 + i * 8}H14M56 {7 + i * 8}h10" {PATA}/>')
+    return "".join(partes)
+
+
 def _dip8():
     """LM358 visto desde arriba, con la muesca hacia arriba."""
     partes = [f'<rect x="24" y="2" width="32" height="56" rx="3" fill="#232a30" {T}/><path d="M35 2a5 5 0 0 0 10 0" fill="#8a979e"/>'
@@ -99,6 +108,11 @@ COMPONENTES = {
         ("Entrega", "En el centro, cualquier voltaje entre los dos extremos")],
         [("Extremo", "A 5 V", 28, 56, 18, 68), ("Centro", "La salida: el voltaje que elige la perilla", 40, 56, 40, 70),
          ("Extremo", "A GND", 52, 56, 62, 68)], "Sí, 1", [("torrente", "31-33 y 328-336")], "potenciometro", completa=True),
+    "capacitor": pieza("Capacitor", "basicos", "Guarda un poco de carga y la devuelve", [
+        ("Se mide en", "Faradios; los nuestros, en nF y µF"), ("Cerámico (100 nF)", "Pequeño, sin polaridad"),
+        ("Electrolítico (100 µF)", "Cilindro con polaridad: la franja marca el −"), ("Cuidado", "Al revés o con más voltaje del escrito, puede reventar")],
+        [("+", "Pata larga del electrolítico. El cerámico no distingue", 34, 52, 20, 68), ("−", "Del lado de la franja", 46, 52, 60, 68)],
+        "No, hay que comprarlo", [("hermosa", "104-112"), ("torrente", "36-39")], completa=True),
     "boton": pieza("Botón", "basicos", "Une dos cables mientras lo aprietan", [
         ("Estado normal", "Abierto: no pasa corriente"), ("Patas", "Son 4, pero en realidad son 2 pares ya unidos"),
         ("El truco", "Usen dos patas en diagonal: siempre funciona"), ("Rebote", "Al apretarlo tiembla unos milisegundos")],
@@ -234,6 +248,13 @@ COMPONENTES = {
             ("Salida A", "Al LED, con 330 Ω"), ("Entrada − A", "El límite"), ("Entrada + A", "El sensor"), ("GND", "Al riel −"),
             ("Entrada + B", "Del segundo amplificador"), ("Entrada − B", "Del segundo amplificador"), ("Salida B", "Del segundo amplificador"),
             ("VCC", "Al riel + de 5 V")])], "No, hay que comprarlo", [("hermosa", "330-345")], "lm358", dibujo="dip8", completa=True),
+    "compuertas": pieza("Compuertas 74HC08 y 74HC32", "chips", "Deciden con sí o no", [
+        ("74HC08", "Trae 4 compuertas Y (AND)"), ("74HC32", "Trae 4 compuertas O (OR)"), ("Voltaje", "De 2 a 6 V; usamos 5 V"),
+        ("Regla de oro", "Ninguna entrada al aire"), ("La muesca", "Marca el lado de las patas 1 y 14")],
+        [("Pata 1 (1A)", "Primera entrada", 14, 7, 2, 4), ("Pata 2 (1B)", "Segunda entrada", 14, 15, 2, 18),
+         ("Pata 3 (1Y)", "La respuesta", 14, 23, 2, 32), ("Pata 7 (GND)", "Al riel −", 14, 55, 2, 54),
+         ("Pata 14 (VCC)", "Al riel + de 5 V", 66, 7, 78, 7)], "No, hay que comprarlos",
+        [("hermosa", "471-475"), ("platt", "186-195")], dibujo="dip14", completa=True),
     # --- Placas ---
     "arduino": pieza("Arduino UNO", "placas", "Una computadora pequeña que obedece su programa", [
         ("Trabaja a", "5 V"), ("Pines digitales", "14: leen o entregan 0 o 5 V"), ("Con ~ (PWM)", "3, 5, 6, 9, 10 y 11: también dan brillo a medias"),
@@ -272,7 +293,8 @@ def enlace(clave, contenido, attrs=""):
 
 def dibujo_de(clave):
     c = COMPONENTES[clave]
-    return _dip8() if c["dibujo"] == "dip8" else ICONOS[c["dibujo"] or clave]
+    propios = {"dip8": _dip8, "dip14": _dip14}
+    return propios[c["dibujo"]]() if c["dibujo"] in propios else ICONOS[c["dibujo"] or clave]
 
 
 def mini(clave):

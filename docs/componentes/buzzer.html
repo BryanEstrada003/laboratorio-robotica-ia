@@ -47,10 +47,37 @@
 <p>La pata <strong>+</strong> al pin 6 y la otra a GND. Una resistencia de 100 Ω en el camino cuida el pin; a cambio, suena un poco más bajo. En el programa: <code>tone(6, 440)</code>.</p>
 <p><strong>El error más común:</strong> creer que está dañado porque no suena con 5 V fijos. Si es <strong>pasivo</strong>, es normal.</p>
 <h2>¿Está buena?</h2>
-<p>Con 100 Ω en serie, conéctenlo a 5 V <strong>solo un instante</strong>. Si pita, es activo. Si hace &quot;clic&quot;, es pasivo: desconéctenlo y pruébenlo con <code>tone()</code>.</p>
+<p><strong>¿Activo o pasivo?</strong> Un activo trae adentro un circuito que lo hace vibrar solo. Un pasivo necesita que el Arduino lo haga vibrar.</p>
+<ol>
+<li>Conecten la pata <strong>−</strong> del buzzer a <code>GND</code> del Arduino.</li>
+<li>En la pata <strong>+</strong> pongan una resistencia de 100 Ω.</li>
+<li>Con el Arduino encendido, toquen el pin <code>5V</code> con la otra punta de la resistencia, <strong>solo un segundo</strong>.</li>
+</ol>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escuchan</th>
+<th>Es</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un pitido mientras tocan</td>
+<td><strong>Activo</strong></td>
+<td>Suena con <code>digitalWrite(6, HIGH)</code></td>
+</tr>
+<tr>
+<td>Solo un &quot;clic&quot;</td>
+<td><strong>Pasivo</strong></td>
+<td>Necesita <code>tone(6, 440)</code>, y puede tocar melodías</td>
+</tr>
+</tbody>
+</table></div>
+<p>No lo dejen conectado: un pasivo con 5 V fijos puede calentarse.</p>
 
 <h2>Se usa en</h2>
-<ul><li><a href="../guias/01-alarma-ventana.html">Proyecto: Alarma de ventana</a></li><li><a href="../guias/02-robot-que-te-sigue.html">Proyecto: Robot que te sigue</a></li><li><a href="../estudio/t3-incendio.html">Taller 3: Alarma de incendio en una maqueta</a></li></ul>
+<ul><li><a href="../estudio/02-entradas.html">Lección 2: Entradas digitales y pull-up</a></li><li><a href="../guias/01-alarma-ventana.html">Proyecto: Alarma de ventana</a></li><li><a href="../guias/02-robot-que-te-sigue.html">Proyecto: Robot que te sigue</a></li><li><a href="../estudio/t3-incendio.html">Taller 3: Alarma de incendio en una maqueta</a></li></ul>
 <h2>Lean en los libros</h2>
 <p><strong>Torrente</strong>, p. 365-373</p>
 <nav class="siguiente" aria-label="Continuar"><a class="boton principal" href="index.html">Todos los componentes</a><span><a href="../index.html#ruta">Volver a la ruta</a></span></nav>

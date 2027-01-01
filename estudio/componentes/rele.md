@@ -8,6 +8,6 @@ rele
 
 ## Cómo se conecta
 
-Si está en módulo: VCC, GND e IN. Si está **suelto**, necesita un transistor y un diodo: su bobina pide más de lo que da un pin.
+**El nuestro viene suelto:** la caja azul, sin placa. Así necesita un transistor y un diodo: su bobina pide más de lo que da un pin.
 
 **El error más común:** conectar la bobina directo a un pin. O usarlo con la corriente de la pared: **aquí no se hace**.
